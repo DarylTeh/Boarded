@@ -76,6 +76,11 @@ export function buildFlight(
   // A status mail that restates another flight says nothing new about that flight.
   else if (status === 'confirmed' && facts.notices.length) originalValues['restated'] = 'true';
   if (doubt) originalValues['doubt'] = doubt;
+  if (!labelled && index !== 'booking') {
+    // A cancellation that does not name this flight reached it only by being listed.
+    if (status === 'cancelled' && !noted.named) originalValues['statusTarget'] = 'listed';
+    if (noted.unsettled) originalValues['unsettled'] = 'booking';
+  }
   return {
     extractionId: extractionId(ref, index),
     flightNumber,

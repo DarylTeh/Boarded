@@ -4,7 +4,8 @@ import { clusterFlights, doubtOf } from './dedupe';
 import { flagAmbiguities, linkReplacements, type Draft } from './links';
 import { hasUnknownAirport, missingFieldsOf, normalizeExtraction, sortKeyOf } from './normalize';
 import { applyNotices } from './notices';
-import { resolveCluster } from './resolve';
+import { indexBy } from './index-by';
+import { openQuestions, resolveCluster, unique } from './resolve';
 import { matchUserLegs, mergeUserLeg } from './user-legs';
 
 /** Identity from the facts first announced, so later delays do not change the id. */
@@ -79,6 +80,20 @@ function applyReview(
   };
 }
 
+/** A message that cannot say which flight it means puts every flight of the booking in doubt. */
+function flagBookings(drafts: Draft[]): void {
+  const byBooking = indexBy(drafts, (d) => d.bookingReferences);
+  for (const draft of drafts) {
+    for (const message of openQuestions(draft.cluster.records)) {
+      const affected = new Set([draft, ...draft.bookingReferences.flatMap(byBooking)]);
+      for (const leg of affected) {
+        leg.doubts.add(message);
+        leg.sourceMessageIds = unique([...leg.sourceMessageIds, message]);
+      }
+    }
+  }
+}
+
 /**
  * Rebuilds every leg from all stored extractions, then re-applies what the user changed. The
  * result depends only on the set of extractions and the user's edits, never on ingest order.
@@ -97,6 +112,7 @@ export function buildLegs(
     ambiguousWith: new Set<Draft>(),
     doubts: new Set(cluster.records.filter(doubtOf).map((f) => f.sourceMessageId)),
   }));
+  flagBookings(clustered);
   const drafts = linkReplacements(applyNotices(clustered));
   flagAmbiguities(drafts);
 

@@ -34,11 +34,38 @@ function latestTime(
   }, null);
 }
 
+/**
+ * A cancellation that names no flight is believed for a listed flight only if an earlier email
+ * already described that flight. Otherwise the listed flight may be the replacement.
+ */
+function unproven(records: ExtractedFlight[]): Set<ExtractedFlight> {
+  const known = new Set<string>();
+  const out = new Set<ExtractedFlight>();
+  for (const f of records) {
+    const listed = f.status === 'cancelled' && f.originalValues['statusTarget'] === 'listed';
+    if (listed && ![...known].some((m) => m !== f.sourceMessageId)) out.add(f);
+    known.add(f.sourceMessageId);
+  }
+  return out;
+}
+
+/** Messages that leave it open which flight they mean: flag this leg and its whole booking. */
+export function openQuestions(records: ExtractedFlight[]): string[] {
+  const doubtful = unproven(records);
+  return unique(
+    records
+      .filter((f) => doubtful.has(f) || f.originalValues['unsettled'] === 'booking')
+      .map((f) => f.sourceMessageId),
+  );
+}
+
 export const unique = (values: string[]) => [...new Set(values)].sort(compareText);
 
 function history(records: ExtractedFlight[]): FlightLeg['statusHistory'] {
   const changes: FlightLeg['statusHistory'] = [];
+  const doubtful = unproven(records);
   for (const f of records) {
+    if (doubtful.has(f)) continue;
     // A forwarded or restated mention cannot revert a later status.
     if (changes.length && isEcho(f)) continue;
     if (changes.at(-1)?.status === f.status) continue;

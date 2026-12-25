@@ -4,12 +4,15 @@
  * mentions a status is at most a review flag.
  */
 import type { FlightStatus } from '../shared/contracts';
+import { flightNumbersIn } from './values';
 
 export type NoticeStatus = Extract<FlightStatus, 'confirmed' | 'delayed' | 'cancelled' | 'changed'>;
 
 export interface Assertion {
   status: NoticeStatus;
   wholeBooking: boolean;
+  /** The flight number the statement is about, as written; null when it names none. */
+  subject: string | null;
   /** Text after the matched words, still to be checked for conditions. */
   rest: string;
 }
@@ -24,11 +27,11 @@ const PREFIX =
 
 const WHOLE = '(?<whole>booking|reservation|itinerary|trip|all (?:of )?(?:your )?flights)';
 const SUBJECT =
-  `(?:(?:your|the|this)\\s+)?(?:flight(?:\\s+${NUMBER})?|${NUMBER}|` +
+  `(?:(?:your|the|this)\\s+)?(?:(?:flight\\s+)?(?<num>${NUMBER})|flight|` +
   `${WHOLE}(?:\\s+(?=[A-Z]*\\d)[A-Z0-9]{6}\\b)?)`;
 /** Route and date qualifiers. "on" must be followed by a date, so "on booking X" does not match. */
 const QUALIFIERS =
-  '(?:\\s*\\([^)]*\\))?(?:\\s+from\\s+[^,.;]{2,60}?)?' +
+  '(?:\\s*\\([^)]*\\))?(?:\\s+from\\s+[^,.;]{2,60}?)?(?:\\s+to\\s+[^,.;]{2,60}?)?' +
   '(?:\\s+on\\s+(?:[A-Za-z]{3,9},?\\s+)?(?:\\d{1,2}[\\s/-]|\\d{4}-|[A-Z][a-z]{2,8}\\s\\d)[^.;]{0,16}?)?';
 /** Negations and hedges are deliberately absent. */
 const ADVERBS =
@@ -59,14 +62,17 @@ const FORMS: Form[] = [
     // "We've cancelled your flight"
     form(status, `${PREFIX}we(?:\\s+have|['’]ve)${ADVERBS}\\s+(?:${verb})\\s+${SUBJECT}\\b`),
     // "Flight SQ638 cancelled"
-    form(status, `${PREFIX}(?:flight\\s+)?${NUMBER}\\s+(?:${verb})${HEADLINE_END}`),
+    form(status, `${PREFIX}(?:flight\\s+)?(?<num>${NUMBER})\\s+(?:${verb})${HEADLINE_END}`),
     // "Status: Cancelled", "Cancelled: CX734 on 05 May"
     form(status, `^\\W*(?:flight\\s+)?status\\s*:\\s*(?:${verb})\\s*[.!]?$`),
     form(
       status,
-      `^\\W*(?:flight\\s+)?(?:${verb})\\s*:\\s*(?=$|${NUMBER}|your\\s+(?:flight|${WHOLE}))`,
+      `^\\W*(?:flight\\s+)?(?:${verb})\\s*:\\s*` +
+        `(?:(?:your\\s+)?(?:flight\\s+)?(?<num>${NUMBER})|$|your\\s+(?:flight|${WHOLE}))`,
     ),
   ]),
+  // "We've had to cancel your flight"
+  form('cancelled', `${PREFIX}we(?:\\s+have|['’]ve)?\\s+had\\s+to\\s+cancel\\s+${SUBJECT}\\b`),
   form(
     'cancelled',
     `^\\W*(?:flight |booking )?cancell?ation (?:notice|confirmation)${HEADLINE_END}`,
@@ -84,9 +90,14 @@ export function assertionIn(sentence: string): Assertion | null {
   for (const { status, pattern } of FORMS) {
     const match = pattern.exec(sentence);
     if (!match) continue;
+    const written = match.groups?.['num'] ?? null;
+    const subject = written ? (flightNumbersIn(`flight ${written}`)[0] ?? null) : null;
+    // The pattern ignores case, so "on 12" can pose as a number: such a match is not a flight.
+    if (written && !subject) continue;
     return {
       status,
       wholeBooking: !!match.groups?.['whole'],
+      subject,
       rest: sentence.slice(match[0].length),
     };
   }

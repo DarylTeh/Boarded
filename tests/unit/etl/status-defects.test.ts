@@ -90,3 +90,61 @@ describe('mark reviewed', () => {
     expect(after.legs[0]?.needsReview).toBe(true);
   });
 });
+
+describe('a cancellation never lands on the replacement flight', () => {
+  it('keeps the target to the flight the sentence is about', async () => {
+    const s = 'Your flight SQ638 has been cancelled and you have been rebooked on SQ636.';
+    expect(await run([...outbound(), ...mail(s + REF)])).toEqual([
+      'SQ636 confirmed review=true',
+      'SQ638 cancelled review=false',
+    ]);
+  });
+
+  it('cancels the booked flight when only the new one is numbered', async () => {
+    const s = 'Your flight has been cancelled and we have rebooked you on SQ636.';
+    // Both are flagged: the email also announces a new flight whose details are not known.
+    expect(await run([...outbound(), ...mail(s + REF)])).toEqual([
+      'SQ636 confirmed review=true',
+      'SQ638 cancelled review=true',
+    ]);
+  });
+
+  it('does not cancel a flight first seen in the cancellation email', async () => {
+    const block =
+      'Flight: SQ 636\nFrom: (SIN)\nTo: (NRT)\nDeparture: 15 Mar 2026 09:00\nArrival: 15 Mar 2026 17:00';
+    const text = `Unfortunately your flight has been cancelled.${REF}\n${block}`;
+    expect(await run([...outbound(), ...mail(text)])).toEqual([
+      'SQ636 confirmed review=true',
+      'SQ638 confirmed review=true',
+    ]);
+  });
+});
+
+describe('explicit cancellations survive trailing offers', () => {
+  it.each([
+    "We've cancelled your flight, and you may be entitled to a refund.",
+    "We've had to cancel flight SQ638, but you can change to another flight for free.",
+    'We have had to cancel your flight and can offer you a refund.',
+    'Your flight SQ638 to Tokyo has been cancelled.',
+  ])('%s', async (s) => {
+    expect(await run([...outbound(), ...mail(s + REF)])).toEqual(['SQ638 cancelled review=false']);
+  });
+});
+
+describe('delay wording at least flags the flight', () => {
+  it.each([
+    'Your flight SQ638 will now depart at 01:30.',
+    'Flight SQ638 is experiencing delays.',
+    'The departure time for SQ638 is now 01:30.',
+    'We are delaying flight SQ638.',
+  ])('%s', async (s) => {
+    expect(await run([...outbound(), ...mail(s + REF)])).not.toEqual([
+      'SQ638 confirmed review=false',
+    ]);
+  });
+
+  it('does not treat a gate move as a schedule change', async () => {
+    const s = 'Your flight SQ638 has been moved to gate C12.';
+    expect(await run([...outbound(), ...mail(s + REF)])).toEqual(['SQ638 confirmed review=true']);
+  });
+});

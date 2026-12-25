@@ -20,9 +20,9 @@ export interface StatusNotice {
   wholeBooking: boolean;
 }
 
-/** Product names and generic plurals that contain status words without reporting a status. */
+/** Product names that contain status words without reporting a status. */
 const NOUN_BOILERPLATE =
-  /\b(free cancell?ation|(cancell?ation|delay|change)s? (policy|policies|insurance|protection|fees?|charges?|cover|terms|waiver)|delays|cancell?ations)\b/gi;
+  /\b(free cancell?ation|(cancell?ation|delay|change)s? (policy|policies|insurance|protection|fees?|charges?|cover|terms|waiver))\b/gi;
 
 /** Conditions and general rules: these describe what would happen, not what did. */
 const HARD_CONDITION =
@@ -31,22 +31,29 @@ const HARD_CONDITION =
 const SOFT_CONDITION = /\b([Ww]hen|[Mm]ight|may|[Cc]ould|[Ww]ould)\b/;
 const GENERIC = /\b(can|policy|policies|terms|insurance|protection)\b/i;
 const POLICY = /\b(policy|policies|terms|insurance|protection)\b/i;
-const ABOUT_THIS_BOOKING = /\byour (flight|booking)\b[^,.]{0,20}\b(has|is|was)\b/i;
+/** The sentence is about this customer's own travel. */
+const SPECIFIC = /\b(your|this) (flight|booking|reservation|trip|itinerary|departure|journey)\b/i;
 /** Self-service instructions, not news. */
 const OPTION =
-  /^\W*(to|how to) (make (a )?)?(change|cancel)|\byou (can|may|could) (still )?(make (a )?)?(change|cancel)/i;
+  /^\W*(to|how to|want to|wish to|need to|would like to)\b[^.]*\b(change|cancel)|\byou (can|may|could) (still )?(make (a )?)?(change|cancel)|\b(manage|change or cancel|cancel or change)\b/i;
+/** A change of gate, seat or meal is not a change to the flight. */
+const NOT_THE_SCHEDULE = /\b(gate|terminal|stand|seat|meal|baggage|belt)\b/i;
+const BARE_PLURAL = /^(delays|cancell?ations)$/i;
 
 /** Deliberately broad: a hit that is not an explicit form only ever raises a review flag. */
 const SIGNALS: [NoticeStatus, RegExp][] = [
   [
     'cancelled',
-    /\b(cancell?(ed|ation)|cancell?ing|(need|needs|had|have|has|forced|going|decided) to cancel|cancel(s|led)? (your|this|the) (flight|booking)|(will not|won['’]t|not) (be )?operat(e|ing)|no longer operating|called off)\b/i,
+    /\b(cancell?(ed|ations?)|cancell?ing|(need|needs|had|have|has|forced|going|decided) to cancel|cancel(s|led)? (your|this|the) (flight|booking)|(will not|won['’]t|not) (be )?operat(e|ing)|no longer operating|called off)\b/i,
   ],
   [
     'changed',
     /\b(rebooked|rescheduled|retimed|new flight|(schedule|itinerary|flight) (change|update)d?|change[sd]? (to|in) (your|the) (flight|booking|itinerary|schedule|departure)|((has|have)( been)?|['’](s|ve)( been)?) (\w+ly )?(changed|replaced|moved)|(changed|moved) your (flight|booking|departure))\b/i,
   ],
-  ['delayed', /\b(delay(ed)?|postponed|running late|pushed back|new departure time)\b/i],
+  [
+    'delayed',
+    /\b(delay(ed|s|ing)?|postponed|running late|pushed back|(new|revised|updated) (departure|arrival) time|(will )?now (depart|leave|arrive)s?|(departure|arrival) time\b[^.]{0,40}\b(is now|has changed|has been (changed|updated|revised)|updated))\b/i,
+  ],
 ];
 
 export const PRECEDENCE: NoticeStatus[] = ['cancelled', 'changed', 'delayed'];
@@ -63,19 +70,29 @@ export interface Verdict {
   status: NoticeStatus;
   certain: boolean;
   wholeBooking: boolean;
+  /** The flight an explicit statement is about; undefined for a mere mention. */
+  subject?: string | null;
 }
 
 const WHOLE = /\b(booking|reservation|itinerary|trip|all (of )?(your )?flights)\b/i;
 const PART = /\b(return|outbound|inbound|connecting|one of|segment|leg|first|second)\b/i;
+const CLAUSE_END = /[,;:]|\s(?:and|but)\s/;
 
 /** A status word that is not an explicit statement: news worth checking, or boilerplate? */
-function isBoilerplate(text: string, at: number): boolean {
-  const clause = text.slice(0, at).split(/[,;:]/).at(-1)?.trim() ?? '';
-  if (HARD_CONDITION.test(clause) || OPTION.test(text)) return true;
-  const specific = flightNumbersIn(text).length > 0 || ABOUT_THIS_BOOKING.test(text);
-  if (specific) return false;
-  if (POLICY.test(text)) return true;
-  if (HARD_CONDITION.test(text.slice(0, at))) return false;
+function isBoilerplate(text: string, found: RegExpExecArray): boolean {
+  const lead =
+    text
+      .slice(0, found.index)
+      .split(/[,;:]|\sbut\s/)
+      .at(-1)
+      ?.trim() ?? '';
+  const tail = text.slice(found.index).split(/[,;:]|\sbut\s/)[0] ?? '';
+  // Conditions and instructions count only in the clause that holds the status word.
+  if (HARD_CONDITION.test(lead) || OPTION.test(`${lead} ${tail}`)) return true;
+  // A sentence about this customer's flight is never thrown away.
+  if (flightNumbersIn(text).length > 0 || SPECIFIC.test(text)) return false;
+  if (BARE_PLURAL.test(found[0]) || POLICY.test(text)) return true;
+  if (HARD_CONDITION.test(text.slice(0, found.index))) return false;
   return [HARD_CONDITION, SOFT_CONDITION, GENERIC].some((p) => p.test(text));
 }
 
@@ -83,15 +100,19 @@ export function classify(sentence: string): Verdict | null {
   const text = sentence.replace(NOUN_BOILERPLATE, ' ').trim();
   const stated = assertionIn(text);
   if (stated) {
+    // Only what directly follows the statement can qualify it; a later clause is separate news.
+    const next = stated.rest.split(CLAUSE_END)[0] ?? '';
     const hedged =
-      HARD_CONDITION.test(stated.rest) || SOFT_CONDITION.test(stated.rest) || text.endsWith('?');
-    if (!hedged) {
-      return { status: stated.status, certain: true, wholeBooking: stated.wholeBooking };
-    }
+      HARD_CONDITION.test(next) ||
+      SOFT_CONDITION.test(next) ||
+      text.endsWith('?') ||
+      (stated.status === 'changed' && NOT_THE_SCHEDULE.test(next));
+    const { status, wholeBooking, subject } = stated;
+    return { status, certain: !hedged, wholeBooking, subject };
   }
   for (const [status, signal] of SIGNALS) {
     const found = signal.exec(text);
-    if (!found || isBoilerplate(text, found.index)) continue;
+    if (!found || isBoilerplate(text, found)) continue;
     return { status, certain: false, wholeBooking: WHOLE.test(text) && !PART.test(text) };
   }
   return null;
@@ -104,10 +125,24 @@ function dateAfterOn(sentence: string): string | null {
 
 export function readNotices(subject: string, body: string): StatusNotice[] {
   const plainSubject = subject.replace(/^\s*((fwd?|re)\s*:\s*)+/i, '');
-  return [plainSubject, ...sentencesOf(body)].flatMap((sentence) => {
+  return [plainSubject, ...sentencesOf(body)].flatMap((sentence): StatusNotice[] => {
     const verdict = classify(sentence);
     if (!verdict) return [];
-    return { ...verdict, flights: flightNumbersIn(sentence), date: dateAfterOn(sentence) };
+    const { status, certain, wholeBooking } = verdict;
+    const named = flightNumbersIn(sentence);
+    const date = dateAfterOn(sentence);
+    if (verdict.subject === undefined)
+      return [{ status, certain, wholeBooking, flights: named, date }];
+    // An explicit statement is about its own subject only. Any other flight in the sentence
+    // (often the replacement) is merely mentioned, which is worth a look but changes nothing.
+    const about = verdict.subject ? [verdict.subject] : [];
+    const others = named.filter((n) => n !== verdict.subject);
+    const stated: StatusNotice = { status, certain, wholeBooking, flights: about, date };
+    if (!others.length) return [stated];
+    return [
+      stated,
+      { status: 'changed', certain: false, wholeBooking: false, flights: others, date: null },
+    ];
   });
 }
 
@@ -124,17 +159,36 @@ export function scopeNotices(notices: StatusNotice[], listed: number): StatusNot
   });
 }
 
+export interface FlightStatusReading {
+  status: NoticeStatus;
+  doubt: NoticeStatus | null;
+  /** The statement named this flight, rather than reaching it by being listed in the email. */
+  named: boolean;
+  /** Which flight the statement means is open, so the rest of the booking needs a look too. */
+  unsettled: boolean;
+}
+
 /** The status plainly asserted for a flight, and any status only hinted at. */
-export function statusFor(
-  flight: string | null,
-  notices: StatusNotice[],
-): { status: NoticeStatus; doubt: NoticeStatus | null } {
+export function statusFor(flight: string | null, notices: StatusNotice[]): FlightStatusReading {
   const relevant = notices.filter(
     (n) => !n.flights.length || (flight && n.flights.includes(flight)),
   );
   const find = (certain: boolean) =>
     PRECEDENCE.find((s) => relevant.some((n) => n.status === s && n.certain === certain));
   const status = find(true) ?? 'confirmed';
+  const named = relevant.some(
+    (n) => n.certain && n.status === status && !!flight && n.flights.includes(flight),
+  );
+  // "Cancelled" beside rebooking wording: a listed flight is as likely the replacement.
+  if (status === 'cancelled' && !named && notices.some((n) => n.status === 'changed')) {
+    const changed = relevant.some((n) => n.certain && n.status === 'changed');
+    return {
+      status: changed ? 'changed' : 'confirmed',
+      doubt: 'cancelled',
+      named: false,
+      unsettled: true,
+    };
+  }
   const doubt = find(false);
-  return { status, doubt: doubt && doubt !== status ? doubt : null };
+  return { status, doubt: doubt && doubt !== status ? doubt : null, named, unsettled: false };
 }

@@ -30,6 +30,14 @@ Target selection has the same shape: any of "booking", "trip" or "itinerary" mea
   "reviewed" field in the shared contracts and a button in the UI (contract change, needs approval).
 - Then test against real, redacted airline emails; invented phrases cannot show this is complete.
 
+## Follow-up after the redesign
+QA then found gaps in the first implementation, now fixed with tests in the same file:
+- A statement applies only to the flight it is about; other flights in the sentence are flagged.
+- A cancellation naming no flight is believed for a listed flight only if an earlier email already
+  described that flight. Otherwise that flight and the rest of the booking are flagged.
+- Sentences about the customer's own flight are never discarded as boilerplate.
+- More delay wording raises a flag ("will now depart", "experiencing delays", "delaying").
+
 ## Logs
 All 9 cases below failed on commit 096a073's status code (`Tests 9 failed (9)`).
 
