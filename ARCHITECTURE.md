@@ -56,3 +56,18 @@ in src/app. No other module changes.
 ## Debugging
 .claude/.state/verify.log for check output; an ExtractedFlight's ruleId and originalValues explain
 any extracted field; a FlightLeg's sourceMessageIds and statusHistory explain merges and status.
+
+## Module entry points (wired by src/app)
+    connectors/index.ts  createInboxService({ repository, vault, mockDirectory, env, openExternal,
+                           onMessages(refs, contentSource): Promise<void> }): InboxService
+    extractors/index.ts  createFlightExtractor(): FlightExtractor
+    etl/index.ts         createFlightHistoryService({ repository, airports, now? }):
+                           FlightHistoryService & { ingest(flights: ExtractedFlight[]): Promise<HistorySnapshot> }
+    ui/index.ts          BoardedApp(props: { services: { inbox, history, render }, airports,
+                           PreviewComponent: ComponentType<{ input: RendererInput }> }); imports ui/styles.css
+    renderer/preview.ts  VideoPreview({ input: RendererInput })
+    renderer/render.ts   renderVideo(input, outputPath,
+                           onProgress({ stage, renderedFrames, totalFrames })): Promise<void>
+    persistence/index.ts openDatabase, createSqliteRepository, loadVaultKey, createVault
+Shared helpers: utils/geo (greatCircleKm), utils/ids (stableId), utils/airport-directory,
+utils/renderer-input (buildRendererInput, isActiveLeg), events/emitter, constants/video.
