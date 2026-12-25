@@ -1,0 +1,14 @@
+{
+  "scenario": "multi-leg",
+  "messageId": "m12",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Emirates <do-not-reply@emirates.com>",
+  "subject": "Your itinerary P8QF3H",
+  "receivedAt": "2026-08-05T12:00:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nYour booking is confirmed.\nBooking reference: P8QF3H\n\nFlight: EK 353\nFrom: Singapore (SIN)\nTo: Dubai (DXB)\nDeparture: 10 Sep 2026 02:15\nArrival: 10 Sep 2026 05:30\n\nFlight: EK 003\nFrom: Dubai (DXB)\nTo: London Heathrow (LHR)\nDeparture: 10 Sep 2026 07:45\nArrival: 10 Sep 2026 12:30\n",
+    "html": null
+  }
+}

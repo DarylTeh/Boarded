@@ -1,0 +1,14 @@
+{
+  "scenario": "rebooked",
+  "messageId": "m08",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Qantas <yourbooking@qantas.com.au>",
+  "subject": "You have been rebooked - R9TT4C",
+  "receivedAt": "2026-06-01T05:45:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nYou have been rebooked. QF 405 on 12 Jun 2026 has been replaced.\nBooking reference: R9TT4C\n\nNew flight\nFlight: QF 419\nFrom: Sydney (SYD)\nTo: Melbourne (MEL)\nDeparture: 12 Jun 2026 09:00\nArrival: 12 Jun 2026 10:35\n",
+    "html": null
+  }
+}

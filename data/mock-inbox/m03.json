@@ -1,0 +1,14 @@
+{
+  "scenario": "skyscanner-scoot-duplicate",
+  "messageId": "m03",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Scoot <itinerary@flyscoot.com>",
+  "subject": "Scoot itinerary K7PD2W",
+  "receivedAt": "2026-02-02T09:00:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nYour booking is confirmed.\nBooking reference: K7PD2W\n\nFlight: TR 610\nFrom: Singapore (SIN)\nTo: Bangkok Suvarnabhumi (BKK)\nDeparture: 20 Apr 2026 06:35\nArrival: 20 Apr 2026 08:00\n",
+    "html": null
+  }
+}

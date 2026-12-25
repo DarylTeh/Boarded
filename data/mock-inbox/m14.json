@@ -1,0 +1,14 @@
+{
+  "scenario": "not-a-flight",
+  "messageId": "m14",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Travel Deals <promo@example.com>",
+  "subject": "Flight sale: fares to Tokyo from $199",
+  "receivedAt": "2026-08-20T00:00:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Book now! Singapore to Tokyo fares on sale. Terms apply.\n",
+    "html": null
+  }
+}

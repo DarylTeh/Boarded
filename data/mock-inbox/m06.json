@@ -1,0 +1,14 @@
+{
+  "scenario": "cancelled",
+  "messageId": "m06",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Cathay Pacific <notification@cathaypacific.com>",
+  "subject": "Cancelled: CX734 on 05 May 2026",
+  "receivedAt": "2026-04-20T11:30:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nWe regret that your flight has been cancelled.\nBooking reference: H3NV8Q\n\nFlight: CX 734\nFrom: Singapore (SIN)\nTo: Hong Kong (HKG)\nDeparture: 05 May 2026 09:10\nArrival: 05 May 2026 13:05\n",
+    "html": null
+  }
+}

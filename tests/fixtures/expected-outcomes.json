@@ -1,0 +1,137 @@
+{
+  "scenarios": [
+    {
+      "id": "booking-sia-duplicate",
+      "messageIds": ["m01", "m02", "m13"],
+      "tripCount": 1,
+      "legs": [
+        {
+          "flightNumber": "SQ638",
+          "from": "SIN",
+          "to": "NRT",
+          "date": "2026-03-14",
+          "status": "confirmed",
+          "active": true,
+          "sourceMessageIds": ["m01", "m02", "m13"]
+        }
+      ]
+    },
+    {
+      "id": "skyscanner-scoot-duplicate",
+      "messageIds": ["m03", "m04"],
+      "tripCount": 1,
+      "legs": [
+        {
+          "flightNumber": "TR610",
+          "from": "SIN",
+          "to": "BKK",
+          "date": "2026-04-20",
+          "status": "confirmed",
+          "active": true,
+          "sourceMessageIds": ["m03", "m04"]
+        }
+      ]
+    },
+    {
+      "id": "cancelled",
+      "messageIds": ["m05", "m06"],
+      "tripCount": 1,
+      "legs": [
+        {
+          "flightNumber": "CX734",
+          "from": "SIN",
+          "to": "HKG",
+          "date": "2026-05-05",
+          "status": "cancelled",
+          "active": false,
+          "sourceMessageIds": ["m05", "m06"]
+        }
+      ]
+    },
+    {
+      "id": "rebooked",
+      "messageIds": ["m07", "m08"],
+      "tripCount": 1,
+      "legs": [
+        {
+          "flightNumber": "QF405",
+          "from": "SYD",
+          "to": "MEL",
+          "date": "2026-06-12",
+          "status": "superseded",
+          "active": false,
+          "sourceMessageIds": ["m07", "m08"]
+        },
+        {
+          "flightNumber": "QF419",
+          "from": "SYD",
+          "to": "MEL",
+          "date": "2026-06-12",
+          "status": "changed",
+          "active": true,
+          "sourceMessageIds": ["m08"]
+        }
+      ]
+    },
+    {
+      "id": "delayed",
+      "messageIds": ["m09", "m10"],
+      "tripCount": 1,
+      "legs": [
+        {
+          "flightNumber": "TG404",
+          "from": "BKK",
+          "to": "SIN",
+          "date": "2026-07-18",
+          "status": "delayed",
+          "active": true,
+          "sourceMessageIds": ["m09", "m10"]
+        }
+      ]
+    },
+    {
+      "id": "partial-missing-flight-number",
+      "messageIds": ["m11"],
+      "tripCount": 1,
+      "legs": [
+        {
+          "flightNumber": null,
+          "from": "SIN",
+          "to": "DPS",
+          "date": "2026-08-22",
+          "status": "confirmed",
+          "active": true,
+          "sourceMessageIds": ["m11"],
+          "needsReview": true,
+          "missingFields": ["flightNumber", "departureTime", "arrivalTime"]
+        }
+      ]
+    },
+    {
+      "id": "multi-leg",
+      "messageIds": ["m12"],
+      "tripCount": 1,
+      "legs": [
+        {
+          "flightNumber": "EK353",
+          "from": "SIN",
+          "to": "DXB",
+          "date": "2026-09-10",
+          "status": "confirmed",
+          "active": true,
+          "sourceMessageIds": ["m12"]
+        },
+        {
+          "flightNumber": "EK003",
+          "from": "DXB",
+          "to": "LHR",
+          "date": "2026-09-10",
+          "status": "confirmed",
+          "active": true,
+          "sourceMessageIds": ["m12"]
+        }
+      ]
+    },
+    { "id": "not-a-flight", "messageIds": ["m14"], "tripCount": 0, "legs": [] }
+  ]
+}

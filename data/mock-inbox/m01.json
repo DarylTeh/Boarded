@@ -1,0 +1,14 @@
+{
+  "scenario": "booking-sia-duplicate",
+  "messageId": "m01",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Singapore Airlines <no-reply@singaporeair.com>",
+  "subject": "Your e-ticket itinerary - ZQX7LM",
+  "receivedAt": "2026-01-10T03:12:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nYour booking is confirmed.\nBooking reference: ZQX7LM\n\nFlight: SQ 638\nFrom: Singapore (SIN)\nTo: Tokyo Narita (NRT)\nDeparture: 14 Mar 2026 23:55\nArrival: 15 Mar 2026 08:00\n",
+    "html": null
+  }
+}

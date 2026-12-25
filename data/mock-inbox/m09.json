@@ -1,0 +1,14 @@
+{
+  "scenario": "delayed",
+  "messageId": "m09",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Thai Airways <eticket@thaiairways.com>",
+  "subject": "E-ticket W2LK9A",
+  "receivedAt": "2026-05-11T07:00:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nYour booking is confirmed.\nBooking reference: W2LK9A\n\nFlight: TG 404\nFrom: Bangkok Suvarnabhumi (BKK)\nTo: Singapore (SIN)\nDeparture: 18 Jul 2026 13:10\nArrival: 18 Jul 2026 16:30\n",
+    "html": null
+  }
+}

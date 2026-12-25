@@ -1,0 +1,14 @@
+{
+  "scenario": "partial-missing-flight-number",
+  "messageId": "m11",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Garuda Indonesia <no-reply@garuda-indonesia.com>",
+  "subject": "Your itinerary B4MZ6E",
+  "receivedAt": "2026-07-30T10:00:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nYour booking is confirmed.\nBooking reference: B4MZ6E\n\nFrom: Singapore (SIN)\nTo: Bali Denpasar (DPS)\nDeparture: 22 Aug 2026\n",
+    "html": null
+  }
+}

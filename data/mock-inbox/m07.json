@@ -1,0 +1,14 @@
+{
+  "scenario": "rebooked",
+  "messageId": "m07",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Qantas <yourbooking@qantas.com.au>",
+  "subject": "Booking confirmation R9TT4C",
+  "receivedAt": "2026-04-02T00:15:00Z",
+  "threadId": null,
+  "content": {
+    "text": "Dear Alex Traveller,\n\nYour booking is confirmed.\nBooking reference: R9TT4C\n\nFlight: QF 405\nFrom: Sydney (SYD)\nTo: Melbourne (MEL)\nDeparture: 12 Jun 2026 07:00\nArrival: 12 Jun 2026 08:35\n",
+    "html": null
+  }
+}

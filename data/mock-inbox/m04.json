@@ -1,0 +1,14 @@
+{
+  "scenario": "skyscanner-scoot-duplicate",
+  "messageId": "m04",
+  "accountId": "acc-mock-personal",
+  "provider": "mock",
+  "sender": "Skyscanner <bookings@skyscanner.net>",
+  "subject": "Booking confirmation: Singapore to Bangkok",
+  "receivedAt": "2026-02-02T09:04:00Z",
+  "threadId": null,
+  "content": {
+    "text": null,
+    "html": "<html><body><h1>Your trip is booked</h1><p>Booking reference: SKY-903377</p><table><tr><td>Flight</td><td>TR610</td></tr><tr><td>From</td><td>Singapore (SIN)</td></tr><tr><td>To</td><td>Bangkok Suvarnabhumi (BKK)</td></tr><tr><td>Departure</td><td>20 April 2026 06:35</td></tr><tr><td>Arrival</td><td>20 April 2026 08:00</td></tr></table><script>alert('never executed')</script></body></html>"
+  }
+}

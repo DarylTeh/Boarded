@@ -1,0 +1,14 @@
+{
+  "scenario": "booking-sia-duplicate",
+  "messageId": "m02",
+  "accountId": "acc-mock-work",
+  "provider": "mock",
+  "sender": "Booking.com <noreply@booking.com>",
+  "subject": "Your flight booking is confirmed",
+  "receivedAt": "2026-01-10T03:20:00Z",
+  "threadId": null,
+  "content": {
+    "text": null,
+    "html": "<html><body><h1>Booking confirmation</h1><p>Booking reference: BKG-55120931</p><table><tr><td>Flight</td><td>SQ-638</td></tr><tr><td>From</td><td>Singapore (SIN)</td></tr><tr><td>To</td><td>Tokyo Narita (NRT)</td></tr><tr><td>Departure</td><td>2026-03-14 23:55</td></tr><tr><td>Arrival</td><td>2026-03-15 08:00</td></tr></table><script>alert('never executed')</script></body></html>"
+  }
+}
