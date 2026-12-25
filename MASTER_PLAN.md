@@ -1,6 +1,6 @@
 # Master plan
 
-Status: modules built and integrated; in QA fixes before release.
+Status: modules built and integrated; QA signed off with warnings; releasing to main.
 
 ## Milestones
 | # | Milestone | Depends on | Risk | Accepted when |

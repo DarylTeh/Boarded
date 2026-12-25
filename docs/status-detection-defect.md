@@ -60,6 +60,10 @@ Regression tests: `tests/unit/etl/status-review.test.ts`.
 Still open, all minor: editing a flight settles its current flag without "Mark reviewed"; a
 capitalised list item more than four lines after its introducer sets a flagged status; every
 superseded flight needs a tick; a status change has no undo entry (pick the previous value).
+Also from the last QA pass: two flights with hand-set statuses that later merge leave a visible
+duplicate to delete; "Use the email's status" marks the flight reviewed when the mail already
+agrees; a single bullet under an introducer without if/when ("Refunds may be requested for:")
+sets a flagged status.
 
 Known gaps (now always flagged, never silent): a cancellation naming no flight, in an email that
 lists a different flight already known, cancels the listed one; "changed from SQ638 to SQ636"
