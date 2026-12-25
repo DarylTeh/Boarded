@@ -63,7 +63,7 @@ function AccountRow({ account, inbox }: { account: InboxAccount; inbox: InboxSta
       </div>
       {confirming ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm">Disconnect this inbox?</span>
+          <span className="text-sm">Disconnect this inbox? Flights already imported are kept.</span>
           <button
             type="button"
             className="btn border-pink text-pink"

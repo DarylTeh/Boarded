@@ -6,8 +6,14 @@ export type HistoryItem =
   | { kind: 'month'; key: string; month: string; count: number }
   | { kind: 'leg'; key: string; leg: FlightLeg };
 
-const chrono = (l: FlightLeg) =>
-  `${l.departureTime?.localDate ?? ''}|${l.departureTime?.localTime ?? ''}|${l.sortKey}|${l.id}`;
+/** The departure instant: utc when derived, else the local date and time read as if utc. */
+function instant({ departureTime: time }: FlightLeg): number {
+  if (time?.utc) return Date.parse(time.utc);
+  return time?.localDate ? Date.parse(`${time.localDate}T${time.localTime ?? '00:00'}:00Z`) : 0;
+}
+
+const newestFirst = (a: FlightLeg, b: FlightLeg) =>
+  instant(b) - instant(a) || `${b.sortKey}|${b.id}`.localeCompare(`${a.sortKey}|${a.id}`);
 
 export function searchText(leg: FlightLeg, airports: AirportDirectory): string {
   const place = (code: string | null) => {
@@ -43,15 +49,18 @@ export function filterLegs(
 /** Month headings newest first, one item per leg; undated legs come last. */
 export function groupByMonth(legs: readonly FlightLeg[]): HistoryItem[] {
   const months = new Map<string, FlightLeg[]>();
-  const sorted = [...legs].sort((a, b) => (chrono(a) < chrono(b) ? 1 : -1));
-  for (const leg of sorted) {
+  for (const leg of legs) {
     const month = leg.departureTime?.localDate?.slice(0, 7) ?? UNDATED;
     const bucket = months.get(month);
     if (bucket) bucket.push(leg);
     else months.set(month, [leg]);
   }
-  return [...months].flatMap(([month, list]): HistoryItem[] => [
-    { kind: 'month', key: `month-${month}`, month, count: list.length },
-    ...list.map((leg): HistoryItem => ({ kind: 'leg', key: leg.id, leg })),
-  ]);
+  // Months follow the local date shown on the row; instants only order flights within one.
+  const rank = (month: string) => (month === UNDATED ? '' : month);
+  return [...months]
+    .sort(([a], [b]) => rank(b).localeCompare(rank(a)))
+    .flatMap(([month, list]): HistoryItem[] => [
+      { kind: 'month', key: `month-${month}`, month, count: list.length },
+      ...list.sort(newestFirst).map((leg): HistoryItem => ({ kind: 'leg', key: leg.id, leg })),
+    ]);
 }

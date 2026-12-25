@@ -53,8 +53,8 @@ interface Props {
 }
 
 export function CustomizeStep({ airports, settings, PreviewComponent }: Props) {
-  const { visible, input, selectedCount } = settings;
-  const ids = visible.map((t) => t.id);
+  const { visible, selectable, input, selectedCount } = settings;
+  const ids = selectable.map((t) => t.id);
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="flex min-w-0 flex-col gap-4">
@@ -101,13 +101,13 @@ export function CustomizeStep({ airports, settings, PreviewComponent }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           <p role="status" className="m-0 mr-auto">
             <strong>
-              {selectedCount} of {visible.length} trips selected
+              {selectedCount} of {selectable.length} trips selected
             </strong>
             <span className="text-muted">
               {' '}
               · about {Math.round(input.totalDistanceKm).toLocaleString('en-US')} km
               {input.excludedLegCount > 0 &&
-                ` · ${input.excludedLegCount} flights left out (cancelled, replaced or unknown airport)`}
+                ` · ${input.excludedLegCount} ${input.excludedLegCount === 1 ? 'flight' : 'flights'} left out (cancelled, replaced or unknown airport)`}
             </span>
           </p>
           <button type="button" className="btn" onClick={() => settings.setSelected(ids, true)}>
