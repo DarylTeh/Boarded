@@ -116,6 +116,49 @@ describe('a status read from an email is never silent', () => {
   });
 });
 
+describe('a reviewed flight whose status later flips', () => {
+  const unnamed = () => later('Your flight has been cancelled.', 'm');
+
+  it('is flagged again when an older confirmation turns up', async () => {
+    const history = service();
+    const [leg] = (await history.ingest(unnamed())).legs;
+    expect(show([leg as Row])).toEqual(FLAGGED);
+    expect(show((await history.markReviewed(leg?.id ?? '')).legs)).toEqual(QUIET);
+    expect(show((await history.ingest(first())).legs)).toEqual(['SQ638 cancelled review=true']);
+    // The flag stays until the user looks, then clears for good.
+    expect(show((await history.ingest(first())).legs)).toEqual(['SQ638 cancelled review=true']);
+    const id = (await history.snapshot()).legs[0]?.id ?? '';
+    await history.markReviewed(id);
+    expect(show((await history.ingest(first())).legs)).toEqual(['SQ638 cancelled review=false']);
+  });
+
+  it('is flagged again on an edited flight too', async () => {
+    const history = service();
+    const [leg] = (await history.ingest(unnamed())).legs;
+    if (!leg) throw new Error('no leg');
+    const draft = {
+      flightNumber: leg.flightNumber,
+      departureAirport: leg.departureAirport,
+      departureTime: leg.departureTime && { ...leg.departureTime, localTime: '22:00' },
+      arrivalAirport: leg.arrivalAirport,
+      arrivalTime: leg.arrivalTime,
+    };
+    expect(show((await history.updateLeg(leg.id, draft)).legs)).toEqual(QUIET);
+    expect(show((await history.ingest(first())).legs)).toEqual(['SQ638 cancelled review=true']);
+  });
+});
+
+describe('hard-wrapped prose', () => {
+  it.each([
+    'Please read this email to see if\nanything affects you. We are sorry to inform you that your flight has been\ncancelled due to operational reasons.',
+    'We will let you know when\nyour flight has been cancelled or changed. Your flight SQ638 has been cancelled.',
+    'Your flight on 12 May:\nYour flight has been cancelled.',
+  ])('does not hide a cancellation: %s', async (text) => {
+    const result = await run([...first(), ...later(text.replaceAll('\\n', '\n'))]);
+    expect(result).toEqual(['SQ638 cancelled review=true']);
+  });
+});
+
 describe('a status set by hand', () => {
   const cancelled = () => [...first(), ...later('Your flight SQ638 has been cancelled.')];
 
@@ -152,7 +195,19 @@ describe('a status set by hand', () => {
     const [leg] = (await history.ingest(cancelled())).legs;
     await history.setStatus(leg?.id ?? '', 'confirmed');
     const cleared = await history.setStatus(leg?.id ?? '', null);
-    expect(show(cleared.legs)).toEqual(['SQ638 cancelled review=false']);
+    expect(cleared.legs[0]?.userStatus).toBeNull();
+    // Back to the email's reading, which the user has to confirm again.
+    expect(show(cleared.legs)).toEqual(['SQ638 cancelled review=true']);
+  });
+
+  it('follows the flight when a later email completes it and its id changes', async () => {
+    const history = service();
+    const [leg] = (await history.ingest(booking({ id: 'a', to: '' }))).legs;
+    await history.setStatus(leg?.id ?? '', 'cancelled');
+    const after = await history.ingest(booking({ id: 'c', at: '2026-01-05T00:00:00Z' }));
+    expect(after.legs.map((l) => [l.flightNumber, l.arrivalAirport, l.status])).toEqual([
+      ['SQ638', 'NRT', 'cancelled'],
+    ]);
   });
 
   it('works on a manual entry', async () => {

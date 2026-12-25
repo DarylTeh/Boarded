@@ -74,7 +74,7 @@ interface Props {
   onEdit: (leg: FlightLeg) => void;
   onDelete: (leg: FlightLeg) => void;
   onReviewed: (leg: FlightLeg) => void;
-  onStatus: (leg: FlightLeg, status: UserStatus) => void;
+  onStatus: (leg: FlightLeg, status: UserStatus | null) => void;
 }
 
 const CHOICES: UserStatus[] = ['confirmed', 'delayed', 'changed', 'cancelled'];
@@ -114,7 +114,7 @@ export const LegRow = memo(function LegRow({
           className={`badge cursor-pointer bg-transparent ${status.color}`}
           value={leg.status}
           disabled={saving}
-          onChange={(e) => onStatus(leg, e.target.value as UserStatus)}
+          onChange={(e) => onStatus(leg, e.target.value ? (e.target.value as UserStatus) : null)}
         >
           {leg.status === 'superseded' && (
             <option value="superseded" disabled>
@@ -126,6 +126,7 @@ export const LegRow = memo(function LegRow({
               {STATUS[s].label}
             </option>
           ))}
+          {leg.userStatus && <option value="">Use the email's status</option>}
         </select>
       </div>
       <div

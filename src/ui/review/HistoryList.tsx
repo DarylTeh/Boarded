@@ -12,7 +12,7 @@ interface Props {
   editor: LegEditorState;
   onDelete: (leg: FlightLeg) => void;
   onReviewed: (leg: FlightLeg) => void;
-  onStatus: (leg: FlightLeg, status: UserStatus) => void;
+  onStatus: (leg: FlightLeg, status: UserStatus | null) => void;
 }
 
 export function HistoryList({ items, airports, editor, onDelete, onReviewed, onStatus }: Props) {

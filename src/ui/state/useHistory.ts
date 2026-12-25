@@ -164,13 +164,18 @@ export function useHistory(history: FlightHistoryService, bus: ToastBus) {
   );
 
   const setStatus = useCallback(
-    (leg: FlightLeg, status: UserStatus) =>
+    (leg: FlightLeg, status: UserStatus | null) =>
       run(
         (s) => ({
           ...s,
           legs: s.legs.map((l) =>
             l.id === leg.id
-              ? { ...l, status, userStatus: status, needsReview: l.missingFields.length > 0 }
+              ? {
+                  ...l,
+                  status: status ?? l.status,
+                  userStatus: status,
+                  needsReview: status ? l.missingFields.length > 0 : l.needsReview,
+                }
               : l,
           ),
         }),

@@ -73,7 +73,9 @@ export const sentencesOf = (text: string): string[] =>
 
 /** A line that opens a list of conditions: "You are entitled to a refund if:". */
 const INTRODUCER =
-  /\b(if|when|where|unless|in case|in the event|following|covered|entitled|eligible|appl(y|ies)|can|may)\b[^.!?]*:\s*$|\b(if|when|where|unless)\s*$/i;
+  /\b(if|when|where|unless|in case|in the event|following|covered|entitled|eligible|appl(y|ies))\b[^.!?]*:\s*$/i;
+/** Without the colon it may be wrapped prose, so it opens a list only before a bullet. */
+const DANGLING = /\b(if|when|where|unless)\s*$/i;
 const BULLET = /^(?:[-*•·–—▪◦]|\d{1,2}[.)])\s+/;
 /** Lines after an introducer that are doubted while no list item has appeared yet. */
 const LIST_REACH = 4;
@@ -99,7 +101,7 @@ export function sentencesIn(text: string): { text: string; list: ListContext }[]
     if (open > 0) context.push(item ? 'item' : 'near');
     else context.push(sibling ? 'near' : null);
     started = open > 0 && (started || item);
-    if (INTRODUCER.test(line)) {
+    if (INTRODUCER.test(line) || (DANGLING.test(line) && BULLET.test(lines[i + 1] ?? ''))) {
       open = LIST_REACH;
       started = false;
     } else if (open > 0 && !started) open -= 1;

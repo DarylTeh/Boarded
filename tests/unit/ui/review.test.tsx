@@ -89,6 +89,9 @@ describe('history list', () => {
     });
     await waitFor(() => expect(history.setStatus).toHaveBeenCalledWith('late', 'confirmed'));
     await waitFor(() => expect(screen.queryByText(/appears to say/)).toBeNull());
+    // A status set by hand can be handed back to the mail.
+    fireEvent.change(screen.getByLabelText('Status of SQ2 SIN to NRT'), { target: { value: '' } });
+    await waitFor(() => expect(history.setStatus).toHaveBeenLastCalledWith('late', null));
   });
 
   it('debounces search', async () => {

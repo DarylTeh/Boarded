@@ -51,7 +51,15 @@ confirmed flight silently. The fix changes the failure mode instead of adding on
   `setStatus`, contract change). It wins over the mail, survives re-syncs and can be cleared.
 - Lists: after a line that opens a list of conditions, bulleted or lower-case items that name no
   flight are ignored and other lines only flag; a bulleted statement naming no flight only flags.
+Follow-up from QA of that round: a reviewed or edited flight whose mail status later flips (an
+older confirmation turns up and makes a doubted cancellation count) is flagged again; a wrapped
+line ending in "if" or "when" opens a list only before a bullet; a hand-set status follows the
+flight when its id changes, and the status menu can hand the status back to the mail.
 Regression tests: `tests/unit/etl/status-review.test.ts`.
+
+Still open, all minor: editing a flight settles its current flag without "Mark reviewed"; a
+capitalised list item more than four lines after its introducer sets a flagged status; every
+superseded flight needs a tick; a status change has no undo entry (pick the previous value).
 
 Known gaps (now always flagged, never silent): a cancellation naming no flight, in an email that
 lists a different flight already known, cancels the listed one; "changed from SQ638 to SQ636"

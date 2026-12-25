@@ -62,17 +62,35 @@ function toLeg(draft: Draft, id: string, airports: AirportDirectory): FlightLeg 
 }
 
 /**
- * A status other than confirmed always comes from reading an email, and that reading can be
- * wrong. So it is never silent: the email that set it stays a doubt until the user has seen it.
+ * A status other than confirmed, and any later change of status, comes from reading an email, and
+ * that reading can be wrong. These are the emails that have to be seen before it is trusted.
  */
+const statusMessages = (draft: Draft): string[] =>
+  draft.statusHistory.flatMap((change, i) =>
+    (i > 0 || change.status !== 'confirmed') && change.sourceMessageId
+      ? [change.sourceMessageId]
+      : [],
+  );
+
+/** A status read from mail is never silent: its emails stay doubts until the user has seen them. */
 function flagStatusChanges(drafts: Draft[]): void {
-  for (const draft of drafts) {
-    for (const change of draft.statusHistory) {
-      if (change.status !== 'confirmed' && change.sourceMessageId) {
-        draft.doubts.add(change.sourceMessageId);
-      }
-    }
-  }
+  for (const draft of drafts) for (const m of statusMessages(draft)) draft.doubts.add(m);
+}
+
+/**
+ * Reviewing settles emails, not outcomes. When the status the mail gives has changed since the
+ * leg was stored (an older email turned up and made a doubted notice count), the emails behind
+ * the status are open again, and the leg is flagged whatever the user settled before.
+ */
+function reopen(leg: FlightLeg, stored: FlightLeg | undefined, draft: Draft) {
+  const reviewed = stored?.reviewedMessageIds;
+  const again = new Set(statusMessages(draft));
+  const flipped = !!stored && !stored.userStatus && stored.status !== leg.status && again.size > 0;
+  if (!flipped) return { leg, reviewed };
+  return {
+    leg: { ...leg, needsReview: true },
+    reviewed: reviewed?.filter((m) => !again.has(m)),
+  };
 }
 
 /**
@@ -155,8 +173,7 @@ export function buildLegs(
   const ids = computed.map((leg, i) => matches.get(i)?.id ?? leg.id);
   const idByDraft = new Map(drafts.map((d, i) => [d, ids[i] ?? '']));
   const idOf = (draft: Draft) => idByDraft.get(draft) ?? '';
-  const reviewed = new Map(existing.map((l) => [l.id, l.reviewedMessageIds]));
-  const chosen = new Map(existing.map((l) => [l.id, l.userStatus]));
+  const stored = new Map(existing.map((l) => [l.id, l]));
   const legs = drafts.map((draft, i) => {
     const linked: FlightLeg = {
       ...toLeg(draft, idOf(draft), airports),
@@ -166,8 +183,10 @@ export function buildLegs(
     };
     const user = matches.get(i);
     const merged = user ? mergeUserLeg(user, linked, draft.doubts) : linked;
-    const checked = applyReview(merged, reviewed.get(merged.id), airports, draft);
-    return applyUserStatus(checked, chosen.get(merged.id));
+    const before = stored.get(merged.id);
+    const { leg, reviewed } = reopen(merged, before, draft);
+    const checked = applyReview(leg, reviewed, airports, draft);
+    return applyUserStatus(checked, before?.userStatus);
   });
   const matched = new Set([...matches.values()].map((l) => l.id));
   const current = new Set(ids);
@@ -177,4 +196,6 @@ export function buildLegs(
 }
 
 export const isUserTouched = (leg: FlightLeg) =>
-  leg.userEdited || (leg.deletedAt !== null && leg.sourceMessageIds.length > 0);
+  leg.userEdited ||
+  leg.userStatus !== null ||
+  (leg.deletedAt !== null && leg.sourceMessageIds.length > 0);

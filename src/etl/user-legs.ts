@@ -24,7 +24,10 @@ export function matchUserLegs(
   existing: FlightLeg[],
 ): Map<number, FlightLeg> {
   const users = existing.filter(
-    (l) => l.userEdited || (l.deletedAt !== null && l.sourceMessageIds.length > 0),
+    (l) =>
+      l.userEdited ||
+      l.userStatus !== null ||
+      (l.deletedAt !== null && l.sourceMessageIds.length > 0),
   );
   // Only legs sharing an id, a message or (for manual entries) a flight and day can score.
   const indexed = computed.map((leg, index) => ({ leg, index }));
