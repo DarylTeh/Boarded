@@ -53,8 +53,8 @@ export interface City {
   appearsAt: number;
 }
 
-/** Unique airports in journey order. */
-export function journeyCities(input: RendererInput, timeline: Timeline): City[] {
+/** Unique airports by code, with the frame each is first labelled. */
+export function journeyCities(input: RendererInput, timeline: Timeline): Map<string, City> {
   const cities = new Map<string, City>();
   input.legs.forEach((leg, i) => {
     const start = timeline.legs[i]?.start ?? 0;
@@ -65,7 +65,22 @@ export function journeyCities(input: RendererInput, timeline: Timeline): City[] 
       if (!cities.has(point.iata)) cities.set(point.iata, { ...point, appearsAt });
     }
   });
-  return [...cities.values()];
+  return cities;
+}
+
+/** Bounds on the per-frame search for cities to label. */
+const RECENT_LEGS = 60;
+const RECENT_CITIES = 24;
+
+/** Codes of the most recently visited airports, newest first. */
+function recentCities(input: RendererInput, index: number): string[] {
+  const codes = new Set<string>();
+  const oldest = Math.max(0, index - RECENT_LEGS);
+  for (let i = index; i >= oldest && codes.size < RECENT_CITIES; i--) {
+    const leg = input.legs[i];
+    if (leg) codes.add(leg.to.iata).add(leg.from.iata);
+  }
+  return [...codes];
 }
 
 export const badgeWidth = (city: City): number =>
@@ -79,7 +94,7 @@ export interface Badge extends PlacedBadge {
 interface Scene {
   input: RendererInput;
   timeline: Timeline;
-  cities: City[];
+  cities: Map<string, City>;
 }
 
 function placeAt({ input, timeline, cities }: Scene, frame: number): PlacedBadge[] {
@@ -89,22 +104,24 @@ function placeAt({ input, timeline, cities }: Scene, frame: number): PlacedBadge
     cameraPose(timeline, frame, config.fps),
     config,
   );
-  const active = input.legs[activeLegIndex(timeline, frame)];
+  const index = activeLegIndex(timeline, frame);
+  const active = input.legs[index];
   const inOutro = frame >= timeline.journeyEnd;
   const requests: BadgeRequest[] = [];
-  cities.forEach((city, order) => {
+  recentCities(input, index).forEach((code, age) => {
+    const city = cities.get(code) as City;
     const surface = latLonToVector(city);
     if (frame < city.appearsAt || !facesCamera(camera, surface)) return;
     const { x, y } = projectToScreen(camera, surface, config);
-    const focus = inOutro ? 0 : city.iata === active?.to.iata ? 2 : 0;
-    const origin = !inOutro && city.iata === active?.from.iata ? 1 : 0;
+    const focus = inOutro ? 0 : code === active?.to.iata ? 2 : 0;
+    const origin = !inOutro && code === active?.from.iata ? 1 : 0;
     requests.push({
-      id: city.iata,
+      id: code,
       anchorX: x,
       anchorY: y,
       width: badgeWidth(city),
       height: BADGE_HEIGHT,
-      priority: (focus + origin) * 100000 + order,
+      priority: (focus + origin) * 1000 + RECENT_CITIES - age,
     });
   });
   const plane = planeRect(camera, timeline, config, frame);
@@ -122,7 +139,7 @@ export function badgesAt(scene: Scene, frame: number): Badge[] {
     (back) => new Set(placeAt(scene, Math.max(0, frame - back)).map((b) => b.id)),
   );
   return placeAt(scene, frame).map((placed) => {
-    const city = scene.cities.find((c) => c.iata === placed.id) as City;
+    const city = scene.cities.get(placed.id) as City;
     const seen = history.filter((ids) => ids.has(placed.id)).length;
     const age = city.appearsAt === 0 ? 1 : clamp01((frame - city.appearsAt) / 8);
     return { ...placed, city, opacity: ((1 + seen) / 4) * age };

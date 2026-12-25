@@ -1,49 +1,87 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useThree } from '@react-three/fiber';
+import { ThreeCanvas } from '@remotion/three';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useCurrentFrame, useDelayRender } from 'remotion';
+import { PerspectiveCamera } from 'three';
 import type { RendererInput } from '../shared/contracts';
 import { loadGlobeData, preloadFlags } from './assets';
-import { createGlobeStage, type GlobeStage } from './scene';
+import { applyPose, cameraPose } from './camera';
+import { Globe, Stars } from './GlobeScene';
+import { ActiveRoute, FlownRoutes, Plane, Stops } from './RouteScene';
+import type { GlobeData } from './textures';
 import type { Timeline } from './timeline';
 
-/** The WebGL layer. Draws exactly once per Remotion frame, with no animation loop of its own. */
-export function GlobeCanvas({ input, timeline }: { input: RendererInput; timeline: Timeline }) {
+interface SceneProps {
+  input: RendererInput;
+  timeline: Timeline;
+}
+
+/** Everything that moves is derived from the Remotion frame; there is no animation loop. */
+function Journey({ input, timeline }: SceneProps) {
   const frame = useCurrentFrame();
-  const host = useRef<HTMLDivElement>(null);
-  const [stage, setStage] = useState<GlobeStage | null>(null);
+  const camera = useThree((state) => state.camera) as PerspectiveCamera;
+  const invalidate = useThree((state) => state.invalidate);
+  const { config } = input;
+  const view = useMemo(
+    () => applyPose(new PerspectiveCamera(), cameraPose(timeline, frame, config.fps), config),
+    [timeline, frame, config],
+  );
+  useLayoutEffect(() => {
+    // Stops R3F from overwriting the projection when the canvas is measured.
+    Object.assign(camera, { manual: true });
+    applyPose(camera, cameraPose(timeline, frame, config.fps), config);
+    invalidate();
+  }, [camera, timeline, frame, config, invalidate]);
+  return (
+    <>
+      <FlownRoutes timeline={timeline} frame={frame} />
+      <ActiveRoute input={input} timeline={timeline} frame={frame} />
+      <Stops timeline={timeline} frame={frame} />
+      <Plane timeline={timeline} frame={frame} camera={view} />
+    </>
+  );
+}
+
+/** The WebGL layer, mounted once the local globe data and flags are ready. */
+export function GlobeCanvas({ input, timeline }: SceneProps) {
+  const [data, setData] = useState<GlobeData | null>(null);
   const { delayRender, continueRender, cancelRender } = useDelayRender();
   const [handle] = useState(() => delayRender('Loading globe assets'));
 
   useEffect(() => {
     let live = true;
-    let created: GlobeStage | null = null;
-    let canvas: HTMLCanvasElement | null = null;
     const codes = input.legs.flatMap((leg) => [leg.from.countryCode, leg.to.countryCode]);
     Promise.all([loadGlobeData(), preloadFlags(codes)])
-      .then(([data]) => {
-        if (!live || !host.current) return;
-        // A fresh canvas per stage: a disposed WebGL context is never reused.
-        canvas = document.createElement('canvas');
-        canvas.style.cssText = 'width:100%;height:100%;display:block';
-        host.current.appendChild(canvas);
-        created = createGlobeStage(canvas, input, timeline, data);
-        setStage(created);
+      .then(([loaded]) => {
+        if (live) setData(loaded);
       })
       .catch((error: unknown) => cancelRender(error));
     return () => {
       live = false;
-      created?.dispose();
-      canvas?.remove();
-      setStage(null);
     };
-  }, [input, timeline, cancelRender]);
+  }, [input, cancelRender]);
 
-  useLayoutEffect(() => {
-    stage?.draw(frame);
-  }, [stage, frame]);
-
+  // ThreeCanvas takes its own delayRender handle in a layout effect, before this releases ours.
   useEffect(() => {
-    if (stage) continueRender(handle);
-  }, [stage, handle, continueRender]);
+    if (data) continueRender(handle);
+  }, [data, handle, continueRender]);
 
-  return <div ref={host} style={{ position: 'absolute', inset: 0 }} />;
+  if (!data) return null;
+  return (
+    <ThreeCanvas
+      width={input.config.width}
+      height={input.config.height}
+      style={{ position: 'absolute' }}
+      // flat: no tone mapping, so shader and route colours appear as authored.
+      flat
+      dpr={1}
+      frameloop="demand"
+      gl={{ antialias: true, preserveDrawingBuffer: true }}
+    >
+      <color attach="background" args={['#050B18']} />
+      <Stars />
+      <Globe data={data} />
+      <Journey input={input} timeline={timeline} />
+    </ThreeCanvas>
+  );
 }
