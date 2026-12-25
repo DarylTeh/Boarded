@@ -29,10 +29,7 @@ Target selection has the same shape: any of "booking", "trip" or "itinerary" mea
 - Then test against real, redacted airline emails; invented phrases cannot show this is complete.
 
 ## Logs
-All 9 cases below failed on commit EOF
-git rev-parse --short HEAD | tr -d '\n'
-cat <<'EOF'
- (`Tests 9 failed (9)`).
+All 9 cases below failed on commit 096a073's status code (`Tests 9 failed (9)`).
 
 ## Reproduction and regression test
 Save as `tests/unit/etl/status-defects.test.ts` when fixing:
