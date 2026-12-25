@@ -37,6 +37,17 @@ export function useInbox(inbox: InboxService, bus: ToastBus, onScanned: () => vo
     setScans((s) => ({ ...s, [id]: { ...(s[id] ?? IDLE), ...change } }));
   }, []);
 
+  /** Drops a removed account's scan state, including its still-spinning toast. */
+  const forget = useCallback(
+    (accountId: string) => {
+      const task = tasks.current.get(accountId);
+      if (task && !task.failed) bus.publish({ action: 'dismiss', taskId: task.taskId });
+      tasks.current.delete(accountId);
+      setScans((s) => Object.fromEntries(Object.entries(s).filter(([id]) => id !== accountId)));
+    },
+    [bus],
+  );
+
   useEffect(() => {
     void refresh();
     return inbox.subscribe((event) => {
@@ -53,10 +64,15 @@ export function useInbox(inbox: InboxService, bus: ToastBus, onScanned: () => vo
         void refresh();
       } else if (event.type === 'scan.failed') {
         patch(id, { status: 'failed', message: event.error.message });
+        // Pages read before the failure may have added flights.
+        onScanned();
         void refresh();
-      } else if (event.type !== 'scan.message_found') void refresh();
+      } else if (event.type !== 'scan.message_found') {
+        if (event.type === 'account.disconnected') forget(id);
+        void refresh();
+      }
     });
-  }, [inbox, bus, refresh, patch, onScanned]);
+  }, [inbox, bus, refresh, patch, forget, onScanned]);
 
   const sync = useCallback(
     async (accountId: string) => {
@@ -80,6 +96,7 @@ export function useInbox(inbox: InboxService, bus: ToastBus, onScanned: () => vo
           const taskId = task?.taskId ?? `sync-${accountId}`.slice(0, 200);
           showToast(bus, taskId, 'error', 'Scan failed', message);
         }
+        onScanned();
       }
       await refresh();
     },
@@ -110,12 +127,13 @@ export function useInbox(inbox: InboxService, bus: ToastBus, onScanned: () => vo
       setError(null);
       try {
         await inbox.disconnect(accountId);
+        forget(accountId);
       } catch (e) {
         setError(safeMessage(e, 'Could not disconnect that inbox.'));
       }
       await refresh();
     },
-    [inbox, refresh],
+    [inbox, refresh, forget],
   );
 
   return { accounts, scans, error, busy, connect, sync, disconnect };

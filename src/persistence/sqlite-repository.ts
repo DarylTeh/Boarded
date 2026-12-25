@@ -41,13 +41,18 @@ function store<S extends z.ZodType>(
     `INSERT INTO ${table} (id, body) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET body = excluded.body`,
   );
   const all = db.prepare(`SELECT body FROM ${table} ORDER BY id`);
+  const write = (values: z.infer<S>[]) => {
+    for (const v of values) upsert.run(id(v), JSON.stringify(schema.parse(v)));
+  };
   return {
+    replace: (values: z.infer<S>[]) =>
+      transaction(db, () => {
+        db.exec(`DELETE FROM ${table}`);
+        write(values);
+      }),
     list: (): z.infer<S>[] =>
       all.all().map((row) => schema.parse(JSON.parse(String(row['body']))) as z.infer<S>),
-    save: (values: z.infer<S>[]) =>
-      transaction(db, () => {
-        for (const v of values) upsert.run(id(v), JSON.stringify(schema.parse(v)));
-      }),
+    save: (values: z.infer<S>[]) => transaction(db, () => write(values)),
   };
 }
 
@@ -75,8 +80,7 @@ export function createSqliteRepository(db: DatabaseSync): PersistenceRepository 
       legs.list().filter((l) => options?.includeDeleted || l.deletedAt === null),
     saveLegs: async (v) => legs.save(v),
     replaceTrips: async (v) => {
-      db.exec('DELETE FROM trips');
-      trips.save(v);
+      trips.replace(v);
     },
     listTrips: async () => trips.list(),
   };

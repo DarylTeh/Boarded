@@ -63,7 +63,17 @@ describe('Toast Bus', () => {
       fireEvent.click(screen.getByRole('button', { name: /Move notifications/ }));
       corners.push(host.dataset.corner);
     }
-    expect(corners).toEqual(['bottom-right', 'bottom-left', 'top-left', 'top-right']);
+    expect(corners).toEqual(['top-right', 'bottom-right', 'bottom-left', 'top-left']);
+  });
+
+  it('starts below the header and shows at most two at a time', () => {
+    const bus = mount();
+    act(() => ['a', 'b', 'c'].forEach((id) => showToast(bus, id, 'error', id)));
+    expect(screen.getByTestId('toast-host').className).toContain('top-[7.5rem]');
+    expect(toasts().map((t) => t.dataset.taskId)).toEqual(['b', 'c']);
+    expect(screen.getByText('1 more notification')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss notification: c' }));
+    expect(toasts().map((t) => t.dataset.taskId)).toEqual(['a', 'b']);
   });
 
   it('clears success toasts after a delay but keeps errors', () => {

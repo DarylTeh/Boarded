@@ -92,7 +92,13 @@ export function fakeHistory(initial: FlightLeg[]) {
   let next = 1;
   const snap = (): HistorySnapshot => {
     const live = legs.filter((l) => l.deletedAt === null);
-    return { legs: live, trips: live.map(tripOf) };
+    const trips = new Map<string, Trip>();
+    for (const l of live) {
+      const trip = trips.get(l.tripId);
+      if (trip) trip.legIds.push(l.id);
+      else trips.set(l.tripId, tripOf(l));
+    }
+    return { legs: live, trips: [...trips.values()] };
   };
   const edit = async (id: string, change: Partial<FlightLeg>) => {
     legs = legs.map((l) => (l.id === id ? { ...l, ...change } : l));
