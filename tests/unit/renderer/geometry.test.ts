@@ -8,9 +8,7 @@ import {
   createArc,
   latLonToVector,
   planeQuaternion,
-  routeColor,
 } from '../../../src/renderer/geometry';
-import { ROUTE_COLORS } from '../../../src/shared/constants/video';
 import { AIRPORTS } from './fixtures';
 
 const samples = Array.from({ length: 201 }, (_, i) => i / 200);
@@ -84,13 +82,5 @@ describe('orientation', () => {
         previousUp = up;
       }
     }
-  });
-});
-
-describe('colors', () => {
-  it('cycles the five route colours in order', () => {
-    expect([0, 1, 2, 3, 4].map(routeColor)).toEqual([...ROUTE_COLORS]);
-    expect(routeColor(5)).toBe(ROUTE_COLORS[0]);
-    expect(routeColor(12)).toBe(ROUTE_COLORS[2]);
   });
 });

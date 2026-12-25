@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react';
-import type { AirportDirectory, FlightLeg, Trip, VideoConfig } from '../../shared/contracts';
+import type {
+  AirportDirectory,
+  FlightLeg,
+  Trip,
+  VideoConfig,
+  VideoTheme,
+} from '../../shared/contracts';
 import { DEFAULT_VIDEO_CONFIG } from '../../shared/constants/video';
 import { buildRendererInput, isActiveLeg } from '../../shared/utils/renderer-input';
+import { withThemeColor } from '../../shared/utils/video-theme';
 
 /**
  * The config needs both ends, and the video header prints them, so an open end comes from the first
@@ -26,6 +33,7 @@ export function useVideoSettings(legs: FlightLeg[], trips: Trip[], airports: Air
   const [fps, setFps] = useState<VideoConfig['fps']>(DEFAULT_VIDEO_CONFIG.fps);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const [theme, setTheme] = useState<VideoTheme>(DEFAULT_VIDEO_CONFIG.theme);
   /** Deselections are stored, so trips found by a later sync start selected. */
   const [excluded, setExcluded] = useState<ReadonlySet<string>>(new Set());
 
@@ -62,6 +70,7 @@ export function useVideoSettings(legs: FlightLeg[], trips: Trip[], airports: Air
         ...DEFAULT_VIDEO_CONFIG,
         durationSeconds,
         fps,
+        theme,
         dateRange: dateRange(
           trips.filter((t) => flownCounts.has(t.id)),
           from,
@@ -69,7 +78,19 @@ export function useVideoSettings(legs: FlightLeg[], trips: Trip[], airports: Air
         ),
         selectedTripIds: selectable.filter((t) => !excluded.has(t.id)).map((t) => t.id),
       }),
-    [legs, trips, airports, durationSeconds, fps, from, to, selectable, flownCounts, excluded],
+    [
+      legs,
+      trips,
+      airports,
+      durationSeconds,
+      fps,
+      theme,
+      from,
+      to,
+      selectable,
+      flownCounts,
+      excluded,
+    ],
   );
 
   const setSelected = (ids: string[], selected: boolean) =>
@@ -91,6 +112,10 @@ export function useVideoSettings(legs: FlightLeg[], trips: Trip[], airports: Air
     setFrom,
     to,
     setTo,
+    theme,
+    setTheme,
+    setThemeColor: (path: string, color: string) =>
+      setTheme((current) => withThemeColor(current, path, color)),
     visible,
     selectable,
     flownCounts,

@@ -28,7 +28,8 @@ export function makeInput(
   const legs = codes.slice(1).map((code, i) => {
     const from = AIRPORTS[codes[i] as keyof typeof AIRPORTS];
     const to = AIRPORTS[code];
-    return { legId: `leg-${i}`, tripId: 'trip', from, to, distanceKm: greatCircleKm(from, to) };
+    const distanceKm = greatCircleKm(from, to);
+    return { legId: `leg-${i}`, tripId: 'trip', from, to, distanceKm, mode: 'plane' as const };
   });
   return {
     config: { ...DEFAULT_VIDEO_CONFIG, ...config },

@@ -1,5 +1,4 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
-import { ROUTE_COLORS } from '../shared/constants/video';
 import type { LatLon } from '../shared/utils/geo';
 
 /** Unit sphere: +Y north pole, +Z at latitude 0 longitude 0, +X at 90 degrees east. */
@@ -65,6 +64,3 @@ export function planeQuaternion(position: Vector3, tangent: Vector3): Quaternion
   const side = new Vector3().crossVectors(up, forward);
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(side, up, forward));
 }
-
-export const routeColor = (legIndex: number): string =>
-  ROUTE_COLORS[legIndex % ROUTE_COLORS.length] as string;

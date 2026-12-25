@@ -27,7 +27,8 @@ function hugeInput(): RendererInput {
   const legs = Array.from({ length: LEGS }, (_, i) => {
     const from = airport((i * 7) % 400);
     const to = airport(((i + 1) * 7 + Math.floor(i / 400)) % 400);
-    return { legId: `l${i}`, tripId: 't', from, to, distanceKm: greatCircleKm(from, to) };
+    const distanceKm = greatCircleKm(from, to);
+    return { legId: `l${i}`, tripId: 't', from, to, distanceKm, mode: 'plane' as const };
   });
   const base = makeInput(['SIN'], { durationSeconds: 15 });
   return { ...base, legs, totalDistanceKm: legs.reduce((sum, l) => sum + l.distanceKm, 0) };

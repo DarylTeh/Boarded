@@ -11,10 +11,17 @@ export const vertexShader = /* glsl */ `
   }
 `;
 
-/** Paper-like globe: gentle shading, cities as small blue specks, a soft blue limb. */
+/**
+ * The surface texture is a mask (red: land, green: coastlines and grid); the theme supplies the
+ * colours. Gentle shading, cities as small specks in the coast colour, a soft limb in the halo.
+ */
 export const globeShader = /* glsl */ `
   uniform sampler2D surface;
   uniform sampler2D lights;
+  uniform vec3 ocean;
+  uniform vec3 land;
+  uniform vec3 coast;
+  uniform vec3 halo;
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vView;
@@ -22,10 +29,13 @@ export const globeShader = /* glsl */ `
     vec3 n = normalize(vNormal);
     float facing = clamp(dot(n, normalize(vView)), 0.0, 1.0);
     float sun = smoothstep(-0.25, 0.95, dot(n, normalize(vec3(-0.55, 0.5, 0.67))));
-    vec3 color = texture2D(surface, vUv).rgb * (0.9 + 0.1 * sun);
-    color = mix(color, vec3(0.24, 0.44, 0.69), texture2D(lights, vUv).r * 0.45);
+    vec4 mask = texture2D(surface, vUv);
+    vec3 color = mix(ocean, land, mask.r);
+    color = mix(color, coast, mask.g);
+    color *= 0.9 + 0.1 * sun;
+    color = mix(color, coast, texture2D(lights, vUv).r * 0.45);
     float rim = pow(1.0 - facing, 3.0);
-    color = mix(color, vec3(0.62, 0.72, 0.85), rim * 0.7);
+    color = mix(color, halo, rim * 0.6);
     gl_FragColor = vec4(color, 1.0);
   }
 `;

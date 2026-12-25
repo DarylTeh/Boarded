@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { AirportDirectory, RendererInput } from '../../shared/contracts';
 import { PreviewPanel } from '../components/PreviewPanel';
+import { ThemePanel } from './ThemePanel';
 import { TripList } from './TripList';
 import type { VideoSettings } from './useVideoSettings';
 
@@ -98,6 +99,7 @@ export function CustomizeStep({ airports, settings, PreviewComponent }: Props) {
             </label>
           </div>
         </div>
+        <ThemePanel settings={settings} />
         <div className="flex flex-wrap items-center gap-2">
           <p role="status" className="m-0 mr-auto">
             <strong>

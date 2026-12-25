@@ -14,6 +14,34 @@ export const SafeZoneSchema = z.strictObject({
 });
 export type SafeZone = z.infer<typeof SafeZoneSchema>;
 
+export const HexColorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+
+/** How a leg is travelled. Each mode has its own icon and colour in the video. */
+export const TransportModeSchema = z.enum(['plane', 'car', 'train', 'bus']);
+export type TransportMode = z.infer<typeof TransportModeSchema>;
+
+/** Every colour the video uses. Nothing in the renderer is coloured from anywhere else. */
+export const VideoThemeSchema = z.strictObject({
+  background: HexColorSchema,
+  globe: z.strictObject({
+    ocean: HexColorSchema,
+    land: HexColorSchema,
+    coast: HexColorSchema,
+    halo: HexColorSchema,
+  }),
+  /** Travel lines cycle through these in order. */
+  routes: z.array(HexColorSchema).min(1).max(8),
+  vehicles: z.strictObject({
+    plane: HexColorSchema,
+    car: HexColorSchema,
+    train: HexColorSchema,
+    bus: HexColorSchema,
+  }),
+  text: HexColorSchema,
+  accent: HexColorSchema,
+});
+export type VideoTheme = z.infer<typeof VideoThemeSchema>;
+
 export const VideoConfigSchema = z.strictObject({
   durationSeconds: DurationSecondsSchema,
   fps: FpsSchema,
@@ -22,6 +50,7 @@ export const VideoConfigSchema = z.strictObject({
   safeZone: SafeZoneSchema,
   dateRange: z.strictObject({ from: LocalDateSchema, to: LocalDateSchema }).nullable(),
   selectedTripIds: z.array(IdSchema),
+  theme: VideoThemeSchema,
 });
 export type VideoConfig = z.infer<typeof VideoConfigSchema>;
 
@@ -39,6 +68,7 @@ export const RenderLegSchema = z.strictObject({
   from: RenderPointSchema,
   to: RenderPointSchema,
   distanceKm: z.number().nonnegative(),
+  mode: TransportModeSchema.default('plane'),
 });
 
 export const RendererInputSchema = z.strictObject({

@@ -73,3 +73,16 @@ any extracted field; a FlightLeg's sourceMessageIds and statusHistory explain me
     persistence/index.ts openDatabase, createSqliteRepository, loadVaultKey, createVault
 Shared helpers: utils/geo (greatCircleKm), utils/ids (stableId), utils/airport-directory,
 utils/renderer-input (buildRendererInput, isActiveLeg), events/emitter, constants/video.
+
+## Video theme
+Every colour in the video comes from `config.theme` (`VideoThemeSchema` in the video contract).
+- Presets, transport modes and the list of pickers: `src/shared/constants/video-theme.ts`.
+- Reading and changing a colour by path (`globe.ocean`, `routes.2`): `src/shared/utils/video-theme.ts`.
+- Globe: the surface texture is a mask (red land, green coastlines); `shaders.ts` colours it from
+  uniforms set in `GlobeScene.tsx`, so a colour change redraws nothing.
+- Travelling icon: `src/renderer/vehicles.ts` holds one outline per mode; a leg's `mode` picks the
+  outline and `theme.vehicles[mode]` its colour. Only `plane` is produced today.
+- Text, badges and fades: `overlayColors` in `Overlay.tsx`.
+To add a colour: add it to the schema, the presets and `themeGroups`. To add a way of travelling:
+add it to `TransportModeSchema`, `TRANSPORT_MODES`, the presets and `OUTLINES`.
+`tests/unit/renderer/theme.test.ts` fails if a colour is written into renderer code.

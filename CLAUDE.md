@@ -71,8 +71,9 @@ Remote: https://github.com/DarylTeh/Boarded.git
 App UI: minimal, editorial, light. Paper #FAF7F2, surface #FFFEFB, ink #22262B, muted #6E6A64,
 accent (soft blue) #3D6FB0, accent-soft #E4ECF7, danger #B4443A, warning #94640F, orange #9C5212,
 green #2E7A57. Serif headings, flat hairline cards, no gradients. Toasts stay 80% black.
-Video (src/renderer) matches: paper background, pale blue ocean, warm white land, ink plane and
-stops, serif title. Routes #3D6FB0, #B8674A, #1F3F6B, #5E8C74, #7FA3D4. Lucide icons only.
+Video colours are the user's: `config.theme` (VideoThemeSchema) is the only source of colour in
+src/renderer (a test enforces it). Presets and picker list: src/shared/constants/video-theme.ts.
+Icons per way of travelling: src/renderer/vehicles.ts. Lucide icons only in the app.
 
 ## Definition of Done
 Module checklist in MASTER_PLAN met, `npm run verify` and e2e pass, QA sign-off, docs current,
