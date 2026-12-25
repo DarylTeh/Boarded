@@ -71,7 +71,23 @@ export function createRenderJobs(render: RenderFunction, outDir: string): Render
     },
     subscribe(renderId, listener) {
       const job = jobs.get(renderId);
-      if (!job) return () => undefined;
+      if (!job) {
+        // Jobs live in memory: after a restart, tell the client rather than leaving it waiting.
+        listener({
+          renderId,
+          stage: 'failed',
+          renderedFrames: 0,
+          totalFrames: 1,
+          outputPath: null,
+          error: {
+            code: 'NOT_FOUND',
+            message: 'This render is no longer available. Please start it again.',
+            retryable: true,
+            module: 'app',
+          },
+        });
+        return () => undefined;
+      }
       listener(job.latest);
       return job.emitter.subscribe(listener);
     },

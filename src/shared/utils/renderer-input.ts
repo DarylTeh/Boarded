@@ -4,8 +4,9 @@ import { greatCircleKm } from './geo';
 const inRange = (date: string | null | undefined, range: VideoConfig['dateRange']) =>
   !range || (!!date && date >= range.from && date <= range.to);
 
-const chronoKey = (leg: FlightLeg) =>
-  `${leg.departureTime?.localDate ?? '9999-99-99'}|${leg.departureTime?.localTime ?? '99:99'}|${leg.sortKey}|${leg.id}`;
+/** Orders by instant when known: local clocks in different zones are not comparable. */
+const chronoKey = ({ departureTime: t, sortKey, id }: FlightLeg) =>
+  `${t?.utc ?? `${t?.localDate ?? '9999-99-99'}T${t?.localTime ?? '99:99'}`}|${sortKey}|${id}`;
 
 /** A leg is flown (drawable and counted) unless cancelled, superseded or deleted. */
 export const isActiveLeg = (leg: FlightLeg) =>

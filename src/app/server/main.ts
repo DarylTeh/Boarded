@@ -16,7 +16,9 @@ function openExternal(url: string): void {
     process.platform === 'win32'
       ? ['rundll32', ['url.dll,FileProtocolHandler', url]]
       : [process.platform === 'darwin' ? 'open' : 'xdg-open', [url]];
-  spawn(command as string, args as string[], { detached: true, stdio: 'ignore' }).unref();
+  const child = spawn(command as string, args as string[], { detached: true, stdio: 'ignore' });
+  child.on('error', () => console.error('Could not open the system browser'));
+  child.unref();
 }
 
 const { server } = createApp({
