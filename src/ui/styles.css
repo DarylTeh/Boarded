@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@source './';
+
+@theme {
+  --color-night: #050b18;
+  --color-deck: #0a1426;
+  --color-cyan: #38d9f5;
+  --color-pink: #ff5aa5;
+  --color-violet: #a78bfa;
+  --color-orange: #ff9d57;
+  --color-green: #48e0a4;
+  --color-ink: #f4f7fc;
+  --color-muted: #8a9ab3;
+  --color-warning: #f5b942;
+  --color-line: rgb(138 154 179 / 0.2);
+  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgb(167 139 250 / 0.14), transparent 70%),
+      radial-gradient(800px 500px at -10% 10%, rgb(56 217 245 / 0.12), transparent 70%),
+      var(--color-night);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button,
+  a,
+  input,
+  select,
+  summary {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  :focus-visible {
+    outline-color: var(--color-cyan);
+  }
+  button:not(:disabled),
+  label:has(input[type='checkbox'], input[type='radio']) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: linear-gradient(180deg, rgb(16 30 56 / 0.85), rgb(10 20 38 / 0.85));
+    box-shadow: 0 20px 45px -30px rgb(0 0 0 / 0.9);
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    padding: 0.5rem 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color 150ms,
+      filter 150ms;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--color-cyan);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-primary {
+    border-color: transparent;
+    background: linear-gradient(100deg, var(--color-cyan), var(--color-violet));
+    color: var(--color-night);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  .field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .input {
+    min-height: 2.75rem;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-night);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--color-pink);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .icon-btn {
+    position: relative;
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    color: var(--color-muted);
+  }
+  .icon-btn:hover:not(:disabled) {
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+  .icon-btn:disabled {
+    opacity: 0.35;
+  }
+  .icon-btn::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 30;
+    display: none;
+    white-space: nowrap;
+    border-radius: 0.4rem;
+    background: #000;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.72rem;
+    color: var(--color-ink);
+    pointer-events: none;
+  }
+  .icon-btn:hover::after,
+  .icon-btn:focus-visible::after {
+    display: block;
+  }
+  .icon-btn[data-side='top']::after {
+    bottom: 100%;
+    right: 0;
+  }
+  .icon-btn[data-side='bottom']::after {
+    top: 100%;
+    right: 0;
+  }
+  .icon-btn[data-side='left']::after {
+    right: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,133 @@
+import { Pencil, Plane, Trash2, TriangleAlert } from 'lucide-react';
+import { memo } from 'react';
+import type {
+  AirportDirectory,
+  FlightField,
+  FlightLeg,
+  FlightStatus,
+  FlightTime,
+} from '../../shared/contracts';
+import { isActiveLeg } from '../../shared/utils/renderer-input';
+import { Flag } from '../components/Flag';
+import { IconButton } from '../components/IconButton';
+import { PENDING_PREFIX } from '../state/useHistory';
+
+const STATUS: Record<FlightStatus, { label: string; color: string } | null> = {
+  confirmed: null,
+  delayed: { label: 'Delayed', color: 'text-orange' },
+  changed: { label: 'Changed', color: 'text-violet' },
+  cancelled: { label: 'Cancelled', color: 'text-pink' },
+  superseded: { label: 'Superseded', color: 'text-muted' },
+};
+const FIELD_LABEL: Record<FlightField, string> = {
+  flightNumber: 'flight number',
+  departureAirport: 'departure airport',
+  departureTime: 'departure time',
+  arrivalAirport: 'arrival airport',
+  arrivalTime: 'arrival time',
+};
+
+function warnings(leg: FlightLeg, airports: AirportDirectory): string[] {
+  const list: string[] = [];
+  if (leg.missingFields.length)
+    list.push(`Missing ${leg.missingFields.map((f) => FIELD_LABEL[f]).join(', ')}`);
+  for (const code of [leg.departureAirport, leg.arrivalAirport])
+    if (code && !airports.find(code)) list.push(`Unknown airport ${code}, left out of the video`);
+  if (leg.ambiguousWithLegIds.length) list.push('Possible duplicate of another flight');
+  if (leg.needsReview && !list.length) list.push('Please check these details');
+  return list;
+}
+
+const clock = (time: FlightTime | null) =>
+  time ? [time.localDate, time.localTime].filter(Boolean).join(' ') || time.originalText : '—';
+
+function Stop({ code, time, airports, end }: StopProps) {
+  const airport = code ? airports.find(code) : null;
+  return (
+    <div className={`min-w-0 ${end ? 'text-right' : ''}`}>
+      <div className={`flex items-center gap-2 ${end ? 'justify-end' : ''}`}>
+        <Flag airport={airport} />
+        <span className="font-mono text-xl font-bold tracking-wide">{code ?? '???'}</span>
+      </div>
+      <div className="truncate text-xs text-muted">{airport?.city ?? 'Unknown'}</div>
+      <div className="truncate font-mono text-xs">{clock(time)}</div>
+    </div>
+  );
+}
+interface StopProps {
+  code: string | null;
+  time: FlightTime | null;
+  airports: AirportDirectory;
+  end?: boolean;
+}
+
+interface Props {
+  leg: FlightLeg;
+  airports: AirportDirectory;
+  onEdit: (leg: FlightLeg) => void;
+  onDelete: (leg: FlightLeg) => void;
+}
+
+export const LegRow = memo(function LegRow({ leg, airports, onEdit, onDelete }: Props) {
+  const status = STATUS[leg.status];
+  const notes = warnings(leg, airports);
+  const saving = leg.id.startsWith(PENDING_PREFIX);
+  const name = `${leg.flightNumber ?? 'flight without number'} ${leg.departureAirport ?? '???'} to ${
+    leg.arrivalAirport ?? '???'
+  }`;
+  return (
+    <article
+      data-testid="flight-row"
+      data-leg-id={leg.id}
+      aria-label={name}
+      className={`card flex flex-wrap items-center gap-x-4 gap-y-2 py-3 pr-2 pl-4 ${
+        leg.needsReview ? 'border-warning/60' : ''
+      } ${isActiveLeg(leg) ? '' : 'border-dashed'}`}
+    >
+      <div className="flex w-full items-center gap-2 sm:w-32 sm:flex-col sm:items-start sm:gap-1">
+        <span className="font-mono font-semibold text-cyan">{leg.flightNumber ?? 'No number'}</span>
+        {status && <span className={`badge ${status.color}`}>{status.label}</span>}
+      </div>
+      <div
+        className={`grid min-w-0 flex-1 basis-56 grid-cols-[1fr_auto_1fr] items-center gap-3 ${
+          isActiveLeg(leg) ? '' : 'line-through opacity-60'
+        }`}
+      >
+        <Stop code={leg.departureAirport} time={leg.departureTime} airports={airports} />
+        <div className="flex items-center gap-1 text-muted" aria-hidden="true">
+          <span className="w-4 border-t border-dashed border-muted sm:w-10" />
+          <Plane size={16} className="rotate-45 text-violet" />
+          <span className="w-4 border-t border-dashed border-muted sm:w-10" />
+        </div>
+        <Stop code={leg.arrivalAirport} time={leg.arrivalTime} airports={airports} end />
+      </div>
+      <div className="ml-auto flex">
+        <IconButton
+          label={`Edit ${name}`}
+          tip="Edit"
+          side="left"
+          disabled={saving}
+          data-edit-leg={leg.id}
+          onClick={() => onEdit(leg)}
+        >
+          <Pencil size={18} />
+        </IconButton>
+        <IconButton
+          label={`Delete ${name}`}
+          tip="Delete"
+          side="left"
+          disabled={saving}
+          onClick={() => onDelete(leg)}
+        >
+          <Trash2 size={18} />
+        </IconButton>
+      </div>
+      {notes.length > 0 && (
+        <p className="m-0 flex w-full items-start gap-2 text-xs text-warning">
+          <TriangleAlert size={14} className="flex-none" aria-hidden="true" />
+          <span>Needs review: {notes.join('. ')}.</span>
+        </p>
+      )}
+    </article>
+  );
+});
