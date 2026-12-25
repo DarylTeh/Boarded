@@ -68,8 +68,11 @@ Feature branches -> integration/travel-wrapped -> main (--no-ff, after QA). Conv
 Remote: https://github.com/DarylTeh/Boarded.git
 
 ## Design
-Background #050B18, secondary #0A1426, cyan #38D9F5, pink #FF5AA5, violet #A78BFA, orange #FF9D57,
-green #48E0A4, white #F4F7FC, muted #8A9AB3, warning #F5B942. Lucide icons only.
+App UI: minimal, editorial, light. Paper #FAF7F2, surface #FFFEFB, ink #22262B, muted #6E6A64,
+accent (soft blue) #3D6FB0, accent-soft #E4ECF7, danger #B4443A, warning #94640F, orange #9C5212,
+green #2E7A57. Serif headings, flat hairline cards, no gradients. Toasts stay 80% black.
+Video (src/renderer) keeps its own dark palette: background #050B18, cyan #38D9F5, pink #FF5AA5,
+violet #A78BFA. Lucide icons only.
 
 ## Definition of Done
 Module checklist in MASTER_PLAN met, `npm run verify` and e2e pass, QA sign-off, docs current,

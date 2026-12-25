@@ -20,7 +20,7 @@ export function LegEditor({ editor }: { editor: LegEditorState }) {
     <form
       aria-label={name}
       noValidate
-      className="card border-cyan/50 p-4"
+      className="card border-accent/50 p-4"
       onSubmit={(e) => {
         e.preventDefault();
         editor.save();
@@ -48,7 +48,7 @@ export function LegEditor({ editor }: { editor: LegEditorState }) {
               onChange={(e) => editor.change(key, e.target.value)}
             />
             {editing.errors[key] && (
-              <span id={`error-${key}`} role="alert" className="text-pink">
+              <span id={`error-${key}`} role="alert" className="text-danger">
                 {editing.errors[key]}
               </span>
             )}

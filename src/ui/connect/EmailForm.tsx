@@ -16,7 +16,7 @@ function Steps({ provider }: { provider: MailProvider }) {
           {step.text}{' '}
           {step.link && (
             <a
-              className="inline-flex items-center gap-1 text-cyan underline"
+              className="inline-flex items-center gap-1 text-accent underline"
               href={step.link.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -70,10 +70,10 @@ export function EmailForm({ busy, onConnect }: Props) {
       aria-label="Connect your email"
       noValidate
       onSubmit={submit}
-      className="border-t border-white/10 p-5"
+      className="border-t border-line p-5"
     >
       <h3 className="m-0 mb-1 flex items-center gap-2 text-lg">
-        <Mail size={20} className="text-pink" aria-hidden="true" /> Connect your email
+        <Mail size={20} className="text-accent" aria-hidden="true" /> Connect your email
       </h3>
       <p className="m-0 mb-4 text-sm text-muted">
         BOARDED only looks for flight emails, never changes your mailbox, and keeps everything on
@@ -86,7 +86,7 @@ export function EmailForm({ busy, onConnect }: Props) {
             type="button"
             role="radio"
             aria-checked={p.id === id}
-            className={`btn ${p.id === id ? 'border-cyan text-cyan' : ''}`}
+            className={`btn ${p.id === id ? 'border-accent text-accent' : ''}`}
             onClick={() => {
               setId(p.id);
               setProblem(null);
@@ -143,7 +143,7 @@ export function EmailForm({ busy, onConnect }: Props) {
         </label>
       </div>
       {problem && (
-        <p role="alert" className="mt-3 mb-0 text-sm text-pink">
+        <p role="alert" className="mt-3 mb-0 text-sm text-danger">
           {problem}
         </p>
       )}

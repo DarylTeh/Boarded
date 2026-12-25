@@ -37,18 +37,15 @@ export function ExportStep({ input, exporter, PreviewComponent }: Props) {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={percent}
-              className="h-3 overflow-hidden rounded-full bg-white/10"
+              className="h-3 overflow-hidden rounded-full bg-ink/10"
             >
-              <div
-                className="h-full bg-linear-to-r from-cyan via-violet to-pink"
-                style={{ width: `${percent}%` }}
-              />
+              <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
             </div>
             <Spinner label={`${percent}% complete`} />
           </>
         )}
         {job?.stage === 'failed' && (
-          <p role="alert" className="m-0 text-pink">
+          <p role="alert" className="m-0 text-danger">
             {job.message}
           </p>
         )}

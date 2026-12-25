@@ -16,7 +16,7 @@ function TripRow({ trip, airports, settings }: RowProps) {
     >
       <input
         type="checkbox"
-        className="h-5 w-5 flex-none accent-cyan"
+        className="h-5 w-5 flex-none accent-accent"
         aria-label={`Include trip ${route}, ${date}`}
         disabled={!flown}
         checked={flown > 0 && !settings.excluded.has(trip.id)}

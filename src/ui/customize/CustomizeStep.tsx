@@ -19,8 +19,8 @@ function Choice<T extends number>({
         {options.map((option) => (
           <label
             key={option}
-            className={`btn has-focus-visible:outline-2 has-focus-visible:outline-cyan ${
-              option === value ? 'border-cyan text-cyan' : ''
+            className={`btn has-focus-visible:outline-2 has-focus-visible:outline-accent ${
+              option === value ? 'border-accent text-accent' : ''
             }`}
           >
             <input
