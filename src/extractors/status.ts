@@ -71,6 +71,57 @@ export const sentencesOf = (text: string): string[] =>
     .map((s) => s.trim())
     .filter(Boolean);
 
+/** A line that opens a list of conditions: "You are entitled to a refund if:". */
+const INTRODUCER =
+  /\b(if|when|where|unless|in case|in the event|following|covered|entitled|eligible|appl(y|ies)|can|may)\b[^.!?]*:\s*$|\b(if|when|where|unless)\s*$/i;
+const BULLET = /^(?:[-*•·–—▪◦]|\d{1,2}[.)])\s+/;
+/** Lines after an introducer that are doubted while no list item has appeared yet. */
+const LIST_REACH = 4;
+
+/** "item": a condition in a list, never news. "near": inside a list, so not to be trusted. */
+export type ListContext = 'item' | 'near' | null;
+
+/**
+ * Sentences with their list context. A list item starts a line, so it reads like a statement of
+ * its own although the line before ("... if:") makes it a condition.
+ */
+export function sentencesIn(text: string): { text: string; list: ListContext }[] {
+  const lines = text.split('\n').map((l) => l.trim());
+  const context: ListContext[] = [];
+  let open = 0;
+  let started = false;
+  lines.forEach((line, i) => {
+    const bullet = BULLET.test(line);
+    const item = open > 0 && (bullet || /^[a-z]/.test(line));
+    // Blank lines are gone by now, so a list ends at the first line that is not an item.
+    if (!line || (open > 0 && started && !item)) open = 0;
+    const sibling = bullet && [lines[i - 1], lines[i + 1]].some((l) => BULLET.test(l ?? ''));
+    if (open > 0) context.push(item ? 'item' : 'near');
+    else context.push(sibling ? 'near' : null);
+    started = open > 0 && (started || item);
+    if (INTRODUCER.test(line)) {
+      open = LIST_REACH;
+      started = false;
+    } else if (open > 0 && !started) open -= 1;
+  });
+  const out: { text: string; list: ListContext }[] = [];
+  lines.forEach((line, i) => {
+    const list = context[i] ?? null;
+    const previous = out.at(-1);
+    // Rejoin hard-wrapped prose, as sentencesOf does, but never across a list boundary.
+    const wrapped =
+      previous && i > 0 && list === context[i - 1] && /[a-z,]$/.test(lines[i - 1] ?? '');
+    if (wrapped && /^[a-z]/.test(line)) {
+      const [head, ...rest] = line.split(/(?<=[.!?])\s+/);
+      previous.text += ` ${head}`;
+      out.push(...rest.filter(Boolean).map((t) => ({ text: t, list })));
+      return;
+    }
+    for (const t of line.split(/(?<=[.!?])\s+/)) if (t.trim()) out.push({ text: t.trim(), list });
+  });
+  return out;
+}
+
 export interface Verdict {
   status: NoticeStatus;
   certain: boolean;
@@ -132,11 +183,15 @@ function dateAfterOn(sentence: string): string | null {
 
 export function readNotices(subject: string, body: string): StatusNotice[] {
   const plainSubject = subject.replace(/^\s*((fwd?|re)\s*:\s*)+/i, '');
-  return [plainSubject, ...sentencesOf(body)].flatMap((sentence): StatusNotice[] => {
+  const sentences = [{ text: plainSubject, list: null }, ...sentencesIn(body)];
+  return sentences.flatMap(({ text: sentence, list }): StatusNotice[] => {
     const verdict = classify(sentence);
     if (!verdict) return [];
-    const { status, certain, wholeBooking } = verdict;
     const named = flightNumbersIn(sentence);
+    // Inside a list of conditions only a sentence naming a flight can be news about one.
+    if (list === 'item' && !named.length) return [];
+    const { status, wholeBooking } = verdict;
+    const certain = verdict.certain && (!list || !!verdict.subject);
     const date = dateAfterOn(sentence);
     if (verdict.subject === undefined)
       return [{ status, certain, wholeBooking, flights: named, date }];

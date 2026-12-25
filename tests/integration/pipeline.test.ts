@@ -111,6 +111,27 @@ describe('full mock pipeline', () => {
     expect(partial(after)?.needsReview).toBe(true);
   });
 
+  it('sets a status by hand over HTTP, keeps it through re-sync and can clear it', async () => {
+    const cancelled = (await api<HistorySnapshot>('/api/history')).legs.find(
+      (l) => l.status === 'cancelled',
+    );
+    if (!cancelled) throw new Error('no cancelled leg');
+    const find = (s: HistorySnapshot) => s.legs.find((l) => l.id === cancelled.id);
+    const path = `/api/legs/${cancelled.id}/status`;
+    const set = find(await api<HistorySnapshot>(path, 'POST', { status: 'confirmed' }));
+    expect([set?.status, set?.needsReview]).toEqual(['confirmed', false]);
+    await syncAll();
+    expect(find(await api<HistorySnapshot>('/api/history'))?.status).toBe('confirmed');
+    const bad = await fetch(`${base}${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ status: 'superseded' }),
+    });
+    expect(bad.status).toBe(400);
+    const cleared = find(await api<HistorySnapshot>(path, 'POST', { status: null }));
+    expect(cleared?.status).toBe('cancelled');
+  });
+
   it('rejects cross-site and form-encoded requests', async () => {
     const cross = await fetch(`${base}/api/history`, {
       headers: { origin: 'https://evil.example' },

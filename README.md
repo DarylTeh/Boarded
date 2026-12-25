@@ -40,9 +40,10 @@ Disconnecting deletes stored credentials but keeps imported flights and the valu
 It does not revoke the grant at Google: do that in your Google account.
 
 ## Known limitations
-- Cancellations, delays and changes apply only on explicit English wording. Other mentions flag the
-  flight for review, and unfamiliar wording can be missed altogether: check statuses before exporting.
-- A flight's status cannot be edited by hand. Delete a flight to keep it out of the video.
+- Cancellations, delays and changes apply only on explicit English wording, and reading wording
+  can be wrong. Every status taken from an email is therefore flagged until you confirm it with
+  the tick or correct it in the status menu; a status you set by hand wins over later mail.
+  Unfamiliar wording can still be missed altogether: check statuses before exporting.
 - Not tested against a live Gmail or IMAP account, or real airline emails.
 - English-language, text and HTML emails only; no PDF or calendar attachments.
 - IMAP searches the inbox folder only.

@@ -1,6 +1,6 @@
 /** Interfaces between modules. src/app wires implementations to consumers. */
 import type { ScanProgressEvent } from './events';
-import type { ExtractedFlight, FlightLeg, Trip } from './flight';
+import type { ExtractedFlight, FlightLeg, Trip, UserStatus } from './flight';
 import type { InboxAccount, MessageContent, MessageRef, Provider } from './inbox';
 import type { RendererInput, RendererProgress } from './video';
 
@@ -79,6 +79,8 @@ export interface FlightHistoryService {
   restoreLeg(legId: string): Promise<HistorySnapshot>;
   /** Dismisses the leg's current warnings. Missing fields still need filling in. */
   markReviewed(legId: string): Promise<HistorySnapshot>;
+  /** Sets the status by hand and marks the leg reviewed; null returns to what the mail says. */
+  setStatus(legId: string, status: UserStatus | null): Promise<HistorySnapshot>;
 }
 
 export interface RenderService {

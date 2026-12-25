@@ -4,6 +4,7 @@ import type {
   FlightLeg,
   HistorySnapshot,
   LegDraft,
+  UserStatus,
 } from '../../shared/contracts';
 import { safeMessage } from '../errors';
 import { showToast, type ToastBus } from '../toast/toast-bus';
@@ -162,6 +163,23 @@ export function useHistory(history: FlightHistoryService, bus: ToastBus) {
     [history, run],
   );
 
+  const setStatus = useCallback(
+    (leg: FlightLeg, status: UserStatus) =>
+      run(
+        (s) => ({
+          ...s,
+          legs: s.legs.map((l) =>
+            l.id === leg.id
+              ? { ...l, status, userStatus: status, needsReview: l.missingFields.length > 0 }
+              : l,
+          ),
+        }),
+        () => history.setStatus(leg.id, status),
+        {},
+      ),
+    [history, run],
+  );
+
   const undo = useCallback(() => {
     const entry = undoRef.current.at(-1);
     if (!entry) return;
@@ -186,6 +204,7 @@ export function useHistory(history: FlightHistoryService, bus: ToastBus) {
     update,
     remove,
     review,
+    setStatus,
     undo,
   };
 }

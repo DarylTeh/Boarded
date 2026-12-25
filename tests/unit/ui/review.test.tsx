@@ -68,10 +68,27 @@ describe('history list', () => {
     expect(rows()).toHaveLength(4);
     expect(screen.getByText(/Missing flight number/)).toBeTruthy();
     expect(screen.getByText(/Unknown airport ZZZ/)).toBeTruthy();
-    expect(screen.getByText('Cancelled')).toBeTruthy();
-    expect(screen.getByText('Superseded')).toBeTruthy();
+    const status = (flight: string) =>
+      screen.getByLabelText<HTMLSelectElement>(new RegExp(`^Status of ${flight} `)).value;
+    expect(status('SQ1')).toBe('cancelled');
+    expect(status('SQ2')).toBe('superseded');
     click('Needs review (1)');
     expect(rows()).toHaveLength(1);
+  });
+
+  it('asks the user to confirm a status read from an email, by tick or by correcting it', async () => {
+    const { history } = await review([
+      leg('gone', { status: 'cancelled', needsReview: true, flightNumber: 'SQ1' }),
+      leg('late', { status: 'delayed', needsReview: true, flightNumber: 'SQ2' }),
+    ]);
+    expect(screen.getByText(/appears to say this flight was cancelled/)).toBeTruthy();
+    click('Mark SQ1 SIN to NRT as reviewed');
+    await waitFor(() => expect(history.markReviewed).toHaveBeenCalledWith('gone'));
+    fireEvent.change(screen.getByLabelText('Status of SQ2 SIN to NRT'), {
+      target: { value: 'confirmed' },
+    });
+    await waitFor(() => expect(history.setStatus).toHaveBeenCalledWith('late', 'confirmed'));
+    await waitFor(() => expect(screen.queryByText(/appears to say/)).toBeNull());
   });
 
   it('debounces search', async () => {

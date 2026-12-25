@@ -42,9 +42,21 @@ QA then found gaps in the first implementation, now fixed with tests in the same
   that names no flight, and a second copy of an email proves nothing more than the first.
 - A forwarded status that lost out to directly received mail flags the flight.
 
-Known gaps (flagged, or documented): a cancellation naming no flight, in an email that lists a
-different flight already known, cancels the listed one; "changed from SQ638 to SQ636" marks both
-as changed; statuses cannot be edited by hand, so a wrongly active flight must be deleted.
+Fourth round (approved 2026-12-25, after a second stop under the three-edit rule). A bulleted
+list of conditions ("You are entitled to a refund if: - your flight is cancelled") cancelled a
+confirmed flight silently. The fix changes the failure mode instead of adding one more pattern:
+- Never silent: every status other than confirmed is flagged until the user confirms it with
+  "Mark reviewed". A newer email re-opens the flight only for doubts the user has not seen.
+- Editable: the user can set confirmed, delayed, changed or cancelled by hand (`userStatus`,
+  `setStatus`, contract change). It wins over the mail, survives re-syncs and can be cleared.
+- Lists: after a line that opens a list of conditions, bulleted or lower-case items that name no
+  flight are ignored and other lines only flag; a bulleted statement naming no flight only flags.
+Regression tests: `tests/unit/etl/status-review.test.ts`.
+
+Known gaps (now always flagged, never silent): a cancellation naming no flight, in an email that
+lists a different flight already known, cancels the listed one; "changed from SQ638 to SQ636"
+marks both as changed; a whole-booking cancellation also reaches flights already flown; wording
+no rule knows ("is now scheduled to depart at") is missed without a flag.
 
 ## Logs
 All 9 cases below failed on commit 096a073's status code (`Tests 9 failed (9)`).

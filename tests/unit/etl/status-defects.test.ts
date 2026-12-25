@@ -44,7 +44,7 @@ describe('a notice about one flight does not reach the whole booking', () => {
       ...back(),
       ...mail(`Your booking has been cancelled.${REF}`),
     ]);
-    expect(result).toEqual(['SQ637 cancelled review=false', 'SQ638 cancelled review=false']);
+    expect(result).toEqual(['SQ637 cancelled review=true', 'SQ638 cancelled review=true']);
   });
 });
 
@@ -96,7 +96,7 @@ describe('a cancellation never lands on the replacement flight', () => {
     const s = 'Your flight SQ638 has been cancelled and you have been rebooked on SQ636.';
     expect(await run([...outbound(), ...mail(s + REF)])).toEqual([
       'SQ636 confirmed review=true',
-      'SQ638 cancelled review=false',
+      'SQ638 cancelled review=true',
     ]);
   });
 
@@ -127,7 +127,7 @@ describe('explicit cancellations survive trailing offers', () => {
     'We have had to cancel your flight and can offer you a refund.',
     'Your flight SQ638 to Tokyo has been cancelled.',
   ])('%s', async (s) => {
-    expect(await run([...outbound(), ...mail(s + REF)])).toEqual(['SQ638 cancelled review=false']);
+    expect(await run([...outbound(), ...mail(s + REF)])).toEqual(['SQ638 cancelled review=true']);
   });
 });
 
@@ -157,7 +157,7 @@ describe('a named cancellation is not overwritten by rebooking wording', () => {
     const s = 'Your flight SQ638 has been cancelled. You have been rebooked on flight SQ636.';
     expect(await run([...outbound(), ...mail(s + REF)])).toEqual([
       'SQ636 changed review=true',
-      'SQ638 cancelled review=false',
+      'SQ638 cancelled review=true',
     ]);
   });
 
@@ -167,7 +167,7 @@ describe('a named cancellation is not overwritten by rebooking wording', () => {
     ['Your booking', 'Flight SQ638 has been cancelled. Your itinerary has changed.'],
   ])('%s / %s', async (subject, body) => {
     expect(await run([...outbound(), ...titled(body + REF, subject)])).toEqual([
-      'SQ638 cancelled review=false',
+      'SQ638 cancelled review=true',
     ]);
   });
 

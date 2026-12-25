@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import type { AirportDirectory, FlightLeg } from '../../shared/contracts';
+import type { AirportDirectory, FlightLeg, UserStatus } from '../../shared/contracts';
 import { useListVirtualizer } from '../components/useListVirtualizer';
 import { LegEditor } from './LegEditor';
 import { LegRow } from './LegRow';
@@ -12,9 +12,10 @@ interface Props {
   editor: LegEditorState;
   onDelete: (leg: FlightLeg) => void;
   onReviewed: (leg: FlightLeg) => void;
+  onStatus: (leg: FlightLeg, status: UserStatus) => void;
 }
 
-export function HistoryList({ items, airports, editor, onDelete, onReviewed }: Props) {
+export function HistoryList({ items, airports, editor, onDelete, onReviewed, onStatus }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const { rows, totalSize, measure } = useListVirtualizer({
     count: items.length,
@@ -59,6 +60,7 @@ export function HistoryList({ items, airports, editor, onDelete, onReviewed }: P
                   onEdit={editor.open}
                   onDelete={onDelete}
                   onReviewed={onReviewed}
+                  onStatus={onStatus}
                 />
               )}
             </div>

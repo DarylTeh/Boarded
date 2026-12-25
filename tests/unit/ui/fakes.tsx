@@ -15,6 +15,7 @@ import type {
   RenderService,
   ScanProgressEvent,
   Trip,
+  UserStatus,
 } from '../../../src/shared/contracts';
 import { createEmitter } from '../../../src/shared/events/emitter';
 import { createAirportDirectory } from '../../../src/shared/utils/airport-directory';
@@ -69,6 +70,7 @@ export function leg(id: string, over: Partial<FlightLeg> = {}): FlightLeg {
     replacesLegId: null,
     replacedByLegId: null,
     reviewedMessageIds: [],
+    userStatus: null,
     ambiguousWithLegIds: [],
     userEdited: false,
     deletedAt: null,
@@ -115,6 +117,9 @@ export function fakeHistory(initial: FlightLeg[]) {
     deleteLeg: vi.fn((id: string) => edit(id, { deletedAt: '2026-01-01T00:00:00Z' })),
     restoreLeg: vi.fn((id: string) => edit(id, { deletedAt: null })),
     markReviewed: vi.fn((id: string) => edit(id, { needsReview: false })),
+    setStatus: vi.fn((id: string, status: UserStatus | null) =>
+      edit(id, { needsReview: false, userStatus: status, status: status ?? 'confirmed' }),
+    ),
   } satisfies FlightHistoryService;
 }
 

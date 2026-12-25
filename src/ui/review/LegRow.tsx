@@ -6,14 +6,15 @@ import type {
   FlightLeg,
   FlightStatus,
   FlightTime,
+  UserStatus,
 } from '../../shared/contracts';
 import { isActiveLeg } from '../../shared/utils/renderer-input';
 import { Flag } from '../components/Flag';
 import { IconButton } from '../components/IconButton';
 import { PENDING_PREFIX } from '../state/useHistory';
 
-const STATUS: Record<FlightStatus, { label: string; color: string } | null> = {
-  confirmed: null,
+const STATUS: Record<FlightStatus, { label: string; color: string }> = {
+  confirmed: { label: 'Confirmed', color: 'text-muted' },
   delayed: { label: 'Delayed', color: 'text-orange' },
   changed: { label: 'Changed', color: 'text-violet' },
   cancelled: { label: 'Cancelled', color: 'text-pink' },
@@ -35,7 +36,12 @@ function warnings(leg: FlightLeg, airports: AirportDirectory): string[] {
     if (code && !airports.find(code)) list.push(`Unknown airport ${code}, left out of the video`);
   if (leg.ambiguousWithLegIds.length) list.push('Possible duplicate of another flight');
   if (leg.needsReview && !list.length)
-    list.push('An email may report a change or a conflict. Please check this flight');
+    list.push(
+      leg.status === 'confirmed'
+        ? 'An email may report a change or a conflict. Please check this flight'
+        : `An email appears to say this flight was ${STATUS[leg.status].label.toLowerCase()}. ` +
+            'Tick to confirm, or correct the status',
+    );
   return list;
 }
 
@@ -68,9 +74,19 @@ interface Props {
   onEdit: (leg: FlightLeg) => void;
   onDelete: (leg: FlightLeg) => void;
   onReviewed: (leg: FlightLeg) => void;
+  onStatus: (leg: FlightLeg, status: UserStatus) => void;
 }
 
-export const LegRow = memo(function LegRow({ leg, airports, onEdit, onDelete, onReviewed }: Props) {
+const CHOICES: UserStatus[] = ['confirmed', 'delayed', 'changed', 'cancelled'];
+
+export const LegRow = memo(function LegRow({
+  leg,
+  airports,
+  onEdit,
+  onDelete,
+  onReviewed,
+  onStatus,
+}: Props) {
   const status = STATUS[leg.status];
   const notes = warnings(leg, airports);
   const saving = leg.id.startsWith(PENDING_PREFIX);
@@ -93,7 +109,24 @@ export const LegRow = memo(function LegRow({ leg, airports, onEdit, onDelete, on
     >
       <div className="flex w-full items-center gap-2 sm:w-32 sm:flex-col sm:items-start sm:gap-1">
         <span className="font-mono font-semibold text-cyan">{leg.flightNumber ?? 'No number'}</span>
-        {status && <span className={`badge ${status.color}`}>{status.label}</span>}
+        <select
+          aria-label={`Status of ${name}`}
+          className={`badge cursor-pointer bg-transparent ${status.color}`}
+          value={leg.status}
+          disabled={saving}
+          onChange={(e) => onStatus(leg, e.target.value as UserStatus)}
+        >
+          {leg.status === 'superseded' && (
+            <option value="superseded" disabled>
+              Superseded
+            </option>
+          )}
+          {CHOICES.map((s) => (
+            <option key={s} value={s}>
+              {STATUS[s].label}
+            </option>
+          ))}
+        </select>
       </div>
       <div
         className={`grid min-w-0 flex-1 basis-56 grid-cols-[1fr_auto_1fr] items-center gap-3 ${

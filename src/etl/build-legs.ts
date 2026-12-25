@@ -56,8 +56,23 @@ function toLeg(draft: Draft, id: string, airports: AirportDirectory): FlightLeg 
     ambiguousWithLegIds: [],
     userEdited: false,
     reviewedMessageIds: [],
+    userStatus: null,
     deletedAt: null,
   };
+}
+
+/**
+ * A status other than confirmed always comes from reading an email, and that reading can be
+ * wrong. So it is never silent: the email that set it stays a doubt until the user has seen it.
+ */
+function flagStatusChanges(drafts: Draft[]): void {
+  for (const draft of drafts) {
+    for (const change of draft.statusHistory) {
+      if (change.status !== 'confirmed' && change.sourceMessageId) {
+        draft.doubts.add(change.sourceMessageId);
+      }
+    }
+  }
 }
 
 /**
@@ -68,17 +83,27 @@ function applyReview(
   leg: FlightLeg,
   reviewed: string[] | undefined,
   airports: AirportDirectory,
+  draft: Draft,
 ): FlightLeg {
   if (!reviewed?.length) return leg;
   const seen = leg.sourceMessageIds.every((m) => reviewed.includes(m));
   const incomplete = leg.missingFields.length > 0 || hasUnknownAirport(leg, airports);
+  // A new email re-opens the leg only for what is new: old doubts stay settled.
+  const fresh =
+    draft.conflicting ||
+    draft.ambiguousWith.size > 0 ||
+    [...draft.doubts].some((m) => !reviewed.includes(m));
   return {
     ...leg,
     reviewedMessageIds: reviewed,
-    needsReview: seen ? incomplete : leg.needsReview,
+    needsReview: incomplete || (!seen && (leg.userEdited ? leg.needsReview : fresh)),
     ambiguousWithLegIds: seen ? [] : leg.ambiguousWithLegIds,
   };
 }
+
+/** A status set by hand wins over the mail until the user clears it. */
+const applyUserStatus = (leg: FlightLeg, status: FlightLeg['userStatus'] | undefined): FlightLeg =>
+  status ? { ...leg, status, userStatus: status } : leg;
 
 /** A message that cannot say which flight it means puts every flight of the booking in doubt. */
 function flagBookings(drafts: Draft[]): void {
@@ -122,6 +147,7 @@ export function buildLegs(
   flagBookings(clustered);
   const drafts = linkReplacements(applyNotices(clustered));
   flagAmbiguities(drafts);
+  flagStatusChanges(drafts);
 
   const taken = new Set<string>();
   const computed = drafts.map((d) => toLeg(d, legId(d, taken), airports));
@@ -130,6 +156,7 @@ export function buildLegs(
   const idByDraft = new Map(drafts.map((d, i) => [d, ids[i] ?? '']));
   const idOf = (draft: Draft) => idByDraft.get(draft) ?? '';
   const reviewed = new Map(existing.map((l) => [l.id, l.reviewedMessageIds]));
+  const chosen = new Map(existing.map((l) => [l.id, l.userStatus]));
   const legs = drafts.map((draft, i) => {
     const linked: FlightLeg = {
       ...toLeg(draft, idOf(draft), airports),
@@ -139,7 +166,8 @@ export function buildLegs(
     };
     const user = matches.get(i);
     const merged = user ? mergeUserLeg(user, linked, draft.doubts) : linked;
-    return applyReview(merged, reviewed.get(merged.id), airports);
+    const checked = applyReview(merged, reviewed.get(merged.id), airports, draft);
+    return applyUserStatus(checked, chosen.get(merged.id));
   });
   const matched = new Set([...matches.values()].map((l) => l.id));
   const current = new Set(ids);

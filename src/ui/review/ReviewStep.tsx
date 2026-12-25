@@ -109,6 +109,7 @@ export function ReviewStep({ history, airports, editor }: Props) {
           editor={editor}
           onDelete={history.remove}
           onReviewed={history.review}
+          onStatus={history.setStatus}
         />
       ) : (
         <p className="card m-0 p-8 text-center text-muted">

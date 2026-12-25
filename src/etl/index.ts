@@ -75,9 +75,15 @@ function manualLeg(draft: LegDraft, airports: AirportDirectory, existing: Flight
     replacesLegId: null,
     replacedByLegId: null,
     reviewedMessageIds: [],
+    userStatus: null,
     deletedAt: null,
   };
 }
+
+const reviewedNow = (leg: FlightLeg): FlightLeg => ({
+  ...leg,
+  reviewedMessageIds: [...new Set([...leg.reviewedMessageIds, ...leg.sourceMessageIds])].sort(),
+});
 
 export function createFlightHistoryService(options: FlightHistoryOptions): Ingesting {
   const { repository, airports, now = () => new Date() } = options;
@@ -152,12 +158,13 @@ export function createFlightHistoryService(options: FlightHistoryOptions): Inges
     updateLeg: (legId, draft) => change(legId, (leg) => edited(leg, draft)),
     deleteLeg: (legId) => change(legId, (leg) => ({ ...leg, deletedAt: now().toISOString() })),
     restoreLeg: (legId) => change(legId, (leg) => ({ ...leg, deletedAt: null })),
-    markReviewed: (legId) =>
+    markReviewed: (legId) => change(legId, reviewedNow),
+    setStatus: (legId, status) =>
       change(legId, (leg) => ({
-        ...leg,
-        reviewedMessageIds: [
-          ...new Set([...leg.reviewedMessageIds, ...leg.sourceMessageIds]),
-        ].sort(),
+        ...reviewedNow(leg),
+        userStatus: status,
+        // A leg from mail gets its status back on rebuild; a manual entry has only this one.
+        status: status ?? (leg.sourceMessageIds.length ? leg.status : 'confirmed'),
       })),
   };
 }

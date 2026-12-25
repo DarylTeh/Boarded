@@ -5,6 +5,7 @@ import {
   AppErrorSchema,
   FlightLegSchema,
   RendererInputSchema,
+  UserStatusSchema,
   type Airport,
   type FlightHistoryService,
   type InboxService,
@@ -18,6 +19,8 @@ export interface ServerDeps {
   renders: RenderJobs;
   airports: Airport[];
 }
+
+const StatusBody = z.strictObject({ status: UserStatusSchema.nullable() });
 
 const ConnectSchema = z.discriminatedUnion('provider', [
   z.strictObject({ provider: z.literal('gmail') }),
@@ -77,6 +80,11 @@ export function createRouter({ inbox, history, renders, airports }: ServerDeps) 
     ['DELETE', /^\/api\/legs\/([\w-]+)$/, json((_r, id) => history.deleteLeg(id))],
     ['POST', /^\/api\/legs\/([\w-]+)\/restore$/, json((_r, id) => history.restoreLeg(id))],
     ['POST', /^\/api\/legs\/([\w-]+)\/reviewed$/, json((_r, id) => history.markReviewed(id))],
+    [
+      'POST',
+      /^\/api\/legs\/([\w-]+)\/status$/,
+      json(async (r, id) => history.setStatus(id, (await readBody(r, StatusBody)).status)),
+    ],
     [
       'POST',
       /^\/api\/renders$/,

@@ -50,6 +50,7 @@ export const addPatch =
           replacesLegId: null,
           replacedByLegId: null,
           reviewedMessageIds: [],
+          userStatus: null,
           ambiguousWithLegIds: [],
           userEdited: true,
           deletedAt: null,

@@ -28,7 +28,7 @@ describe('location codes', () => {
     'Your flight has been cancelled. Seat 12A, row 12, belt A3 and zone C1 no longer apply.',
     'Your flight from D40 has been cancelled.',
   ])('are never flight numbers: %s', async (sentence) => {
-    expect(await after(sentence + REF)).toEqual([['SQ638', 'cancelled', false]]);
+    expect(await after(sentence + REF)).toEqual([['SQ638', 'cancelled', true]]);
   });
 });
 
@@ -43,7 +43,7 @@ describe('plain cancellations', () => {
     'Your flight has been\ncancelled.',
     'Status: Cancelled',
   ])('%s', async (sentence) => {
-    expect(await after(sentence + REF)).toEqual([['SQ638', 'cancelled', false]]);
+    expect(await after(sentence + REF)).toEqual([['SQ638', 'cancelled', true]]);
   });
 });
 

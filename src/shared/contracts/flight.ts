@@ -17,6 +17,10 @@ export const FlightStatusSchema = z.enum([
 ]);
 export type FlightStatus = z.infer<typeof FlightStatusSchema>;
 
+/** Statuses a user may set by hand. "superseded" only ever comes from a replacement link. */
+export const UserStatusSchema = z.enum(['confirmed', 'delayed', 'cancelled', 'changed']);
+export type UserStatus = z.infer<typeof UserStatusSchema>;
+
 export const FlightFieldSchema = z.enum([
   'flightNumber',
   'departureAirport',
@@ -95,6 +99,8 @@ export const FlightLegSchema = z
     userEdited: z.boolean(),
     /** Emails whose doubts the user has checked. A newer doubtful email flags the leg again. */
     reviewedMessageIds: z.array(IdSchema).default([]),
+    /** A status the user set by hand. It wins over what the mail says until cleared. */
+    userStatus: UserStatusSchema.nullable().default(null),
     deletedAt: InstantSchema.nullable(),
   })
   .refine(reviewRule, reviewMessage);

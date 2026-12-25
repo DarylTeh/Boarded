@@ -82,6 +82,7 @@ export const historyClient: FlightHistoryService = {
   deleteLeg: (id) => call(Snapshot, 'DELETE', `/api/legs/${id}`),
   restoreLeg: (id) => call(Snapshot, 'POST', `/api/legs/${id}/restore`, {}),
   markReviewed: (id) => call(Snapshot, 'POST', `/api/legs/${id}/reviewed`, {}),
+  setStatus: (id, status) => call(Snapshot, 'POST', `/api/legs/${id}/status`, { status }),
 };
 
 export const renderClient: RenderService = {
