@@ -1,5 +1,6 @@
 import type { ExtractedFlight } from '../shared/contracts';
-import { isBookingNotice, type Cluster } from './dedupe';
+import type { Cluster } from './dedupe';
+import { indexBy } from './index-by';
 import { unique, type Resolved } from './resolve';
 
 type Replaced = NonNullable<ExtractedFlight['replaces']>;
@@ -11,7 +12,7 @@ export interface Draft extends Resolved {
   ambiguousWith: Set<Draft>;
 }
 
-function addStatus(leg: Resolved, f: ExtractedFlight, status: Resolved['status']): void {
+export function addStatus(leg: Resolved, f: ExtractedFlight, status: Resolved['status']): void {
   leg.sourceMessageIds = unique([...leg.sourceMessageIds, f.sourceMessageId]);
   const last = leg.statusHistory.at(-1);
   if (last && last.at > f.sourceReceivedAt) return;
@@ -57,55 +58,57 @@ function replacedStub(f: ExtractedFlight, replaces: Replaced): Draft {
   };
 }
 
-function isReplaced(candidate: Draft, by: Draft, f: ExtractedFlight, replaces: Replaced): boolean {
+/**
+ * The flight a replacement refers to. Without a date, the number alone could mean any day, so the
+ * booking must agree or there must be only one such flight.
+ */
+function replacedBy(
+  candidates: Draft[],
+  by: Draft,
+  f: ExtractedFlight,
+  replaces: Replaced,
+): Draft | undefined {
   const { flightNumber, departureDate } = replaces;
-  if (candidate === by) return false;
-  if (departureDate && candidate.departureTime?.localDate !== departureDate) return false;
-  if (flightNumber) return candidate.flightNumber === flightNumber;
-  return (
-    !!f.bookingReference &&
-    candidate.bookingReferences.includes(f.bookingReference) &&
-    candidate.departureAirport === by.departureAirport &&
-    candidate.arrivalAirport === by.arrivalAirport
+  const others = candidates.filter(
+    (c) => c !== by && (!departureDate || c.departureTime?.localDate === departureDate),
+  );
+  const booked = others.filter((c) => c.bookingReferences.includes(f.bookingReference ?? ''));
+  if (flightNumber) {
+    if (departureDate) return others[0];
+    if (booked.length) return booked[0];
+    const unbooked = !f.bookingReference || !others[0]?.bookingReferences.length;
+    return others.length === 1 && unbooked ? others[0] : undefined;
+  }
+  return booked.find(
+    (c) => c.departureAirport === by.departureAirport && c.arrivalAirport === by.arrivalAirport,
   );
 }
 
 /** Marks replaced flights superseded and links them to their replacement. */
 export function linkReplacements(drafts: Draft[]): Draft[] {
-  const all = [...drafts];
+  const stubs: Draft[] = [];
+  const byNumber = indexBy(drafts, (d) => [d.flightNumber]);
+  const byBooking = indexBy(drafts, (d) => d.bookingReferences);
   for (const draft of drafts) {
     for (const f of draft.cluster.records) {
       const { replaces } = f;
-      if (!replaces) continue;
-      let old = all.find((c) => isReplaced(c, draft, f, replaces));
-      if (!old && replaces.flightNumber && replaces.departureDate) {
+      if (!replaces || draft.replaces) continue;
+      const { flightNumber } = replaces;
+      const candidates = flightNumber ? byNumber(flightNumber) : byBooking(f.bookingReference);
+      let old = replacedBy(candidates, draft, f, replaces);
+      // A dateless mention of the same number is the flight itself being rescheduled.
+      const known = flightNumber && (replaces.departureDate || flightNumber !== draft.flightNumber);
+      if (!old && known) {
         old = replacedStub(f, replaces);
-        all.push(old);
+        stubs.push(old);
       }
-      if (!old || old.replacedBy || draft.replaces) continue;
+      if (!old || old.replacedBy) continue;
       addStatus(old, f, 'superseded');
       old.replacedBy = draft;
       draft.replaces = old;
     }
   }
-  return all;
-}
-
-/** Applies a notice that names only a booking to every flight under that booking. */
-export function applyBookingNotices(drafts: Draft[]): Draft[] {
-  const notices = drafts.filter((d) => d.cluster.records.every(isBookingNotice));
-  const applied = new Set<Draft>();
-  for (const notice of notices) {
-    for (const f of notice.cluster.records) {
-      for (const leg of drafts) {
-        if (notices.includes(leg) || !f.bookingReference) continue;
-        if (!leg.bookingReferences.includes(f.bookingReference)) continue;
-        addStatus(leg, f, f.status);
-        applied.add(notice);
-      }
-    }
-  }
-  return drafts.filter((d) => !applied.has(d));
+  return [...drafts, ...stubs];
 }
 
 const agree = (a: string | null | undefined, b: string | null | undefined) => !!a && a === b;
@@ -127,11 +130,22 @@ function looksAlike(a: Draft, b: Draft): boolean {
 }
 
 export function flagAmbiguities(drafts: Draft[]): void {
-  drafts.forEach((a, i) => {
-    for (const b of drafts.slice(i + 1)) {
-      if (!looksAlike(a, b)) continue;
+  // Only drafts sharing a day and either a flight number or a route can look alike.
+  const keys = (d: Draft) => {
+    const date = d.departureTime?.localDate;
+    if (!date) return [];
+    const route =
+      d.departureAirport && d.arrivalAirport
+        ? `${date}|${d.departureAirport}|${d.arrivalAirport}`
+        : null;
+    return [route, d.flightNumber ? `${date}|${d.flightNumber}` : null];
+  };
+  const near = indexBy(drafts, keys);
+  for (const a of drafts) {
+    for (const b of keys(a).flatMap(near)) {
+      if (a === b || !looksAlike(a, b)) continue;
       a.ambiguousWith.add(b);
       b.ambiguousWith.add(a);
     }
-  });
+  }
 }

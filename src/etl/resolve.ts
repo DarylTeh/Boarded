@@ -1,5 +1,5 @@
 import type { ExtractedFlight, FlightLeg, FlightTime } from '../shared/contracts';
-import { isForward, type Cluster } from './dedupe';
+import { isEcho, type Cluster } from './dedupe';
 import { compareText } from './normalize';
 
 /** A leg before it has an id, a trip and derived review fields. */
@@ -39,8 +39,8 @@ export const unique = (values: string[]) => [...new Set(values)].sort(compareTex
 function history(records: ExtractedFlight[]): FlightLeg['statusHistory'] {
   const changes: FlightLeg['statusHistory'] = [];
   for (const f of records) {
-    // A forwarded copy of an earlier email cannot revert a later status.
-    if (changes.length && isForward(f)) continue;
+    // A forwarded or restated mention cannot revert a later status.
+    if (changes.length && isEcho(f)) continue;
     if (changes.at(-1)?.status === f.status) continue;
     changes.push({ status: f.status, sourceMessageId: f.sourceMessageId, at: f.sourceReceivedAt });
   }

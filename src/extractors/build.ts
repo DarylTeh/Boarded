@@ -65,6 +65,10 @@ export function buildFlight(
   );
   if (facts.forwarded) originalValues['forwarded'] = 'true';
   const { ref } = facts;
+  let status = labelledStatus(segment.status) ?? statusFor(flightNumber, facts.notices);
+  if (replaces && status === 'confirmed') status = 'changed';
+  // A status mail that restates another flight says nothing new about that flight.
+  else if (status === 'confirmed' && facts.notices.length) originalValues['restated'] = 'true';
   return {
     extractionId: extractionId(ref, index),
     flightNumber,
@@ -72,7 +76,7 @@ export function buildFlight(
     departureTime,
     arrivalAirport,
     arrivalTime,
-    status: labelledStatus(segment.status) ?? statusFor(flightNumber, facts.notices),
+    status,
     needsReview: missingFields.length > 0,
     missingFields,
     bookingReference: facts.bookingReference,
