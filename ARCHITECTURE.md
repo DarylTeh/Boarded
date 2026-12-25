@@ -34,7 +34,7 @@ ToastEvent on its Toast Bus. Events carry IDs and counts only.
 
 ## Persistence
 node:sqlite behind PersistenceRepository, data in BOARDED_DATA_DIR. Deletes are soft (deletedAt) for
-undo. IndexedDB only for UI preferences.
+undo.
 
 ## Security boundaries
 CredentialVault: AES-256-GCM with BOARDED_VAULT_KEY; secrets never reach the browser. Server accepts

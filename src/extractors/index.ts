@@ -9,18 +9,49 @@ import { htmlToText } from './html';
 import { prepare } from './prepare';
 import { senderRule } from './senders';
 import { parseLabelled, parseLoose, type Parsed, type Replaced, type Segment } from './segments';
-import { readNotices } from './status';
-import { parseBookingReference, parseFlightNumber } from './values';
+import { PRECEDENCE, readNotices, type StatusNotice } from './status';
+import { parseAirport, parseBookingReference, parseFlightNumber } from './values';
 
 const PROMOTION = /\b(sale|fares? from|book now|\d+% off|promo code)\b/i;
 const CONTEXT = /\b(booking|booked|itinerary|e-?ticket|flight|boarding|reservation)\b/i;
 
-function parseSegments(lines: string[]): Parsed {
+/** A segment with a flight number or an airport is a row worth keeping. */
+const identifies = (s: Segment) =>
+  !!(parseFlightNumber(s.flight ?? '') || parseAirport(s.from ?? '') || parseAirport(s.to ?? ''));
+
+/**
+ * Partial rows are never dropped from mail known to be about a booking: a booking reference, a
+ * known sender or another complete flight in the same message is enough to keep them.
+ */
+function parseSegments(lines: string[], trusted: boolean): Parsed {
   const labelled = parseLabelled(lines);
-  const usable = labelled.segments.filter((s) => evidence(s) >= 2);
+  const complete = labelled.segments.some((s) => evidence(s) >= 2);
+  const usable = labelled.segments.filter(
+    (s) => evidence(s) >= 2 || ((trusted || complete) && identifies(s)),
+  );
   if (usable.length) return { ...labelled, segments: usable };
   const loose = parseLoose(lines);
   return { ...loose, segments: loose.segments.filter((s) => evidence(s) >= 2) };
+}
+
+/** A partial row for each flight a status sentence names that the message does not itemise. */
+function namedNotices(notices: StatusNotice[], parsed: Parsed): Segment[] {
+  const listed = new Set(parsed.segments.map((s) => parseFlightNumber(s.flight ?? '')));
+  listed.add(parsed.replaced?.flightNumber ?? null);
+  const rows = new Map<string, Segment>();
+  for (const status of PRECEDENCE) {
+    // "Changed" wording beside an itinerary usually names the flight being left behind.
+    if (status === 'changed' && parsed.segments.length) continue;
+    for (const notice of notices.filter((n) => n.status === status)) {
+      for (const flight of notice.flights) {
+        if (listed.has(flight)) continue;
+        const row = rows.get(flight) ?? { flight, status };
+        if (notice.date) row.date ??= notice.date;
+        rows.set(flight, row);
+      }
+    }
+  }
+  return [...rows.values()];
 }
 
 /** Attaches the replaced flight to the first segment that is not that same flight. */
@@ -38,10 +69,13 @@ function extractBody(ref: MessageRef, body: string): ExtractedFlight[] {
   const everything = `${ref.subject}\n${text}`;
   const bookingReference = parseBookingReference(text) ?? parseBookingReference(ref.subject);
   const sender = senderRule(ref.sender) ?? senderRule(originalSender ?? '');
-  if (!bookingReference && PROMOTION.test(everything)) return [];
   if (!bookingReference && !sender && !CONTEXT.test(everything)) return [];
 
-  const parsed = parseSegments(lines);
+  const parsed = parseSegments(lines, !!(bookingReference || sender));
+  const itemised =
+    parsed.labelled && parsed.segments.some((s) => parseFlightNumber(s.flight ?? ''));
+  // "Book now" also appears in footers, so it only rejects mail that itemises no flight.
+  if (!bookingReference && !itemised && PROMOTION.test(everything)) return [];
   const notices = readNotices(ref.subject, text);
   const facts: MessageFacts = {
     ref,
@@ -51,11 +85,12 @@ function extractBody(ref: MessageRef, body: string): ExtractedFlight[] {
     ruleId: `${sender ?? 'generic'}.${parsed.labelled ? 'labelled' : 'loose'}`,
   };
   const replacing = replacementFor(parsed.segments, parsed.replaced);
-  const flights = parsed.segments.map((segment, i) =>
+  const segments = [...parsed.segments, ...namedNotices(notices, parsed)];
+  const flights = segments.map((segment, i) =>
     buildFlight(segment, i, facts, i === replacing ? parsed.replaced : null),
   );
   // A cancellation naming only the booking is kept so it can be applied to that booking.
-  const bookingCancelled = notices.some((n) => n.status === 'cancelled');
+  const bookingCancelled = notices.some((n) => n.status === 'cancelled' && !n.flights.length);
   if (!flights.length && sender && bookingReference && bookingCancelled) {
     return [buildFlight({}, 0, { ...facts, ruleId: `${sender}.booking-notice` }, null)];
   }

@@ -1,4 +1,5 @@
 /** Connects M1 to M2 and M3, and serializes history writes so syncs and edits cannot interleave. */
+import { z } from 'zod';
 import type {
   ExtractedFlight,
   FlightExtractor,
@@ -29,10 +30,24 @@ export function serializeHistory(inner: IngestingHistory): IngestingHistory {
   };
 }
 
+/** Auth, network and rate-limit failures will affect every message, so the scan must retry. */
+function blocksScan(error: unknown): boolean {
+  const known = z.object({ code: z.string(), retryable: z.boolean() }).safeParse(error);
+  return known.success && (known.data.retryable || known.data.code.startsWith('AUTH_'));
+}
+
 export function createMessageHandler(extractor: FlightExtractor, history: IngestingHistory) {
   return async (refs: MessageRef[], source: MessageContentSource): Promise<void> => {
     const flights: ExtractedFlight[] = [];
-    for (const ref of refs) flights.push(...extractor.extract(ref, await source.load(ref)));
+    for (const ref of refs) {
+      try {
+        flights.push(...extractor.extract(ref, await source.load(ref)));
+      } catch (error) {
+        if (blocksScan(error)) throw error;
+        // One unreadable message must not stop every later sync. Only its id is logged.
+        console.warn(`skipped unreadable message ${ref.messageId}`);
+      }
+    }
     if (flights.length) await history.ingest(flights);
   };
 }

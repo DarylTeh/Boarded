@@ -8,6 +8,10 @@ export interface Cluster {
 
 export const isForward = (f: ExtractedFlight) => f.originalValues['forwarded'] === 'true';
 
+/** Copies and restatements carry no new status. */
+export const isEcho = (f: ExtractedFlight) =>
+  isForward(f) || f.originalValues['restated'] === 'true';
+
 /** Forwards repeat old content, so they rank below every directly received email. */
 export const compareRecords = (a: ExtractedFlight, b: ExtractedFlight) =>
   Number(isForward(b)) - Number(isForward(a)) ||
@@ -18,6 +22,14 @@ export const compareRecords = (a: ExtractedFlight, b: ExtractedFlight) =>
 const completeness = (f: ExtractedFlight) =>
   [f.flightNumber, f.departureTime?.localDate, f.departureAirport, f.arrivalAirport].filter(Boolean)
     .length;
+
+/** A status for a named flight with nothing to say which day or route. */
+export const isFlightNotice = (f: ExtractedFlight) =>
+  !!f.flightNumber &&
+  f.status !== 'confirmed' &&
+  !f.departureAirport &&
+  !f.arrivalAirport &&
+  !f.departureTime;
 
 export const isBookingNotice = (f: ExtractedFlight) =>
   !f.flightNumber && !f.departureAirport && !f.arrivalAirport && !f.departureTime;
@@ -96,6 +108,25 @@ function compareFirst(a: Cluster, b: Cluster): number {
   return x && y ? compareRecords(x, y) : 0;
 }
 
+/** The keys under which `sameFlight` could accept a record; nothing else needs checking. */
+function lookupKeys(records: ExtractedFlight[]): string[] {
+  const seen = <T>(read: (f: ExtractedFlight) => T | null | undefined) => [
+    ...new Set(records.map(read).filter((v): v is T => !!v)),
+  ];
+  const numbers = seen((f) => f.flightNumber);
+  const dates = seen((f) => f.departureTime?.localDate);
+  const bookings = seen((f) => f.bookingReference);
+  const froms = seen((f) => f.departureAirport);
+  const tos = seen((f) => f.arrivalAirport);
+  return [
+    ...numbers.flatMap((n) => [
+      ...dates.map((d) => `day|${n}|${d}`),
+      ...bookings.map((b) => `ref|${n}|${b}`),
+    ]),
+    ...dates.flatMap((d) => froms.flatMap((a) => tos.map((b) => `route|${d}|${a}|${b}`))),
+  ];
+}
+
 /**
  * Groups extractions into flights. Input order does not matter. A record that fits several
  * flights is left on its own, to be flagged as ambiguous rather than merged by guesswork.
@@ -105,10 +136,18 @@ export function clusterFlights(flights: ExtractedFlight[]): Cluster[] {
     (a, b) => completeness(b) - completeness(a) || compareRecords(a, b),
   );
   const clusters: Cluster[] = [];
+  const index = new Map<string, Set<Cluster>>();
   for (const flight of ordered) {
-    const [match, another] = clusters.filter((c) => sameFlight(c, flight));
-    if (match && !another) match.records.push(flight);
-    else clusters.push({ records: [flight] });
+    const candidates = new Set(lookupKeys([flight]).flatMap((k) => [...(index.get(k) ?? [])]));
+    const [match, another] = [...candidates].filter((c) => sameFlight(c, flight));
+    const home = match && !another ? match : { records: [] };
+    if (!home.records.length) clusters.push(home);
+    home.records.push(flight);
+    for (const key of lookupKeys(home.records)) {
+      const bucket = index.get(key);
+      if (bucket) bucket.add(home);
+      else index.set(key, new Set([home]));
+    }
   }
   for (const cluster of clusters) cluster.records.sort(compareRecords);
   return clusters.sort(compareFirst);

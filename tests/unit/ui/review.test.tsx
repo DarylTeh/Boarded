@@ -35,6 +35,18 @@ describe('history list', () => {
     expect(rows().map((r) => r.dataset.legId)).toEqual(['new', 'mid', 'old']);
   });
 
+  it('orders a month by departure instant, falling back to local time', async () => {
+    const at = (clock: string, utc: string | null) => ({
+      departureTime: { ...time('2026-03-10', clock), utc },
+    });
+    await review([
+      leg('local-late', at('23:00', '2026-03-10T08:00:00Z')),
+      leg('local-early', at('01:00', '2026-03-10T11:00:00Z')),
+      leg('no-utc', at('09:00', null)),
+    ]);
+    expect(rows().map((r) => r.dataset.legId)).toEqual(['local-early', 'no-utc', 'local-late']);
+  });
+
   it('virtualizes 10,000 flights', async () => {
     await review(Array.from({ length: 10_000 }, (_, i) => leg(`l${i}`)));
     expect(screen.getByText('10,000 of 10,000 flights')).toBeTruthy();

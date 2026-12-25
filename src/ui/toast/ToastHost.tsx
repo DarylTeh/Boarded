@@ -3,13 +3,14 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { IconButton } from '../components/IconButton';
 import type { Toast, ToastBus } from './toast-bus';
 
-const CORNERS = ['bottom-right', 'bottom-left', 'top-left', 'top-right'] as const;
+const CORNERS = ['top-right', 'bottom-right', 'bottom-left', 'top-left'] as const;
 type Corner = (typeof CORNERS)[number];
 const POSITION: Record<Corner, string> = {
   'bottom-right': 'bottom-3 right-3',
   'bottom-left': 'bottom-3 left-3',
-  'top-left': 'top-3 left-3',
-  'top-right': 'top-3 right-3',
+  // Top corners start below the sticky header, clear of the step controls.
+  'top-left': 'top-[7.5rem] left-3 md:top-20',
+  'top-right': 'top-[7.5rem] right-3 md:top-20',
 };
 const ICON = {
   info: <Info size={18} className="text-cyan" />,
@@ -19,6 +20,7 @@ const ICON = {
   error: <CircleX size={18} className="text-pink" />,
 };
 export const AUTO_DISMISS_MS = 6000;
+export const MAX_VISIBLE = 2;
 
 function ToastCard({ toast, bus }: { toast: Toast; bus: ToastBus }) {
   useEffect(() => {
@@ -74,9 +76,10 @@ function ToastCard({ toast, bus }: { toast: Toast; bus: ToastBus }) {
 
 export function ToastHost({ bus }: { bus: ToastBus }) {
   const toasts = useSyncExternalStore(bus.subscribe, bus.getSnapshot);
-  const [corner, setCorner] = useState<Corner>('bottom-right');
-  const next = CORNERS[(CORNERS.indexOf(corner) + 1) % CORNERS.length] ?? 'bottom-right';
+  const [corner, setCorner] = useState<Corner>('top-right');
+  const next = CORNERS[(CORNERS.indexOf(corner) + 1) % CORNERS.length] ?? 'top-right';
   const top = corner.startsWith('top');
+  const hidden = Math.max(0, toasts.length - MAX_VISIBLE);
   return (
     <section
       aria-label="Notifications"
@@ -103,9 +106,17 @@ export function ToastHost({ bus }: { bus: ToastBus }) {
         aria-live="polite"
         className="m-0 flex max-h-[60vh] list-none flex-col gap-2 overflow-y-auto p-0"
       >
-        {toasts.map((toast) => (
+        {toasts.slice(-MAX_VISIBLE).map((toast) => (
           <ToastCard key={toast.taskId} toast={toast} bus={bus} />
         ))}
+        {hidden > 0 && (
+          <li
+            className="self-end rounded-full px-3 py-1 text-xs"
+            style={{ backgroundColor: 'rgba(0, 0, 0, 0.8)' }}
+          >
+            {hidden} more {hidden === 1 ? 'notification' : 'notifications'}
+          </li>
+        )}
       </ul>
     </section>
   );

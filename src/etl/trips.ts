@@ -23,31 +23,55 @@ function layover(from: FlightLeg, to: FlightLeg): number | null {
   return gap >= 0 && gap <= MAX_LAYOVER ? gap : null;
 }
 
+/** Legs are sorted by instant, so local dates can run behind by no more than this. */
+const EXPIRY = 4 * 24 * HOUR;
+
+const arrivalDay = (l: FlightLeg) => l.arrivalTime?.localDate ?? l.departureTime?.localDate;
+
+/** Links each leg to the open chain that landed where it departs, with the shortest layover. */
+function connect(legs: FlightLeg[]): FlightLeg[][] {
+  const groups: FlightLeg[][] = [];
+  const waiting = new Map<string, Set<FlightLeg[]>>();
+  for (const leg of legs) {
+    const here = waiting.get(leg.departureAirport ?? '') ?? new Set<FlightLeg[]>();
+    const leaving = Date.parse(leg.departureTime?.localDate ?? '');
+    let best: { group: FlightLeg[]; gap: number } | null = null;
+    for (const group of here) {
+      const last = group.at(-1);
+      if (!last) continue;
+      const gap = layover(last, leg);
+      if (gap !== null && (!best || gap < best.gap)) best = { group, gap };
+      // Chains that landed days ago can never be continued.
+      if (leaving - Date.parse(arrivalDay(last) ?? '') > EXPIRY) here.delete(group);
+    }
+    const group = best?.group ?? [];
+    if (best) here.delete(best.group);
+    else groups.push(group);
+    group.push(leg);
+    if (!leg.arrivalAirport || !arrivalDay(leg)) continue;
+    const there = waiting.get(leg.arrivalAirport);
+    if (there) there.add(group);
+    else waiting.set(leg.arrivalAirport, new Set([group]));
+  }
+  return groups;
+}
+
 /** Chains connecting flights; a superseded flight travels with whatever replaced it. */
 function chains(legs: FlightLeg[]): FlightLeg[][] {
-  const groups: FlightLeg[][] = [];
-  const superseded = legs.filter((l) => l.status === 'superseded');
-  for (const leg of legs.filter((l) => l.status !== 'superseded')) {
-    let best: { group: FlightLeg[]; gap: number } | null = null;
-    for (const group of groups) {
-      const last = group.at(-1);
-      const gap = last ? layover(last, leg) : null;
-      if (gap !== null && (!best || gap < best.gap)) best = { group, gap };
-    }
-    if (best) best.group.push(leg);
-    else groups.push([leg]);
-  }
+  const groups = connect(legs.filter((l) => l.status !== 'superseded'));
+  const homes = new Map(groups.flatMap((g) => g.map((l) => [l.id, g] as const)));
   const byId = new Map(legs.map((l) => [l.id, l]));
-  for (const leg of superseded) {
+  for (const leg of legs.filter((l) => l.status === 'superseded')) {
     let next = leg;
     const seen = new Set<string>();
     while (next.replacedByLegId && !seen.has(next.id)) {
       seen.add(next.id);
       next = byId.get(next.replacedByLegId) ?? next;
     }
-    const home = groups.find((g) => g.some((l) => l.id === next.id));
+    const home = homes.get(next.id);
     if (home) home.push(leg);
     else groups.push([leg]);
+    homes.set(leg.id, home ?? groups.at(-1) ?? []);
   }
   return groups.map((g) => g.sort(compareLegs));
 }

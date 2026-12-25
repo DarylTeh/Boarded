@@ -1,16 +1,56 @@
 # BOARDED — Travel Wrapped
 
-Turns flight emails into an editable travel history and a 9:16 globe video, using deterministic rules.
+Turns flight emails into an editable travel history and a 9:16 globe video. Extraction, grouping and
+animation are rule-based and deterministic: no AI models are involved at runtime.
 
-**Status: Phase 1 only.** Contracts, fixtures and governance exist. The application is not built yet.
+## Requirements
+- Node 24.24.0 (see `.nvmrc`)
+- For `npm run verify`: `jq` and `gitleaks` on PATH
+- For `npm run test:e2e`: `npx playwright install chromium`
+- The first video export downloads Chrome Headless Shell (about 131 MB)
 
-## Setup
-Requires Node 24.24.0 and, for `npm run verify`, jq and gitleaks on PATH.
-
+## Run
     npm ci
-    npm run verify
-    npm run dev
+    npm start          # builds, then serves the app on http://127.0.0.1:8787
+    npm run dev        # development: http://127.0.0.1:5173
+
+Open the app and choose **Use demo inbox** (click twice for both synthetic accounts).
+
+## Connect real email
+Copy `.env.example` to `.env`.
+- **Gmail:** create your own Google Cloud OAuth client of type "Desktop app", enable the Gmail API,
+  add yourself as a test user, and set `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET`.
+  `gmail.readonly` is a restricted scope: public distribution needs Google's verification.
+- **IMAP:** host, port and an app password, entered in the app. Providers that require OAuth for IMAP
+  (such as Outlook.com) do not work.
+
+## Commands
+    npm run verify            # all mandatory checks
+    npm run test              # unit and integration tests
+    npm run test:e2e          # browser flow including a real MP4 export
+    npm run test:performance  # prints measured ETL timings
+    npm run render:preview    # 15 s video of the demo data to out/
+    npm run render:export     # 30 s video to out/
+
+## Data and privacy
+Data lives in `.boarded-data/` (SQLite). Credentials are encrypted with AES-256-GCM using
+`BOARDED_VAULT_KEY`, or a key file generated beside the database. With the key file, anyone who can
+read your files can decrypt them; set the variable to keep the key elsewhere.
+Disconnecting deletes stored credentials but keeps imported flights and the values read from emails.
+It does not revoke the grant at Google: do that in your Google account.
+
+## Known limitations
+- Not tested against a live Gmail or IMAP account, or real airline emails.
+- English-language, text and HTML emails only; no PDF or calendar attachments.
+- IMAP searches the inbox folder only.
+- **Windows, deep folders:** if export fails to launch the browser, the project path is too long.
+  Move it somewhere shorter or set `BOARDED_BROWSER_EXECUTABLE` to the 8.3 short path.
+- Video output can differ between machines (system fonts and GPU).
+- Distances are approximate great-circle distances.
+
+## Licences
+Remotion requires a paid company licence for some organisations; check
+https://remotion.dev/license before commercial use. Airport data: OurAirports (public domain). Globe
+data sources: `public/globe/SOURCES.md`. All mock emails are synthetic.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [MASTER_PLAN.md](MASTER_PLAN.md), [CLAUDE.md](CLAUDE.md).
-
-Airport data: OurAirports (public domain). All mock emails are synthetic.
