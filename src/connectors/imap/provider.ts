@@ -33,7 +33,7 @@ export interface ImapProviderOptions {
 /** Cursor and provider reference share the form `uidValidity:uid`. */
 function parsePosition(value: string): { validity: string; uid: number } {
   const match = /^(\d+):(\d+)$/.exec(value);
-  if (!match) throw new ConnectorError('VALIDATION', 'The stored mail position is invalid.');
+  if (!match) throw new ConnectorError('VALIDATION', 'The stored mail position is invalid.', true);
   return { validity: String(match[1]), uid: Number(match[2]) };
 }
 
@@ -141,28 +141,32 @@ export class ImapProvider implements ConnectorProvider {
     }
   }
 
+  /** Every failure leaves as a ConnectorError: a raw one would look skippable to the consumer. */
   async load(ref: MessageRef): Promise<MessageContent> {
-    const { validity, uid } = parsePosition(ref.contentReference);
-    const open = this.sessions.get(ref.accountId);
-    const session = open ?? (await this.storedSession(ref.accountId));
+    let temporary: ImapSession | undefined;
     try {
+      const { validity, uid } = parsePosition(ref.contentReference);
+      const session =
+        this.sessions.get(ref.accountId) ?? (temporary = await this.storedSession(ref.accountId));
       const source = await session.run(async (client, mailbox) => {
+        // The next sync sees the new UIDVALIDITY and reads the mailbox again.
         if (String(mailbox.uidValidity) !== validity)
-          throw new ConnectorError('NOT_FOUND', 'The message or mailbox is gone.');
+          throw new ConnectorError('PROVIDER', 'The mailbox was renumbered. Sync again.', true);
         const message = await client.fetchOne(
           String(uid),
           { source: { maxLength: MAX_RAW_BYTES } },
           { uid: true },
         );
-        if (!message || !message.source)
-          throw new ConnectorError('NOT_FOUND', 'The message or mailbox is gone.');
+        if (!message) throw new ConnectorError('NOT_FOUND', 'The message or mailbox is gone.');
+        if (!message.source)
+          throw new ConnectorError('PROVIDER', 'The message could not be downloaded.', true);
         return message.source;
       });
       return await parseMime(source);
     } catch (error) {
       throw toConnectorError(error);
     } finally {
-      if (!open) await session.close();
+      await temporary?.close();
     }
   }
 

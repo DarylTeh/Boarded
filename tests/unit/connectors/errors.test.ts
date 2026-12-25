@@ -13,9 +13,21 @@ describe('error normalization', () => {
     [{ response: { status: 400, data: { error: 'invalid_grant' } } }, 'AUTH_EXPIRED', false],
     [{ code: '503' }, 'PROVIDER', true],
     [{ code: 'ECONNRESET' }, 'NETWORK', true],
-    [{ code: 'DEPTH_ZERO_SELF_SIGNED_CERT' }, 'NETWORK', false],
+    [{ code: 'DEPTH_ZERO_SELF_SIGNED_CERT' }, 'NETWORK', true],
+    [{ code: 'TimeoutError', config: {} }, 'NETWORK', true],
+    [new DOMException('timed out', 'TimeoutError'), 'NETWORK', true],
+    [new DOMException('aborted', 'AbortError'), 'NETWORK', true],
+    [{ name: 'GaxiosError', config: {} }, 'NETWORK', true],
+    [{ code: 'ECONNRESET', config: {} }, 'NETWORK', true],
+    [{ code: 'ENOTFOUND' }, 'NETWORK', true],
+    [{ code: 'UND_ERR_SOCKET' }, 'NETWORK', true],
+    [{ code: 'SomethingNew' }, 'NETWORK', true],
+    [{ code: 'ERR_STREAM_PREMATURE_CLOSE', response: { status: 200 } }, 'NETWORK', true],
+    [{ status: 408 }, 'NETWORK', true],
+    [{ status: 400 }, 'PROVIDER', true],
+    [{ status: 404 }, 'NOT_FOUND', false],
     [{ authenticationFailed: true }, 'AUTH_FAILED', false],
-    [new Error('password=hunter2'), 'UNKNOWN', false],
+    [new Error('password=hunter2'), 'UNKNOWN', true],
   ])('maps %o to %s', (input, code, retryable) => {
     const error = toConnectorError(input);
     expect(AppErrorSchema.parse(error)).toEqual(error.toAppError());

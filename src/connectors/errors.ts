@@ -32,36 +32,29 @@ export class ConnectorError extends Error implements AppError {
 }
 
 interface ErrorShape {
+  name?: unknown;
   message?: unknown;
   code?: unknown;
   status?: unknown;
+  config?: unknown;
   authenticationFailed?: unknown;
   errors?: { reason?: unknown }[];
   response?: { status?: unknown; data?: { error?: unknown } };
 }
 
-const NETWORK_CODES = new Set([
-  'ECONNRESET',
-  'ECONNREFUSED',
-  'ECONNABORTED',
-  'ETIMEDOUT',
-  'ENOTFOUND',
-  'EAI_AGAIN',
-  'ENETUNREACH',
-  'EHOSTUNREACH',
-  'EPIPE',
-  'NoConnection',
-  'EConnectionClosed',
-  'StateLogout',
-  'ClosedAfterConnectText',
-  'ClosedAfterConnectTLS',
-  'ETIMEOUT',
-  'CONNECT_TIMEOUT',
-  'GREETING_TIMEOUT',
-  'UPGRADE_TIMEOUT',
-]);
-
 const isTlsCode = (code: string) => /CERT|^ERR_TLS|^ERR_SSL|SELF_SIGNED/.test(code);
+
+/**
+ * A failure below the mail protocol. Deliberately broad: any named error code that is not an HTTP
+ * status, a timeout or abort by name, or an HTTP request that never got a response.
+ */
+const isTransport = (e: ErrorShape) =>
+  (typeof e.code === 'string' && /\D/.test(e.code)) ||
+  /Abort|Timeout|Fetch/i.test(String(e.name)) ||
+  (e.config !== undefined && e.response === undefined);
+
+const unreachable = () =>
+  new ConnectorError('NETWORK', 'The mail server could not be reached.', true);
 
 function httpStatus(e: ErrorShape): number | null {
   for (const value of [e.response?.status, e.status, e.code]) {
@@ -71,6 +64,11 @@ function httpStatus(e: ErrorShape): number | null {
   return null;
 }
 
+/**
+ * Consumers may permanently skip a message when the error is not retryable and not AUTH_. So from
+ * here on, only a failure that belongs to that one message (gone, too large, unparseable) is
+ * non-retryable. Anything unrecognized is retryable.
+ */
 function fromStatus(status: number, e: ErrorShape): ConnectorError {
   const rateLimited = (e.errors ?? []).some((x) => /rateLimit|quota/i.test(String(x.reason)));
   if (status === 429 || (status === 403 && rateLimited))
@@ -79,13 +77,14 @@ function fromStatus(status: number, e: ErrorShape): ConnectorError {
     return new ConnectorError('AUTH_EXPIRED', 'Authorization expired. Reconnect the account.');
   if (status === 403) return new ConnectorError('AUTH_FAILED', 'The mail provider refused access.');
   if (status === 404) return new ConnectorError('NOT_FOUND', 'The message or mailbox is gone.');
-  return new ConnectorError('PROVIDER', 'The mail provider returned an error.', status >= 500);
+  if (status === 408) return unreachable();
+  return new ConnectorError('PROVIDER', 'The mail provider returned an error.', true);
 }
 
 export function toConnectorError(error: unknown): ConnectorError {
   if (error instanceof ConnectorError) return error;
   if (error instanceof ZodError)
-    return new ConnectorError('VALIDATION', 'Mail data did not have the expected shape.');
+    return new ConnectorError('VALIDATION', 'Mail data did not have the expected shape.', true);
   const known = AppErrorSchema.safeParse(error);
   if (known.success) {
     const { code, message, retryable, module } = known.data;
@@ -100,11 +99,11 @@ export function toConnectorError(error: unknown): ConnectorError {
   if (code === 'ETHROTTLE')
     return new ConnectorError('RATE_LIMITED', 'The mail provider is rate limiting requests.', true);
   if (isTlsCode(code))
-    return new ConnectorError('NETWORK', 'A secure connection could not be established.');
-  if (NETWORK_CODES.has(code))
-    return new ConnectorError('NETWORK', 'The mail server could not be reached.', true);
+    return new ConnectorError('NETWORK', 'A secure connection could not be established.', true);
   const status = httpStatus(e);
   if (status !== null) return fromStatus(status, e);
-  if (code === 'ENOENT') return new ConnectorError('NOT_FOUND', 'The mail source was not found.');
-  return new ConnectorError('UNKNOWN', 'The mail operation failed.');
+  if (code === 'ENOENT')
+    return new ConnectorError('NOT_FOUND', 'The mail source was not found.', true);
+  if (isTransport(e)) return unreachable();
+  return new ConnectorError('UNKNOWN', 'The mail operation failed.', true);
 }

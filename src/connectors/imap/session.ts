@@ -34,7 +34,8 @@ export class ImapSession {
 
   run<T>(work: (client: ImapClient, mailbox: Mailbox) => Promise<T>): Promise<T> {
     return withRetry(async () => {
-      if (this.closed) throw new ConnectorError('NOT_FOUND', 'The mail connection was closed.');
+      if (this.closed)
+        throw new ConnectorError('NOT_FOUND', 'The mail connection was closed.', true);
       const attempt = (this.opening ??= this.open());
       try {
         const { client, mailbox } = await attempt;

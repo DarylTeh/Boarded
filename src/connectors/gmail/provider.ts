@@ -42,6 +42,7 @@ export class GmailProvider implements ConnectorProvider {
       throw new ConnectorError(
         'VALIDATION',
         'Gmail is not configured. Set the Google OAuth client.',
+        true,
       );
     return [id, secret];
   }
@@ -149,15 +150,18 @@ export class GmailProvider implements ConnectorProvider {
     } while (pageToken);
   }
 
+  /** Every failure leaves as a ConnectorError: a raw one would look skippable to the consumer. */
   async load(ref: MessageRef): Promise<MessageContent> {
-    const api = await this.api(ref.accountId);
-    const message = await withRetry(
-      () => api.get({ id: ref.contentReference, format: 'raw' }),
-      this.options.retry,
-    );
-    if (!message.raw || (message.sizeEstimate ?? 0) > MAX_RAW_BYTES)
-      throw new ConnectorError('PROVIDER', 'The message could not be downloaded.');
     try {
+      const api = await this.api(ref.accountId);
+      const message = await withRetry(
+        () => api.get({ id: ref.contentReference, format: 'raw' }),
+        this.options.retry,
+      );
+      if ((message.sizeEstimate ?? 0) > MAX_RAW_BYTES)
+        throw new ConnectorError('PROVIDER', 'The message is too large to read.');
+      if (!message.raw)
+        throw new ConnectorError('PROVIDER', 'The message could not be downloaded.', true);
       return await parseMime(Buffer.from(message.raw, 'base64url'));
     } catch (error) {
       throw toConnectorError(error);
