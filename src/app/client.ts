@@ -41,13 +41,27 @@ async function call<S extends z.ZodType>(
   return schema.parse(json) as z.infer<S>;
 }
 
+const RECONNECT_MS = 2000;
+
+/** EventSource gives up after a non-200 reply (a restarting server), so reopen it ourselves. */
 function listen<S extends z.ZodType>(url: string, schema: S, listener: (v: z.infer<S>) => void) {
-  const source = new EventSource(url);
-  source.onmessage = (event) => {
-    const parsed = schema.safeParse(JSON.parse(String(event.data)));
-    if (parsed.success) listener(parsed.data as z.infer<S>);
+  let source: EventSource;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const open = () => {
+    source = new EventSource(url);
+    source.onmessage = (event) => {
+      const parsed = schema.safeParse(JSON.parse(String(event.data)));
+      if (parsed.success) listener(parsed.data as z.infer<S>);
+    };
+    source.onerror = () => {
+      if (source.readyState === EventSource.CLOSED) timer = setTimeout(open, RECONNECT_MS);
+    };
   };
-  return () => source.close();
+  open();
+  return () => {
+    clearTimeout(timer);
+    source.close();
+  };
 }
 
 const Snapshot = z.object({ legs: z.array(FlightLegSchema), trips: z.array(TripSchema) });

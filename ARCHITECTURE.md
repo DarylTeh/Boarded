@@ -22,7 +22,7 @@ are the source; types are inferred. Frozen by contracts.lock.
 
 ## Rules fixed by Phase 1
 - Cancelled, superseded, deleted and unresolved-airport legs stay in history but are left out of the
-  video and KM total; `excludedLegCount` reports them.
+  video and KM total; `excludedLegCount` counts the selected ones, not deleted legs.
 - Displayed times are the source's local text. `utc` is derived and never displayed in its place.
 - Distances are approximate great-circle (direct flight) distances, not flown distances.
 - A user-edited leg is never overwritten by a later sync.
