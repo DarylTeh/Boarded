@@ -9,7 +9,7 @@ import { htmlToText } from './html';
 import { prepare } from './prepare';
 import { senderRule } from './senders';
 import { parseLabelled, parseLoose, type Parsed, type Replaced, type Segment } from './segments';
-import { PRECEDENCE, readNotices, type StatusNotice } from './status';
+import { PRECEDENCE, readNotices, scopeNotices, type StatusNotice } from './status';
 import { parseAirport, parseBookingReference, parseFlightNumber } from './values';
 
 const PROMOTION = /\b(sale|fares? from|book now|\d+% off|promo code)\b/i;
@@ -45,13 +45,27 @@ function namedNotices(notices: StatusNotice[], parsed: Parsed): Segment[] {
     for (const notice of notices.filter((n) => n.status === status)) {
       for (const flight of notice.flights) {
         if (listed.has(flight)) continue;
-        const row = rows.get(flight) ?? { flight, status };
+        const row = rows.get(flight) ?? { flight };
         if (notice.date) row.date ??= notice.date;
         rows.set(flight, row);
       }
     }
   }
   return [...rows.values()];
+}
+
+/**
+ * A status about no particular flight, in a message that lists none, is kept against the booking.
+ * Without a booking reference only a plain statement from a known sender is worth a row.
+ */
+function bookingNotice(facts: MessageFacts, sender: string | null): ExtractedFlight | null {
+  const general = facts.notices.filter((n) => !n.flights.length);
+  if (!general.length) return null;
+  if (!facts.bookingReference && !(sender && general.some((n) => n.certain))) return null;
+  const about = { ...facts, notices: general, ruleId: `${sender ?? 'generic'}.booking-notice` };
+  const flight = buildFlight({}, 'booking', about, null);
+  if (!general.some((n) => n.wholeBooking)) flight.originalValues['scope'] = 'partial';
+  return flight;
 }
 
 /** Attaches the replaced flight to the first segment that is not that same flight. */
@@ -72,11 +86,15 @@ function extractBody(ref: MessageRef, body: string): ExtractedFlight[] {
   if (!bookingReference && !sender && !CONTEXT.test(everything)) return [];
 
   const parsed = parseSegments(lines, !!(bookingReference || sender));
-  const itemised =
-    parsed.labelled && parsed.segments.some((s) => parseFlightNumber(s.flight ?? ''));
-  // "Book now" also appears in footers, so it only rejects mail that itemises no flight.
-  if (!bookingReference && !itemised && PROMOTION.test(everything)) return [];
-  const notices = readNotices(ref.subject, text);
+  // "Book now" also appears in footers, so it only rejects mail that lays out no itinerary.
+  const departureLine = lines.some((l) => /^(departure|departs|departing)\b[^:]{0,20}:/i.test(l));
+  const itinerary =
+    parsed.labelled &&
+    parsed.segments.some(
+      (s) => parseFlightNumber(s.flight ?? '') || (departureLine && evidence(s) >= 3),
+    );
+  if (!bookingReference && !itinerary && PROMOTION.test(everything)) return [];
+  const notices = scopeNotices(readNotices(ref.subject, text), parsed.segments.length);
   const facts: MessageFacts = {
     ref,
     bookingReference,
@@ -89,12 +107,8 @@ function extractBody(ref: MessageRef, body: string): ExtractedFlight[] {
   const flights = segments.map((segment, i) =>
     buildFlight(segment, i, facts, i === replacing ? parsed.replaced : null),
   );
-  // A cancellation naming only the booking is kept so it can be applied to that booking.
-  const bookingCancelled = notices.some((n) => n.status === 'cancelled' && !n.flights.length);
-  if (!flights.length && sender && bookingReference && bookingCancelled) {
-    return [buildFlight({}, 0, { ...facts, ruleId: `${sender}.booking-notice` }, null)];
-  }
-  return flights;
+  const general = parsed.segments.length ? null : bookingNotice(facts, sender);
+  return general ? [...flights, general] : flights;
 }
 
 const score = (flights: ExtractedFlight[]) =>

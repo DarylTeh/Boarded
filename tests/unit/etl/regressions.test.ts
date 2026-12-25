@@ -21,34 +21,42 @@ const twoFlights = () => [
 ];
 
 describe('notices naming a flight (F1)', () => {
-  it.each([
-    ['with', 'SQ638 has been cancelled.\nBooking reference: ZQX7LM'],
-    ['without', 'SQ638 has been cancelled.'],
-  ])('cancels only that flight, %s a booking reference', async (_, text) => {
-    const { legs } = await service().ingest([...twoFlights(), ...mail(text)]);
+  const flagged = (legs: FlightLeg[]) =>
+    legs.map((l) => [l.flightNumber, l.status, l.needsReview, l.departureAirport]);
+
+  it('cancels only that flight when the booking identifies it', async () => {
+    const { legs } = await service().ingest([
+      ...twoFlights(),
+      ...mail('SQ638 has been cancelled.\nBooking reference: ZQX7LM'),
+    ]);
     expect(statuses(legs)).toEqual([
       ['SQ638', 'cancelled'],
       ['SQ12', 'confirmed'],
     ]);
   });
 
-  it('cancels the next departure of a repeated number, not a past or a later one', async () => {
+  it('flags, without cancelling, when neither date nor booking identifies the flight', async () => {
     const { legs } = await service().ingest([
       ...booking({ id: 'a', date: '14 Jan 2026', reference: 'AAA111' }),
       ...booking({ id: 'b', date: '14 Mar 2026', reference: 'BBB222' }),
-      ...booking({ id: 'c', date: '14 May 2026', reference: 'CCC333' }),
       ...mail('SQ638 has been cancelled.'),
     ]);
-    expect(legs.map((l) => l.status)).toEqual(['confirmed', 'cancelled', 'confirmed']);
+    expect(flagged(legs)).toEqual([
+      ['SQ638', 'confirmed', false, 'SIN'],
+      ['SQ638', 'confirmed', true, 'SIN'],
+      ['SQ638', 'cancelled', true, null],
+    ]);
   });
 
-  it('keeps the notice as a partial leg until the flight is known', async () => {
+  it('keeps the notice visible when the flight arrives later', async () => {
     const history = service();
     const first = await history.ingest(mail('SQ638 has been cancelled.'));
     expect(statuses(first.legs)).toEqual([['SQ638', 'cancelled']]);
     const { legs } = await history.ingest(booking({ id: 'a' }));
-    expect(statuses(legs)).toEqual([['SQ638', 'cancelled']]);
-    expect((await history.snapshot()).legs).toHaveLength(1);
+    expect(flagged(legs)).toEqual([
+      ['SQ638', 'confirmed', true, 'SIN'],
+      ['SQ638', 'cancelled', true, null],
+    ]);
   });
 
   it('never reverts a delay with a notice about another flight or a restated row', async () => {

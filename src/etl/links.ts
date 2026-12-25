@@ -10,6 +10,8 @@ export interface Draft extends Resolved {
   replaces: Draft | null;
   replacedBy: Draft | null;
   ambiguousWith: Set<Draft>;
+  /** Messages that hinted at a status change for this flight without plainly saying so. */
+  doubts: Set<string>;
 }
 
 export function addStatus(leg: Resolved, f: ExtractedFlight, status: Resolved['status']): void {
@@ -55,6 +57,7 @@ function replacedStub(f: ExtractedFlight, replaces: Replaced): Draft {
     replaces: null,
     replacedBy: null,
     ambiguousWith: new Set(),
+    doubts: new Set(),
   };
 }
 
