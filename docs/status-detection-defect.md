@@ -1,0 +1,77 @@
+# Open defect: flight status is read wrongly from some email wording
+
+Status: **open, release blocker.** Stopped under the three-edit rule on 2026-12-25.
+
+## Effect
+- B1: policy footers can cancel a confirmed flight with no review flag. It then leaves the video and KM total.
+- B2: a notice about one flight can cancel every flight in the booking, unflagged.
+- B3: plain change or cancel wording can be ignored, leaving the flight confirmed and unflagged.
+
+## Root cause
+`src/extractors/status.ts` starts from "any sentence containing a status word may change a flight" and
+subtracts exceptions (conditions, hedges, boilerplate). Free English has no finite list of exceptions.
+Target selection has the same shape: any of "booking", "trip" or "itinerary" means every flight.
+
+## Failed approaches
+1. Original rules: keyword match with a boilerplate filter. Missed real cancellations.
+2. First fix: conditions checked only before the match. Still missed common phrasings.
+3. Second fix: three-way certain / uncertain / boilerplate verdict. Now both over-applies (B1, B2) and misses (B3).
+
+## Proposed fix: invert the default
+- Change a status automatically only for a short allowlist of explicit forms: a labelled
+  `Status: Cancelled` line, or a subject or sentence whose grammatical subject is the named flight
+  or the booking itself ("flight SQ638 has been cancelled", "your booking has been cancelled").
+- The target must be explicit: a flight number, the booking as subject, or the only flight restated in the email.
+- Every other mention of cancel, delay, change, move, reschedule, called off or not operating only
+  sets `needsReview`. It never changes a status.
+- Architectural effect: more flights are flagged, and users need to clear a flag. That needs a
+  "reviewed" field in the shared contracts and a button in the UI (contract change, needs approval).
+- Then test against real, redacted airline emails; invented phrases cannot show this is complete.
+
+## Logs
+All 9 cases below failed on commit EOF
+git rev-parse --short HEAD | tr -d '\n'
+cat <<'EOF'
+ (`Tests 9 failed (9)`).
+
+## Reproduction and regression test
+Save as `tests/unit/etl/status-defects.test.ts` when fixing:
+
+```ts
+import { describe, expect, it } from 'vitest';
+import { booking, extractText, service } from './helpers';
+
+const REF = '\nBooking reference: ZQX7LM';
+const mail = (text: string, subject = 'Your itinerary') =>
+  extractText(text, { messageId: 'n', subject, receivedAt: '2026-02-01T00:00:00Z' });
+const outbound = () => booking({ id: 'a' });
+const back = () => booking({ id: 'b', flight: 'SQ 637', from: 'NRT', to: 'SIN', date: '20 Mar 2026' });
+const run = async (flights: ReturnType<typeof booking>) =>
+  (await service().ingest(flights)).legs.map((l) => `${l.flightNumber} ${l.status} review=${l.needsReview}`).sort();
+
+describe('known status defects', () => {
+  it.each([
+    'Where a flight is cancelled, passengers are entitled to a refund.',
+    'Once your booking is cancelled, it cannot be reinstated.',
+    'Any flight that is cancelled will be refunded.',
+  ])('B1 footer: %s', async (s) => {
+    const flights = booking({ id: 'a', intro: `Your booking is confirmed.\n${s}` });
+    expect(await run(flights)).toEqual(['SQ638 confirmed review=false']);
+  });
+  it.each([
+    'A flight in your booking has been cancelled.',
+    'Your flight on booking ZQX7LM has been cancelled.',
+  ])('B2 one flight: %s', async (s) => {
+    const result = await run([...outbound(), ...back(), ...mail(s + REF)]);
+    expect(result.filter((r) => r.includes(' cancelled'))).toEqual([]);
+  });
+  it.each([
+    "We've changed your flight SQ638.",
+    "Your flight's been moved.",
+    'There has been a change to your flight SQ638.',
+    'We need to cancel your flight.',
+  ])('B3 not ignored: %s', async (s) => {
+    expect(await run([...outbound(), ...mail(s + REF)])).not.toEqual(['SQ638 confirmed review=false']);
+  });
+});
+```
