@@ -1,0 +1,58 @@
+# Architecture
+
+## Runtime
+Two processes on one machine. The browser (React) handles UI and preview. A local Node server
+(src/app/server, bound to 127.0.0.1) handles mail, extraction, SQLite, credentials and MP4 rendering,
+because IMAP, node:sqlite and Remotion's renderer cannot run in a browser.
+
+## Dependency direction
+    ui  connectors  extractors  etl  renderer  persistence  ->  shared
+    app -> all modules (composition root)
+
+## Data flow
+    MailProvider.search -> MessageRef[]
+    MessageContentSource.load(ref) -> MessageContent   (body loaded only here, never stored in events)
+    FlightExtractor.extract -> ExtractedFlight[]        (persisted; the source of truth for re-runs)
+    ETL: normalize -> dedupe -> status resolution -> group -> FlightLeg[], Trip[]
+    UI selection -> RendererInput -> preview composition / RenderService -> MP4
+
+## Contracts
+src/shared/contracts: primitives, errors, inbox, flight, airport, video, events, ports. Zod schemas
+are the source; types are inferred. Frozen by contracts.lock.
+
+## Rules fixed by Phase 1
+- Cancelled, superseded, deleted and unresolved-airport legs stay in history but are left out of the
+  video and KM total; `excludedLegCount` reports them.
+- Displayed times are the source's local text. `utc` is derived and never displayed in its place.
+- Distances are approximate great-circle (direct flight) distances, not flown distances.
+- A user-edited leg is never overwritten by a later sync.
+- Newer email wins on status; every change is appended to statusHistory.
+
+## Events
+InboxService emits ScanProgressEvent; the server streams it (SSE); src/app maps it to ToastEvent on
+the Toast Bus. Events carry IDs and counts only.
+
+## Persistence
+node:sqlite behind PersistenceRepository, data in BOARDED_DATA_DIR. Deletes are soft (deletedAt) for
+undo. IndexedDB only for UI preferences.
+
+## Security boundaries
+CredentialVault: AES-256-GCM with BOARDED_VAULT_KEY; secrets never reach the browser. Server accepts
+only local origin, validates with Zod. HTML is parsed to text, never rendered or executed; no URL
+from an email is fetched.
+
+## Errors
+Boundaries convert failures to AppError with a safe message and a retryable flag.
+
+## Airport data
+data/airports/airports.json from OurAirports (public domain), time zones from tz-lookup, city names
+corrected in city-overrides.json. Regenerate with scripts/build-airports.mjs. Unknown codes stay
+unresolved.
+
+## Swapping a module
+Implement the port (for example a new MailProvider or repository), pass its tests, change the wiring
+in src/app. No other module changes.
+
+## Debugging
+.claude/.state/verify.log for check output; an ExtractedFlight's ruleId and originalValues explain
+any extracted field; a FlightLeg's sourceMessageIds and statusHistory explain merges and status.

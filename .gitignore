@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.log
+.boarded-data/
+.claude/worktrees/
+.claude/.state/
+.claude/settings.local.json
+playwright-report/
+test-results/
