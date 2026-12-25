@@ -8,9 +8,9 @@
     "node": ">=24.15.0 <25"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev.mjs",
     "build": "tsc -p tsconfig.json && vite build",
-    "preview": "vite preview",
+    "preview": "tsx src/app/server/main.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
@@ -23,7 +23,12 @@
     "check:secrets": "bash scripts/secret-scan.sh",
     "contracts:lock": "node scripts/contracts-lock.mjs --write",
     "contracts:check": "node scripts/contracts-lock.mjs",
-    "verify": "bash scripts/verify.sh"
+    "verify": "bash scripts/verify.sh",
+    "start": "npm run build && npm run preview",
+    "test:e2e": "npm run build && playwright test",
+    "test:performance": "vitest run --config vitest.performance.config.ts",
+    "render:preview": "tsx scripts/render.ts preview 15 30",
+    "render:export": "tsx scripts/render.ts export 30 30"
   },
   "dependencies": {
     "@googleapis/gmail": "22.2.0",
