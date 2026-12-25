@@ -1,0 +1,103 @@
+import type { AirportDirectory, ExtractedFlight, FlightLeg } from '../shared/contracts';
+import { stableId } from '../shared/utils/ids';
+import { clusterFlights } from './dedupe';
+import { applyBookingNotices, flagAmbiguities, linkReplacements, type Draft } from './links';
+import { hasUnknownAirport, missingFieldsOf, normalizeExtraction, sortKeyOf } from './normalize';
+import { resolveCluster } from './resolve';
+import { matchUserLegs, mergeUserLeg } from './user-legs';
+
+/** Identity from the facts first announced, so later delays do not change the id. */
+function legId(draft: Draft, taken: Set<string>): string {
+  const { records } = draft.cluster;
+  const first = <T>(read: (f: ExtractedFlight) => T | null | undefined) =>
+    records.map(read).find((v) => v !== null && v !== undefined) ?? null;
+  const parts = [
+    draft.flightNumber,
+    first((f) => f.departureTime?.localDate),
+    draft.departureAirport,
+    draft.arrivalAirport,
+    draft.flightNumber ? null : (draft.bookingReferences[0] ?? null),
+  ];
+  let id = stableId('leg', ...parts);
+  if (taken.has(id)) id = stableId('leg', ...parts, records[0]?.extractionId ?? null);
+  taken.add(id);
+  return id;
+}
+
+function toLeg(draft: Draft, id: string, airports: AirportDirectory): FlightLeg {
+  const missingFields = missingFieldsOf(draft);
+  const core = {
+    flightNumber: draft.flightNumber,
+    departureAirport: draft.departureAirport,
+    departureTime: draft.departureTime,
+    arrivalAirport: draft.arrivalAirport,
+    arrivalTime: draft.arrivalTime,
+  };
+  return {
+    id,
+    tripId: id,
+    ...core,
+    status: draft.status,
+    needsReview:
+      missingFields.length > 0 ||
+      draft.conflicting ||
+      draft.ambiguousWith.size > 0 ||
+      hasUnknownAirport(core, airports),
+    missingFields,
+    sortKey: sortKeyOf(core),
+    sourceMessageIds: draft.sourceMessageIds,
+    bookingReferences: draft.bookingReferences,
+    statusHistory: draft.statusHistory,
+    replacesLegId: null,
+    replacedByLegId: null,
+    ambiguousWithLegIds: [],
+    userEdited: false,
+    deletedAt: null,
+  };
+}
+
+/**
+ * Rebuilds every leg from all stored extractions, then re-applies what the user changed. The
+ * result depends only on the set of extractions and the user's edits, never on ingest order.
+ */
+export function buildLegs(
+  extractions: ExtractedFlight[],
+  existing: FlightLeg[],
+  airports: AirportDirectory,
+): FlightLeg[] {
+  const normalized = extractions.map((f) => normalizeExtraction(f, airports));
+  const clustered: Draft[] = clusterFlights(normalized).map((cluster) => ({
+    ...resolveCluster({ records: cluster.records }),
+    cluster,
+    replaces: null,
+    replacedBy: null,
+    ambiguousWith: new Set<Draft>(),
+  }));
+  const drafts = linkReplacements(applyBookingNotices(clustered));
+  flagAmbiguities(drafts);
+
+  const taken = new Set<string>();
+  const computed = drafts.map((d) => toLeg(d, legId(d, taken), airports));
+  const matches = matchUserLegs(computed, existing);
+  const ids = computed.map((leg, i) => matches.get(i)?.id ?? leg.id);
+  const idByDraft = new Map(drafts.map((d, i) => [d, ids[i] ?? '']));
+  const idOf = (draft: Draft) => idByDraft.get(draft) ?? '';
+  const legs = drafts.map((draft, i) => {
+    const linked: FlightLeg = {
+      ...toLeg(draft, idOf(draft), airports),
+      replacesLegId: draft.replaces ? idOf(draft.replaces) : null,
+      replacedByLegId: draft.replacedBy ? idOf(draft.replacedBy) : null,
+      ambiguousWithLegIds: [...draft.ambiguousWith].map(idOf).sort(),
+    };
+    const user = matches.get(i);
+    return user ? mergeUserLeg(user, linked) : linked;
+  });
+  const matched = new Set([...matches.values()].map((l) => l.id));
+  const current = new Set(ids);
+  // User legs with no matching email (manual entries) are carried over unchanged.
+  const kept = existing.filter((l) => isUserTouched(l) && !matched.has(l.id) && !current.has(l.id));
+  return [...legs, ...kept];
+}
+
+export const isUserTouched = (leg: FlightLeg) =>
+  leg.userEdited || (leg.deletedAt !== null && leg.sourceMessageIds.length > 0);
