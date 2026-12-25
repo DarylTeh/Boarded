@@ -1,6 +1,6 @@
 # Master plan
 
-Status: Phase 1 complete, awaiting approval. No module code exists yet.
+Status: modules built and integrated; in QA fixes before release.
 
 ## Milestones
 | # | Milestone | Depends on | Risk | Accepted when |
@@ -24,8 +24,9 @@ D selection->RendererInput->preview; E preview->MP4; F full mock-data workflow.
 - M4: four steps; virtualized editing; undo; Toast Bus; shortcuts; accessibility; responsive.
 - M5: 1080x1920; 30/60 fps; 15/30/60 s; globe, arcs, plane, badges, KM pill, safe zones; MP4; determinism test.
 
-## Scripts added in Phase 2 (absent now rather than placeholders)
-test:e2e, test:performance, render:preview, render:export.
+## Not done
+- Live Gmail and IMAP check with a real account.
+- Incremental ETL: every edit still rebuilds the whole history.
 
 ## Risks
 | Risk | Level | Mitigation |
@@ -37,5 +38,5 @@ test:e2e, test:performance, render:preview, render:export.
 | Remotion needs a paid company licence above 3 people | MEDIUM | Owner confirms eligibility |
 | Dedup merges two real flights | HIGH | Strict keys; ambiguous pairs flagged, not merged |
 | Headless WebGL rendering differs by GPU | MEDIUM | angle locally; compare frames on one machine |
-| Hooks and agents unverified inside a live session | MEDIUM | Check they load at Phase 2 start |
+| Project hooks and custom agents did not load in the build session (started outside the repo) | MEDIUM | Checks run by hand; hooks tested by piping input; ownership checked from diffs |
 | No CI; checks run only locally | LOW | Optional GitHub Actions later |
