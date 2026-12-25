@@ -1,5 +1,5 @@
 /** Inbox -> MessageRef -> extractor -> legs -> trips -> RendererInput -> render job, over HTTP. */
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -130,6 +130,28 @@ describe('full mock pipeline', () => {
     expect(bad.status).toBe(400);
     const cleared = find(await api<HistorySnapshot>(path, 'POST', { status: null }));
     expect(cleared?.status).toBe('cancelled');
+  });
+
+  it('takes the Google registration in the app and keeps it encrypted', async () => {
+    expect(await api('/api/config')).toEqual({ googleSignIn: false });
+    const post = (body: unknown) =>
+      fetch(`${base}/api/google-client`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+    expect((await post({ clientId: 'not-a-client', clientSecret: 'test-only-value' })).status).toBe(
+      400,
+    );
+    const clientId = '123-abc.apps.googleusercontent.com';
+    expect((await post({ clientId, clientSecret: 'test-only-value' })).status).toBe(200);
+    expect(await api('/api/config')).toEqual({ googleSignIn: true });
+    const stored = readdirSync(dataDir)
+      .filter((name) => name.startsWith('boarded.db'))
+      .map((name) => readFileSync(join(dataDir, name)).toString('latin1'))
+      .join('');
+    expect(stored.length).toBeGreaterThan(0);
+    expect(stored.includes('test-only-value')).toBe(false);
   });
 
   it('rejects cross-site and form-encoded requests', async () => {

@@ -175,7 +175,16 @@ export const Preview = ({ input }: { input: RendererInput }) => (
 export const previewInput = () =>
   JSON.parse(screen.getByTestId('preview').textContent ?? '') as RendererInput;
 
-export function setup(options: { legs?: FlightLeg[]; accounts?: InboxAccount[] } = {}) {
+interface SetupOptions {
+  legs?: FlightLeg[];
+  accounts?: InboxAccount[];
+  googleSignIn?: boolean;
+}
+
+export function setup(options: SetupOptions = {}) {
+  const onGoogleSetup = vi.fn<(clientId: string, clientSecret: string) => Promise<void>>(
+    async () => undefined,
+  );
   const inbox = fakeInbox(options.accounts);
   const history = fakeHistory(options.legs ?? []);
   const renderer = fakeRender();
@@ -184,9 +193,11 @@ export function setup(options: { legs?: FlightLeg[]; accounts?: InboxAccount[] }
       services={{ inbox, history, render: renderer }}
       airports={airports}
       PreviewComponent={Preview}
+      googleSignIn={options.googleSignIn ?? false}
+      onGoogleSetup={onGoogleSetup}
     />,
   );
-  return { inbox, history, renderer };
+  return { inbox, history, renderer, onGoogleSetup };
 }
 
 export const goTo = (step: 'Connect' | 'Review' | 'Customize' | 'Export') =>

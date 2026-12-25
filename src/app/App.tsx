@@ -3,7 +3,14 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { AirportDirectory, RendererInput } from '../shared/contracts';
 import { createAirportDirectory } from '../shared/utils/airport-directory';
 import { BoardedApp } from '../ui';
-import { fetchAirports, historyClient, inboxClient, renderClient } from './client';
+import {
+  fetchAirports,
+  fetchConfig,
+  historyClient,
+  inboxClient,
+  renderClient,
+  saveGoogleClient,
+} from './client';
 
 const VideoPreview = lazy(async () => ({
   default: (await import('../renderer/preview')).VideoPreview,
@@ -20,12 +27,18 @@ const services = { inbox: inboxClient, history: historyClient, render: renderCli
 export function App() {
   const [airports, setAirports] = useState<AirportDirectory | null>(null);
   const [failed, setFailed] = useState(false);
+  const [googleSignIn, setGoogleSignIn] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     fetchAirports().then(
       (list) => setAirports(createAirportDirectory(list)),
       () => setFailed(true),
+    );
+    // Without this answer the Google button simply stays hidden.
+    fetchConfig().then(
+      (config) => setGoogleSignIn(config.googleSignIn),
+      () => undefined,
     );
   }, [attempt]);
 
@@ -45,5 +58,16 @@ export function App() {
       </main>
     );
   if (!airports) return <main role="status">Loading BOARDED…</main>;
-  return <BoardedApp services={services} airports={airports} PreviewComponent={Preview} />;
+  return (
+    <BoardedApp
+      services={services}
+      airports={airports}
+      PreviewComponent={Preview}
+      googleSignIn={googleSignIn}
+      onGoogleSetup={async (clientId, clientSecret) => {
+        await saveGoogleClient(clientId, clientSecret);
+        setGoogleSignIn(true);
+      }}
+    />
+  );
 }

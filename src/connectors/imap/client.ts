@@ -20,6 +20,8 @@ export interface ImapClient {
   connect(): Promise<unknown>;
   logout(): Promise<unknown>;
   close(): void;
+  /** Optional so that servers and test doubles without folder listing still work. */
+  list?(): Promise<{ path: string; specialUse?: string | undefined }[]>;
   mailboxOpen(
     path: string,
     options: { readOnly: boolean },

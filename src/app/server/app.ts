@@ -12,6 +12,7 @@ import { createAirportDirectory } from '../../shared/utils/airport-directory';
 import { createMessageHandler, serializeHistory } from '../pipeline';
 import { assertLocalRequest, HttpError, sendJson } from './http';
 import { createRenderJobs, type RenderFunction } from './render-jobs';
+import { createGoogleClientStore } from './google-client';
 import { createRouter } from './router';
 
 export interface AppOptions {
@@ -56,16 +57,19 @@ export function createApp(options: AppOptions): { server: Server; close: () => v
   const history = serializeHistory(
     createFlightHistoryService({ repository, airports: createAirportDirectory(airports) }),
   );
+  // The Google registration may arrive later, from the in-app setup, so settings can change.
+  const settings: Record<string, string | undefined> = { ...env };
+  const google = createGoogleClientStore(vault, settings);
   const inbox = createInboxService({
     repository,
     vault,
-    env,
+    env: settings,
     openExternal: options.openExternal,
     mockDirectory: join(projectRoot, 'data/mock-inbox'),
     onMessages: createMessageHandler(createFlightExtractor(), history),
   });
   const renders = createRenderJobs(options.renderVideo, join(dataDir, 'renders'));
-  const route = createRouter({ inbox, history, renders, airports });
+  const route = createRouter({ inbox, history, renders, airports, google });
   const dist = join(projectRoot, 'dist');
 
   const server = createServer((req, res) => {

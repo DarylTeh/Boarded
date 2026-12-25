@@ -17,12 +17,16 @@ animation are rule-based and deterministic: no AI models are involved at runtime
 Open the app and choose **Use demo inbox** (click twice for both synthetic accounts).
 
 ## Connect real email
-Copy `.env.example` to `.env`.
-- **Gmail:** create your own Google Cloud OAuth client of type "Desktop app", enable the Gmail API,
-  add yourself as a test user, and set `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET`.
-  `gmail.readonly` is a restricted scope: public distribution needs Google's verification.
-- **IMAP:** host, port and an app password, entered in the app. Providers that require OAuth for IMAP
-  (such as Outlook.com) do not work.
+Everything is done in the app; no settings file is needed.
+- **Gmail:** press "Sign in with Google" and sign in in your browser. The first time, the owner of
+  this copy registers it with Google (the app shows the four steps and takes the Client ID and
+  secret, stored encrypted). After that everyone just signs in. Until Google has verified the
+  registration, only the test users you add can sign in, they see an "unverified app" notice, and
+  while the registration is in "Testing" they must sign in again every 7 days. `gmail.readonly` is
+  a restricted scope, so public distribution needs Google's verification.
+- **Yahoo, iCloud, others:** under "Connect another way", pick the service and enter your address
+  and an app password; the app shows where to get one. Outlook and Hotmail do not allow this.
+- `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET` in `.env` still work and take precedence.
 
 ## Commands
     npm run verify            # all mandatory checks

@@ -135,30 +135,75 @@ describe('connection states', () => {
     await waitFor(() => expect(history.snapshot.mock.calls.length).toBeGreaterThan(loads));
   });
 
-  it('validates IMAP, sends the request and clears the password', async () => {
+  it('signs in with Google in one click once the app is registered', async () => {
+    const { inbox } = setup({ googleSignIn: true });
+    click('Sign in with Google');
+    await waitFor(() => expect(inbox.connect).toHaveBeenCalledWith({ provider: 'gmail' }));
+    expect(screen.queryByRole('form', { name: 'Google sign-in setup' })).toBeNull();
+  });
+
+  it('asks the owner for the Google registration once, in the app, then signs in', async () => {
+    const { inbox, onGoogleSetup } = setup();
+    click('Sign in with Google');
+    expect(inbox.connect).not.toHaveBeenCalled();
+    click('Save and sign in with Google');
+    expect(screen.getByRole('alert').textContent).toContain('Client ID');
+    type('Client ID', ' 123-abc.apps.googleusercontent.com ');
+    type('Client secret', 'test-only-value');
+    click('Save and sign in with Google');
+    await waitFor(() =>
+      expect(onGoogleSetup).toHaveBeenCalledWith(
+        '123-abc.apps.googleusercontent.com',
+        'test-only-value',
+      ),
+    );
+    await waitFor(() => expect(inbox.connect).toHaveBeenCalledWith({ provider: 'gmail' }));
+  });
+
+  it('connects a known mail service with only an address and an app password', async () => {
     const { inbox } = setup();
-    click('Connect IMAP inbox');
+    click('Connect Gmail');
     expect(screen.getByRole('alert').textContent).toContain('app password');
-    type('IMAP host', 'imap.example.com');
+    expect(screen.queryByLabelText('Mail server')).toBeNull();
     type('Email address', 'me@example.com');
-    type('App password', 'test-only-value');
-    click('Connect IMAP inbox');
+    type('App password', 'abcd efgh ijkl mnop');
+    click('Connect Gmail');
+    await waitFor(() =>
+      expect(inbox.connect).toHaveBeenCalledWith({
+        provider: 'imap',
+        host: 'imap.gmail.com',
+        port: 993,
+        emailAddress: 'me@example.com',
+        appPassword: 'abcdefghijklmnop',
+      }),
+    );
+    expect((screen.getByLabelText('App password') as HTMLInputElement).value).toBe('');
+  });
+
+  it('asks for the server only for an unlisted mail service', async () => {
+    const { inbox } = setup();
+    fireEvent.click(screen.getByRole('radio', { name: 'Other' }));
+    type('Email address', 'me@example.com');
+    type('App password', 'test only value');
+    click('Connect inbox');
+    expect(screen.getByRole('alert').textContent).toContain('mail server');
+    type('Mail server', 'imap.example.com');
+    click('Connect inbox');
     await waitFor(() =>
       expect(inbox.connect).toHaveBeenCalledWith({
         provider: 'imap',
         host: 'imap.example.com',
         port: 993,
         emailAddress: 'me@example.com',
-        appPassword: 'test-only-value',
+        appPassword: 'test only value',
       }),
     );
-    expect((screen.getByLabelText('App password') as HTMLInputElement).value).toBe('');
   });
 
   it('shows only safe error messages when Gmail fails', async () => {
-    const { inbox } = setup();
+    const { inbox } = setup({ googleSignIn: true });
     inbox.connect.mockRejectedValueOnce(new Error('internal detail'));
-    click('Connect Gmail');
+    click('Sign in with Google');
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toContain('Could not connect');
     expect(alert.textContent).not.toContain('internal detail');

@@ -94,3 +94,8 @@ export const renderClient: RenderService = {
 };
 
 export const fetchAirports = () => call(z.array(AirportSchema), 'GET', '/api/airports');
+const Config = z.object({ googleSignIn: z.boolean() });
+export const saveGoogleClient = (clientId: string, clientSecret: string) =>
+  call(Config, 'POST', '/api/google-client', { clientId, clientSecret });
+export const fetchConfig = () =>
+  call(z.object({ googleSignIn: z.boolean() }), 'GET', '/api/config');

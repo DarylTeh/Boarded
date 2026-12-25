@@ -1,12 +1,24 @@
 import { Inbox, Mail, TriangleAlert } from 'lucide-react';
+import { useState } from 'react';
 import { Spinner } from '../components/Spinner';
 import type { InboxState } from '../state/useInbox';
 import { AccountList } from './AccountList';
-import { ImapForm } from './ImapForm';
+import { EmailForm } from './EmailForm';
+import { GoogleSetup } from './GoogleSetup';
 
-export function ConnectStep({ inbox }: { inbox: InboxState }) {
+interface Props {
+  inbox: InboxState;
+  /** True once this copy of the app is registered with Google. */
+  googleSignIn: boolean;
+  /** Stores the registration entered in the app. */
+  onGoogleSetup?: ((clientId: string, clientSecret: string) => Promise<void>) | undefined;
+}
+
+export function ConnectStep({ inbox, googleSignIn, onGoogleSetup }: Props) {
+  const [settingUp, setSettingUp] = useState(false);
   const busy = inbox.busy !== null;
   const scanning = Object.values(inbox.scans).some((s) => s.status === 'scanning');
+  const signIn = () => void inbox.connect({ provider: 'gmail' });
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <div className="flex flex-col gap-4">
@@ -15,18 +27,35 @@ export function ConnectStep({ inbox }: { inbox: InboxState }) {
             <Mail size={20} className="text-pink" aria-hidden="true" /> Gmail
           </h3>
           <p className="m-0 mb-4 text-sm text-muted">
-            Read-only access. Only likely flight emails are searched.
+            Sign in with Google in your browser, as you would on any website. BOARDED can only read,
+            and only looks for flight emails.
           </p>
           <button
             type="button"
             className="btn btn-primary w-full"
             disabled={busy}
-            onClick={() => void inbox.connect({ provider: 'gmail' })}
+            onClick={() => (googleSignIn ? signIn() : setSettingUp(true))}
           >
-            {inbox.busy === 'gmail' ? 'Connecting…' : 'Connect Gmail'}
+            {inbox.busy === 'gmail' ? 'Waiting for Google sign-in…' : 'Sign in with Google'}
           </button>
+          {!googleSignIn && settingUp && (
+            <GoogleSetup
+              busy={busy}
+              onSave={async (clientId, clientSecret) => {
+                if (!onGoogleSetup) throw new Error('Setup is not available');
+                await onGoogleSetup(clientId, clientSecret);
+                setSettingUp(false);
+                signIn();
+              }}
+            />
+          )}
         </div>
-        <ImapForm busy={busy} onConnect={inbox.connect} />
+        <details className="card p-0">
+          <summary className="cursor-pointer p-5 text-sm">
+            Connect another way (Yahoo, iCloud, others)
+          </summary>
+          <EmailForm busy={busy} onConnect={inbox.connect} />
+        </details>
         <div className="card flex flex-wrap items-center justify-between gap-3 p-5">
           <p className="m-0 text-sm text-muted">Just looking? Try it with made-up flight emails.</p>
           <button

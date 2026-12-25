@@ -11,6 +11,7 @@ import {
   type InboxService,
 } from '../../shared/contracts';
 import { HttpError, fail, openEventStream, readBody, sendJson } from './http';
+import type { GoogleClientStore } from './google-client';
 import type { RenderJobs } from './render-jobs';
 
 export interface ServerDeps {
@@ -18,7 +19,21 @@ export interface ServerDeps {
   history: FlightHistoryService;
   renders: RenderJobs;
   airports: Airport[];
+  /** The app's registration with Google, needed before anyone can sign in. */
+  google: GoogleClientStore;
 }
+
+const GoogleClientBody = z.strictObject({
+  clientId: z
+    .string()
+    .max(200)
+    .regex(/^[\w.-]+\.apps\.googleusercontent\.com$/),
+  clientSecret: z
+    .string()
+    .min(8)
+    .max(200)
+    .regex(/^[\w-]+$/),
+});
 
 const StatusBody = z.strictObject({ status: UserStatusSchema.nullable() });
 
@@ -46,7 +61,8 @@ const LegDraftSchema = z.strictObject(
 
 type Handler = (req: IncomingMessage, res: ServerResponse, id: string) => Promise<void> | void;
 
-export function createRouter({ inbox, history, renders, airports }: ServerDeps) {
+export function createRouter(deps: ServerDeps) {
+  const { inbox, history, renders, airports } = deps;
   const json =
     (work: (req: IncomingMessage, id: string) => Promise<unknown>): Handler =>
     async (req, res, id) =>
@@ -54,6 +70,20 @@ export function createRouter({ inbox, history, renders, airports }: ServerDeps) 
 
   const routes: [string, RegExp, Handler][] = [
     ['GET', /^\/api\/airports$/, json(async () => airports)],
+    [
+      'GET',
+      /^\/api\/config$/,
+      json(async () => ({ googleSignIn: await deps.google.configured() })),
+    ],
+    [
+      'POST',
+      /^\/api\/google-client$/,
+      json(async (r) => {
+        const { clientId, clientSecret } = await readBody(r, GoogleClientBody);
+        await deps.google.save(clientId, clientSecret);
+        return { googleSignIn: true };
+      }),
+    ],
     ['GET', /^\/api\/accounts$/, json(() => inbox.listAccounts())],
     [
       'POST',

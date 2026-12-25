@@ -29,6 +29,10 @@ export interface BoardedAppProps {
   services: BoardedServices;
   airports: AirportDirectory;
   PreviewComponent: ComponentType<{ input: RendererInput }>;
+  /** Offer "Sign in with Google"; off unless the server has a Google client. */
+  googleSignIn?: boolean;
+  /** Stores the Google registration the owner enters in the app. */
+  onGoogleSetup?: (clientId: string, clientSecret: string) => Promise<void>;
 }
 
 const HEADINGS: Record<StepId, string> = {
@@ -38,7 +42,8 @@ const HEADINGS: Record<StepId, string> = {
   export: 'Take it with you',
 };
 
-export function BoardedApp({ services, airports, PreviewComponent }: BoardedAppProps) {
+export function BoardedApp(props: BoardedAppProps) {
+  const { services, airports, PreviewComponent, googleSignIn = false, onGoogleSetup } = props;
   const [step, setStep] = useState<StepId>('connect');
   const [bus] = useState(createToastBus);
   const history = useHistory(services.history, bus);
@@ -68,7 +73,9 @@ export function BoardedApp({ services, airports, PreviewComponent }: BoardedAppP
       </header>
       <main className="mx-auto max-w-6xl px-4 pt-6 pb-28">
         <h2 className="m-0 mb-4 text-2xl font-bold sm:text-3xl">{HEADINGS[step]}</h2>
-        {step === 'connect' && <ConnectStep inbox={inbox} />}
+        {step === 'connect' && (
+          <ConnectStep inbox={inbox} googleSignIn={googleSignIn} onGoogleSetup={onGoogleSetup} />
+        )}
         {step === 'review' && <ReviewStep history={history} airports={airports} editor={editor} />}
         {step === 'customize' && (
           <CustomizeStep
