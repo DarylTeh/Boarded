@@ -1,8 +1,9 @@
 import type { AirportDirectory, ExtractedFlight, FlightLeg } from '../shared/contracts';
 import { stableId } from '../shared/utils/ids';
 import { clusterFlights } from './dedupe';
-import { applyBookingNotices, flagAmbiguities, linkReplacements, type Draft } from './links';
+import { flagAmbiguities, linkReplacements, type Draft } from './links';
 import { hasUnknownAirport, missingFieldsOf, normalizeExtraction, sortKeyOf } from './normalize';
+import { applyNotices } from './notices';
 import { resolveCluster } from './resolve';
 import { matchUserLegs, mergeUserLeg } from './user-legs';
 
@@ -73,7 +74,7 @@ export function buildLegs(
     replacedBy: null,
     ambiguousWith: new Set<Draft>(),
   }));
-  const drafts = linkReplacements(applyBookingNotices(clustered));
+  const drafts = linkReplacements(applyNotices(clustered));
   flagAmbiguities(drafts);
 
   const taken = new Set<string>();

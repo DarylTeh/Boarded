@@ -1,4 +1,5 @@
 import type { FlightLeg } from '../shared/contracts';
+import { indexBy } from './index-by';
 import { compareText } from './normalize';
 
 const same = (a: string | null | undefined, b: string | null | undefined) => !!a && a === b;
@@ -25,8 +26,20 @@ export function matchUserLegs(
   const users = existing.filter(
     (l) => l.userEdited || (l.deletedAt !== null && l.sourceMessageIds.length > 0),
   );
+  // Only legs sharing an id, a message or (for manual entries) a flight and day can score.
+  const indexed = computed.map((leg, index) => ({ leg, index }));
+  const keys = (leg: FlightLeg) => [
+    `id|${leg.id}`,
+    ...leg.sourceMessageIds.map((m) => `mail|${m}`),
+    `day|${leg.flightNumber}|${leg.departureTime?.localDate}`,
+  ];
+  const near = indexBy(indexed, ({ leg }) => keys(leg));
   const pairs = users.flatMap((user) =>
-    computed.map((leg, index) => ({ user, index, score: affinity(user, leg) })),
+    [...new Set(keys(user).flatMap(near))].map(({ leg, index }) => ({
+      user,
+      index,
+      score: affinity(user, leg),
+    })),
   );
   pairs.sort((a, b) => b.score - a.score || compareText(a.user.id, b.user.id) || a.index - b.index);
   const matches = new Map<number, FlightLeg>();
@@ -59,4 +72,23 @@ export function mergeUserLeg(user: FlightLeg, computed: FlightLeg): FlightLeg {
     ambiguousWithLegIds: [],
     userEdited: true,
   };
+}
+
+/** The editable facts of a leg, ignoring how a time was written. */
+const facts = (leg: FlightLeg) =>
+  JSON.stringify([
+    leg.flightNumber,
+    leg.departureAirport,
+    leg.departureTime?.localDate ?? null,
+    leg.departureTime?.localTime ?? null,
+    leg.arrivalAirport,
+    leg.arrivalTime?.localDate ?? null,
+    leg.arrivalTime?.localTime ?? null,
+  ]);
+
+/** Whether the user's values are exactly what the mail alone would produce for this leg. */
+export function matchesSource(user: FlightLeg, fromMail: FlightLeg[]): boolean {
+  const [index] = matchUserLegs(fromMail, [{ ...user, userEdited: true }]).keys();
+  const source = index === undefined ? undefined : fromMail[index];
+  return !!source && facts(source) === facts(user);
 }

@@ -1,4 +1,5 @@
 import type { FlightStatus } from '../shared/contracts';
+import { findDate } from './datetime';
 import { flightNumbersIn } from './values';
 
 export type NoticeStatus = Extract<FlightStatus, 'confirmed' | 'delayed' | 'cancelled' | 'changed'>;
@@ -7,11 +8,17 @@ export interface StatusNotice {
   status: NoticeStatus;
   /** Flights the sentence names; empty means the whole message. */
   flights: string[];
+  /** Departure date, only when the sentence says the flight is "on" it. */
+  date: string | null;
 }
 
-/** Conditional or policy wording is boilerplate, not a statement about this booking. */
-const BOILERPLATE =
-  /\b(if|in case|in the event|should your|might|can|could|policy|policies|insurance|protection|free cancellation|cancellation (fee|charge|cover)s?|terms)\b/i;
+/** Product and policy names that contain status words without reporting a status. */
+const NOUN_BOILERPLATE =
+  /\b(free cancell?ation|(cancell?ation|delay)s? (policy|policies|insurance|protection|fees?|charges?|cover|terms|waiver))\b/gi;
+
+/** Conditional wording, when it comes before the status words, makes them hypothetical. */
+const CONDITIONAL =
+  /\b(if|in case|in the event|should your|unless|whether|might|can|could|policy|policies|terms)\b/i;
 
 const RULES: { status: NoticeStatus; pattern: RegExp }[] = [
   {
@@ -40,8 +47,22 @@ export const sentencesOf = (text: string): string[] =>
 const HEDGE = /\bmay\b/;
 
 export function statusOf(sentence: string): NoticeStatus | null {
-  if (BOILERPLATE.test(sentence) || HEDGE.test(sentence)) return null;
-  return RULES.find((r) => r.pattern.test(sentence))?.status ?? null;
+  const text = sentence.replace(NOUN_BOILERPLATE, ' ');
+  for (const { status, pattern } of RULES) {
+    const match = pattern.exec(text);
+    if (!match) continue;
+    const lead = text.slice(0, match.index + match[0].length);
+    if (!CONDITIONAL.test(lead) && !HEDGE.test(lead)) return status;
+  }
+  return null;
+}
+
+/** Two-letter words and aircraft types that look like flight numbers in running text. */
+const NOT_A_FLIGHT = /^((AT|BY|IN|ON|TO|OF|IS|AS|UP|NO|OR)\d+|A3[1-8]0|B7[0-9]7)$/;
+
+function dateAfterOn(sentence: string): string | null {
+  const after = /\bon\s+(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?(.{6,20})/i.exec(sentence);
+  return after ? (findDate(after[1] ?? '')?.date ?? null) : null;
 }
 
 export function readNotices(subject: string, body: string): StatusNotice[] {
@@ -49,12 +70,14 @@ export function readNotices(subject: string, body: string): StatusNotice[] {
   const notices: StatusNotice[] = [];
   for (const sentence of [plainSubject, ...sentencesOf(body)]) {
     const status = statusOf(sentence);
-    if (status) notices.push({ status, flights: flightNumbersIn(sentence) });
+    if (!status) continue;
+    const flights = flightNumbersIn(sentence).filter((f) => !NOT_A_FLIGHT.test(f));
+    notices.push({ status, flights, date: dateAfterOn(sentence) });
   }
   return notices;
 }
 
-const PRECEDENCE: NoticeStatus[] = ['cancelled', 'changed', 'delayed'];
+export const PRECEDENCE: NoticeStatus[] = ['cancelled', 'changed', 'delayed'];
 
 export function statusFor(flight: string | null, notices: StatusNotice[]): NoticeStatus {
   const relevant = notices.filter(

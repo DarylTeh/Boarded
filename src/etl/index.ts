@@ -10,8 +10,16 @@ import {
 } from '../shared/contracts';
 import { stableId } from '../shared/utils/ids';
 import { buildLegs, isUserTouched } from './build-legs';
-import { compareLegs, compareText, missingFieldsOf, normalizeDraft, sortKeyOf } from './normalize';
+import {
+  compareLegs,
+  compareText,
+  hasUnknownAirport,
+  missingFieldsOf,
+  normalizeDraft,
+  sortKeyOf,
+} from './normalize';
 import { groupTrips } from './trips';
+import { matchesSource } from './user-legs';
 
 export interface FlightHistoryOptions {
   repository: PersistenceRepository;
@@ -42,7 +50,7 @@ function userFields(draft: LegDraft, airports: AirportDirectory) {
   return {
     ...core,
     missingFields,
-    needsReview: missingFields.length > 0,
+    needsReview: missingFields.length > 0 || hasUnknownAirport(core, airports),
     sortKey: sortKeyOf(core),
     userEdited: true,
     ambiguousWithLegIds: [],
@@ -82,7 +90,7 @@ export function createFlightHistoryService(options: FlightHistoryOptions): Inges
     const built = groupTrips(buildLegs(extractions, existing, airports), airports);
     const ids = new Set(built.legs.map((l) => l.id));
     const at = now().toISOString();
-    const retired = stored
+    const retired = existing
       .filter((l) => !ids.has(l.id) && !isUserTouched(l) && l.deletedAt === null)
       .map((l) => retire(l, at));
     await repository.saveLegs([...built.legs, ...retired]);
@@ -98,12 +106,20 @@ export function createFlightHistoryService(options: FlightHistoryOptions): Inges
     return result;
   }
 
-  const change = (legId: string, update: (leg: FlightLeg) => FlightLeg) =>
+  const change = (legId: string, update: (leg: FlightLeg) => FlightLeg | Promise<FlightLeg>) =>
     serialize(async () => {
       const leg = (await allLegs()).find((l) => l.id === legId);
       if (!leg) throw new Error('Flight not found');
-      return rebuild(update(leg));
+      return rebuild(await update(leg));
     });
+
+  /** An edit that lands back on what the mail says is no longer an edit, so mail applies again. */
+  async function edited(leg: FlightLeg, draft: LegDraft): Promise<FlightLeg> {
+    const next = { ...leg, ...userFields(draft, airports) };
+    if (!next.sourceMessageIds.length) return next;
+    const fromMail = buildLegs(await repository.listExtractions(), [], airports);
+    return matchesSource(next, fromMail) ? { ...next, userEdited: false } : next;
+  }
 
   return {
     ingest: (flights) =>
@@ -121,8 +137,7 @@ export function createFlightHistoryService(options: FlightHistoryOptions): Inges
         return { legs, trips };
       }),
     addLeg: (draft) => serialize(async () => rebuild(manualLeg(draft, airports, await allLegs()))),
-    updateLeg: (legId, draft) =>
-      change(legId, (leg) => ({ ...leg, ...userFields(draft, airports) })),
+    updateLeg: (legId, draft) => change(legId, (leg) => edited(leg, draft)),
     deleteLeg: (legId) => change(legId, (leg) => ({ ...leg, deletedAt: now().toISOString() })),
     restoreLeg: (legId) => change(legId, (leg) => ({ ...leg, deletedAt: null })),
   };
