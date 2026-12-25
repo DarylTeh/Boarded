@@ -44,7 +44,8 @@ function unproven(records: ExtractedFlight[]): Set<ExtractedFlight> {
   for (const f of records) {
     const listed = f.status === 'cancelled' && f.originalValues['statusTarget'] === 'listed';
     if (listed && ![...known].some((m) => m !== f.sourceMessageId)) out.add(f);
-    known.add(f.sourceMessageId);
+    // Another copy of such an email proves nothing more than the first.
+    if (!listed) known.add(f.sourceMessageId);
   }
   return out;
 }

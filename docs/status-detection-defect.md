@@ -38,6 +38,14 @@ QA then found gaps in the first implementation, now fixed with tests in the same
 - Sentences about the customer's own flight are never discarded as boilerplate.
 - More delay wording raises a flag ("will now depart", "experiencing delays", "delaying").
 
+- A cancellation of a named flight is never overwritten by rebooking or schedule-change wording
+  that names no flight, and a second copy of an email proves nothing more than the first.
+- A forwarded status that lost out to directly received mail flags the flight.
+
+Known gaps (flagged, or documented): a cancellation naming no flight, in an email that lists a
+different flight already known, cancels the listed one; "changed from SQ638 to SQ636" marks both
+as changed; statuses cannot be edited by hand, so a wrongly active flight must be deleted.
+
 ## Logs
 All 9 cases below failed on commit 096a073's status code (`Tests 9 failed (9)`).
 

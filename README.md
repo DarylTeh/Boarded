@@ -42,6 +42,7 @@ It does not revoke the grant at Google: do that in your Google account.
 ## Known limitations
 - Cancellations, delays and changes apply only on explicit English wording. Other mentions flag the
   flight for review, and unfamiliar wording can be missed altogether: check statuses before exporting.
+- A flight's status cannot be edited by hand. Delete a flight to keep it out of the video.
 - Not tested against a live Gmail or IMAP account, or real airline emails.
 - English-language, text and HTML emails only; no PDF or calendar attachments.
 - IMAP searches the inbox folder only.

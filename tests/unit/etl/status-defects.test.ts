@@ -148,3 +148,64 @@ describe('delay wording at least flags the flight', () => {
     expect(await run([...outbound(), ...mail(s + REF)])).toEqual(['SQ638 confirmed review=true']);
   });
 });
+
+describe('a named cancellation is not overwritten by rebooking wording', () => {
+  const titled = (text: string, subject: string) =>
+    extractText(text, { messageId: 'n', subject, receivedAt: '2026-02-01T00:00:00Z' });
+
+  it('keeps the cancelled flight cancelled across two sentences', async () => {
+    const s = 'Your flight SQ638 has been cancelled. You have been rebooked on flight SQ636.';
+    expect(await run([...outbound(), ...mail(s + REF)])).toEqual([
+      'SQ636 changed review=true',
+      'SQ638 cancelled review=false',
+    ]);
+  });
+
+  it.each([
+    ['Schedule change', 'Your flight SQ638 has been cancelled.'],
+    ['You have been rebooked - ZQX7LM', 'Your flight SQ638 has been cancelled.'],
+    ['Your booking', 'Flight SQ638 has been cancelled. Your itinerary has changed.'],
+  ])('%s / %s', async (subject, body) => {
+    expect(await run([...outbound(), ...titled(body + REF, subject)])).toEqual([
+      'SQ638 cancelled review=false',
+    ]);
+  });
+
+  it('is not fooled by a second copy of an email that lists only the new flight', async () => {
+    const block =
+      'Flight: SQ 636\nFrom: (SIN)\nTo: (NRT)\nDeparture: 15 Mar 2026 09:00\nArrival: 15 Mar 2026 17:00';
+    const text = `Unfortunately your flight has been cancelled.${REF}\n${block}`;
+    expect(await run([...outbound(), ...mail(text, 'n1'), ...mail(text, 'n2')])).toEqual([
+      'SQ636 confirmed review=true',
+      'SQ638 confirmed review=true',
+    ]);
+  });
+});
+
+describe('more wording', () => {
+  it('ignores a fare rule line', async () => {
+    const flights = booking({
+      id: 'a',
+      intro: 'Your booking is confirmed.\nFlight change: Allowed with fee',
+    });
+    expect(await run(flights)).toEqual(['SQ638 confirmed review=false']);
+  });
+
+  it.each([
+    'We will notify you of any changes to your flight.',
+    'Please arrive early to avoid delays to your flight.',
+  ])('does not flag a routine footer: %s', async (s) => {
+    const flights = booking({ id: 'a', intro: `Your booking is confirmed.\n${s}` });
+    expect(await run(flights)).toEqual(['SQ638 confirmed review=false']);
+  });
+
+  it.each([
+    'Your flight SQ638 will no longer operate.',
+    'Your flight SQ638 has been brought forward.',
+    'We are cancelling your flight SQ638 – go to Manage Booking for options.',
+    'Your flight is potentially delayed.',
+    'Your flight SQ638 has been disrupted.',
+  ])('flags without changing the status: %s', async (s) => {
+    expect(await run([...outbound(), ...mail(s + REF)])).toEqual(['SQ638 confirmed review=true']);
+  });
+});

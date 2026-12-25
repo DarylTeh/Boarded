@@ -35,7 +35,7 @@ const QUALIFIERS =
   '(?:\\s+on\\s+(?:[A-Za-z]{3,9},?\\s+)?(?:\\d{1,2}[\\s/-]|\\d{4}-|[A-Z][a-z]{2,8}\\s\\d)[^.;]{0,16}?)?';
 /** Negations and hedges are deliberately absent. */
 const ADVERBS =
-  '(?:\\s+(?:now|also|been|just|since|officially|(?!likely|possibly|only\\b)\\w+ly))*';
+  '(?:\\s+(?:now|also|been|just|since|officially|(?!(?:likely|possibly|potentially|probably|nearly|reportedly|apparently|only)\\b)\\w+ly))*';
 const AUXILIARY = `(?:\\s+(?:has|have|is|was|are|were)\\b|['’]s\\b)${ADVERBS}`;
 const HEADLINE_END = '(?=\\s*(?:$|[.!]|[:–—(-]|on\\s+\\d))';
 
@@ -82,7 +82,7 @@ const FORMS: Form[] = [
   form('changed', `${PREFIX}you(?:\\s+have|['’]ve)${ADVERBS}\\s+rebooked\\b`),
   form(
     'changed',
-    `^\\W*(?:important\\W+)?(?:schedule|itinerary|flight) change(?: to your (?:flight|booking))?${HEADLINE_END}`,
+    `^\\W*(?:important\\W+)?(?:schedule|itinerary|flight) change(?: to your (?:flight|booking))?(?=\\s*(?:$|[.!]|[–—-]))`,
   ),
 ];
 

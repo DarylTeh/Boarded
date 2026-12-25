@@ -61,6 +61,8 @@ function namedNotices(notices: StatusNotice[], parsed: Parsed): Segment[] {
 function bookingNotice(facts: MessageFacts, sender: string | null): ExtractedFlight | null {
   const general = facts.notices.filter((n) => !n.flights.length);
   if (!general.length) return null;
+  // Beside a plain statement about a named flight, the rest is commentary on that flight.
+  if (facts.notices.some((n) => n.certain && n.flights.length)) return null;
   if (!facts.bookingReference && !(sender && general.some((n) => n.certain))) return null;
   const about = { ...facts, notices: general, ruleId: `${sender ?? 'generic'}.booking-notice` };
   const flight = buildFlight({}, 'booking', about, null);

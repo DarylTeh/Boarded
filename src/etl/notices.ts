@@ -68,7 +68,9 @@ export function applyNotices(drafts: Draft[]): Draft[] {
     .forEach(({ notice, record }) => {
       const { legs, certain } = targetOf(record);
       for (const leg of legs) {
-        if (certain) addStatus(leg, record, record.status);
+        // A cancellation is never downgraded by a notice that does not name the flight.
+        const downgrade = leg.status === 'cancelled' && record.status !== 'cancelled';
+        if (certain && !downgrade) addStatus(leg, record, record.status);
         else flag(leg, record);
       }
       // A notice with no flight of its own has nothing left to show once it reaches the booking.

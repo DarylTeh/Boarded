@@ -27,6 +27,8 @@ const NOUN_BOILERPLATE =
 /** Conditions and general rules: these describe what would happen, not what did. */
 const HARD_CONDITION =
   /\b(if|in case|in the event|unless|whether|should (your|the|a|this|any|you))\b|^(where|once|when)\b|\b(any|a) (flight|booking|ticket) (that|which)\b|\bany (flight|booking|ticket)s?\b/i;
+/** Words just before a status word that make it general advice: "any changes", "avoid delays". */
+const GENERAL_LEAD = /\b(any|avoid|possible|potential|future|unexpected)\s*$/i;
 /** "may" is matched in lower case only, so that dates in May are not read as hedging. */
 const SOFT_CONDITION = /\b([Ww]hen|[Mm]ight|may|[Cc]ould|[Ww]ould)\b/;
 const GENERIC = /\b(can|policy|policies|terms|insurance|protection)\b/i;
@@ -35,20 +37,23 @@ const POLICY = /\b(policy|policies|terms|insurance|protection)\b/i;
 const SPECIFIC = /\b(your|this) (flight|booking|reservation|trip|itinerary|departure|journey)\b/i;
 /** Self-service instructions, not news. */
 const OPTION =
-  /^\W*(to|how to|want to|wish to|need to|would like to)\b[^.]*\b(change|cancel)|\byou (can|may|could) (still )?(make (a )?)?(change|cancel)|\b(manage|change or cancel|cancel or change)\b/i;
+  /^\W*(to|how to|want to|wish to|need to|would like to)\b[^.]*\b(change|cancel)|\byou (can|may|could) (still )?(make (a )?)?(change|cancel)|\b(change or cancel|cancel or change)\b/i;
 /** A change of gate, seat or meal is not a change to the flight. */
 const NOT_THE_SCHEDULE = /\b(gate|terminal|stand|seat|meal|baggage|belt)\b/i;
 const BARE_PLURAL = /^(delays|cancell?ations)$/i;
+/** A fare-rule line such as "Flight change: Allowed with fee". */
+const FARE_RULE =
+  /^\W*[\w ]{0,30}\b(changes?|cancell?ations?|refunds?)\s*:.*\b(allowed|permitted|refundable|fees?|free|charges?|penalt(y|ies))\b/i;
 
 /** Deliberately broad: a hit that is not an explicit form only ever raises a review flag. */
 const SIGNALS: [NoticeStatus, RegExp][] = [
   [
     'cancelled',
-    /\b(cancell?(ed|ations?)|cancell?ing|(need|needs|had|have|has|forced|going|decided) to cancel|cancel(s|led)? (your|this|the) (flight|booking)|(will not|won['’]t|not) (be )?operat(e|ing)|no longer operating|called off)\b/i,
+    /\b(cancell?(ed|ations?)|cancell?ing|(need|needs|had|have|has|forced|going|decided) to cancel|cancel(s|led)? (your|this|the) (flight|booking)|(will not|won['’]t|not) (be )?operat(e|ing)|no longer (be )?operat(e|ing)|called off)\b/i,
   ],
   [
     'changed',
-    /\b(rebooked|rescheduled|retimed|new flight|(schedule|itinerary|flight) (change|update)d?|change[sd]? (to|in) (your|the) (flight|booking|itinerary|schedule|departure)|((has|have)( been)?|['’](s|ve)( been)?) (\w+ly )?(changed|replaced|moved)|(changed|moved) your (flight|booking|departure))\b/i,
+    /\b(rebooked|rescheduled|retimed|new flight|brought forward|disrupt(ed|ion)|(flight )?time change|(updated|revised|new) itinerary|(schedule|itinerary|flight) (change|update)d?|change[sd]? (to|in) (your|the) (flight|booking|itinerary|schedule|departure)|((has|have)( been)?|['’](s|ve)( been)?) (\w+ly )?(changed|replaced|moved)|(changed|moved) your (flight|booking|departure))\b/i,
   ],
   [
     'delayed',
@@ -88,7 +93,8 @@ function isBoilerplate(text: string, found: RegExpExecArray): boolean {
       ?.trim() ?? '';
   const tail = text.slice(found.index).split(/[,;:]|\sbut\s/)[0] ?? '';
   // Conditions and instructions count only in the clause that holds the status word.
-  if (HARD_CONDITION.test(lead) || OPTION.test(`${lead} ${tail}`)) return true;
+  if (HARD_CONDITION.test(lead) || GENERAL_LEAD.test(lead)) return true;
+  if (OPTION.test(`${lead} ${tail}`)) return true;
   // A sentence about this customer's flight is never thrown away.
   if (flightNumbersIn(text).length > 0 || SPECIFIC.test(text)) return false;
   if (BARE_PLURAL.test(found[0]) || POLICY.test(text)) return true;
@@ -97,11 +103,12 @@ function isBoilerplate(text: string, found: RegExpExecArray): boolean {
 }
 
 export function classify(sentence: string): Verdict | null {
+  if (FARE_RULE.test(sentence)) return null;
   const text = sentence.replace(NOUN_BOILERPLATE, ' ').trim();
   const stated = assertionIn(text);
   if (stated) {
     // Only what directly follows the statement can qualify it; a later clause is separate news.
-    const next = stated.rest.split(CLAUSE_END)[0] ?? '';
+    const next = (stated.rest.split(CLAUSE_END)[0] ?? '').trim();
     const hedged =
       HARD_CONDITION.test(next) ||
       SOFT_CONDITION.test(next) ||

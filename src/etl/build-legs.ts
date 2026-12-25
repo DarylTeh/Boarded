@@ -1,6 +1,6 @@
 import type { AirportDirectory, ExtractedFlight, FlightLeg } from '../shared/contracts';
 import { stableId } from '../shared/utils/ids';
-import { clusterFlights, doubtOf } from './dedupe';
+import { clusterFlights, doubtOf, isForward } from './dedupe';
 import { flagAmbiguities, linkReplacements, type Draft } from './links';
 import { hasUnknownAirport, missingFieldsOf, normalizeExtraction, sortKeyOf } from './normalize';
 import { applyNotices } from './notices';
@@ -104,14 +104,21 @@ export function buildLegs(
   airports: AirportDirectory,
 ): FlightLeg[] {
   const normalized = extractions.map((f) => normalizeExtraction(f, airports));
-  const clustered: Draft[] = clusterFlights(normalized).map((cluster) => ({
-    ...resolveCluster({ records: cluster.records }),
-    cluster,
-    replaces: null,
-    replacedBy: null,
-    ambiguousWith: new Set<Draft>(),
-    doubts: new Set(cluster.records.filter(doubtOf).map((f) => f.sourceMessageId)),
-  }));
+  const clustered: Draft[] = clusterFlights(normalized).map((cluster) => {
+    const resolved = resolveCluster({ records: cluster.records });
+    // A forward has no reliable date, so a status it carries that lost out is worth a look.
+    const overruled = (f: ExtractedFlight) =>
+      isForward(f) && f.status !== 'confirmed' && f.status !== resolved.status;
+    const doubtful = cluster.records.filter((f) => doubtOf(f) || overruled(f));
+    return {
+      ...resolved,
+      cluster,
+      replaces: null,
+      replacedBy: null,
+      ambiguousWith: new Set<Draft>(),
+      doubts: new Set(doubtful.map((f) => f.sourceMessageId)),
+    };
+  });
   flagBookings(clustered);
   const drafts = linkReplacements(applyNotices(clustered));
   flagAmbiguities(drafts);
