@@ -18,7 +18,8 @@ test('demo inbox to downloaded MP4', async ({ page }) => {
   await page.screenshot({ path: 'test-results/review.png' });
 
   await progress.getByRole('button', { name: 'Customize' }).click();
-  await page.getByRole('radio', { name: '15 s' }).check();
+  await page.getByText('15 s', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: '15 s' })).toBeChecked();
   await page.getByRole('button', { name: 'Select all', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Video preview' })).toBeVisible();
   await page.waitForTimeout(3000);
