@@ -6,7 +6,7 @@ import { PerspectiveCamera } from 'three';
 import type { RendererInput } from '../shared/contracts';
 import { loadGlobeData, preloadFlags } from './assets';
 import { applyPose, cameraPose } from './camera';
-import { Globe, Stars } from './GlobeScene';
+import { Globe } from './GlobeScene';
 import { ActiveRoute, FlownRoutes, Plane, Stops } from './RouteScene';
 import type { GlobeData } from './textures';
 import type { Timeline } from './timeline';
@@ -78,8 +78,7 @@ export function GlobeCanvas({ input, timeline }: SceneProps) {
       frameloop="demand"
       gl={{ antialias: true, preserveDrawingBuffer: true }}
     >
-      <color attach="background" args={['#050B18']} />
-      <Stars />
+      <color attach="background" args={['#FAF7F2']} />
       <Globe data={data} />
       <Journey input={input} timeline={timeline} />
     </ThreeCanvas>

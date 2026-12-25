@@ -9,16 +9,18 @@ import { activeLegIndex, formatKm, kmAt, type Timeline } from './timeline';
 
 const FONT = '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
 
-/** Darkens the header and footer bands so text stays readable over a close-up globe. */
+const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
+
+/** Fades the header and footer bands to paper so text stays readable over a close-up globe. */
 const SCRIM =
-  'linear-gradient(to bottom, rgba(5,11,24,0.88) 0%, rgba(5,11,24,0.6) 16%, transparent 26%,' +
-  ' transparent 74%, rgba(5,11,24,0.55) 100%)';
+  'linear-gradient(to bottom, rgba(250,247,242,0.94) 0%, rgba(250,247,242,0.7) 16%,' +
+  ' transparent 26%, transparent 74%, rgba(250,247,242,0.6) 100%)';
 
 const frosted: CSSProperties = {
-  background: 'rgba(10, 20, 38, 0.62)',
-  border: '1.5px solid rgba(244, 247, 252, 0.18)',
+  background: 'rgba(255, 254, 251, 0.9)',
+  border: '1.5px solid rgba(34, 38, 43, 0.14)',
   backdropFilter: 'blur(14px)',
-  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)',
+  boxShadow: '0 8px 24px rgba(34, 38, 43, 0.08)',
   boxSizing: 'border-box',
 };
 
@@ -56,8 +58,8 @@ function CityBadge({ badge }: { badge: Badge }) {
         style={{ width: 44, height: 33, borderRadius: 5, flexShrink: 0, backgroundSize: 'cover' }}
       />
       <div style={{ minWidth: 0, lineHeight: 1.1 }}>
-        <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: 1 }}>{city.iata}</div>
-        <div style={{ ...oneLine, fontSize: 22, color: '#8A9AB3' }}>{city.city}</div>
+        <div style={{ fontSize: 32, fontWeight: 600, letterSpacing: 1 }}>{city.iata}</div>
+        <div style={{ ...oneLine, fontSize: 22, color: '#6E6A64' }}>{city.city}</div>
       </div>
     </div>
   );
@@ -73,7 +75,7 @@ function Leaders({ badges }: { badges: Badge[] }) {
           y1={b.anchorY}
           x2={Math.min(b.x + b.width, Math.max(b.x, b.anchorX))}
           y2={Math.min(b.y + b.height, Math.max(b.y, b.anchorY))}
-          stroke="#F4F7FC"
+          stroke="#22262B"
           strokeWidth={2}
           opacity={0.55 * b.opacity}
         />
@@ -94,16 +96,24 @@ function Header({ input, timeline }: { input: RendererInput; timeline: Timeline 
       style={{
         ...box(headerRect(input.config)),
         textAlign: 'center',
-        textShadow: '0 2px 14px #050B18',
+        textShadow: '0 1px 10px #FAF7F2',
       }}
     >
-      <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: 12, color: '#38D9F5' }}>
+      <div style={{ fontSize: 26, fontWeight: 600, letterSpacing: 12, color: '#3D6FB0' }}>
         BOARDED
       </div>
-      <div style={{ fontSize: 62, fontWeight: 800, letterSpacing: 1, lineHeight: 1.2 }}>
+      <div
+        style={{
+          fontFamily: SERIF,
+          fontSize: 68,
+          fontWeight: 500,
+          letterSpacing: -0.5,
+          lineHeight: 1.2,
+        }}
+      >
         Travel Wrapped
       </div>
-      <div style={{ fontSize: 30, fontWeight: 600, color: '#8A9AB3' }}>
+      <div style={{ fontSize: 30, fontWeight: 500, color: '#6E6A64' }}>
         {!leg ? (
           'No flights to show yet'
         ) : done ? (
@@ -128,7 +138,7 @@ export function Overlay({ input, timeline }: { input: RendererInput; timeline: T
   const badges = badgesAt({ input, timeline, cities }, frame);
   const pill = pillRect(input.config);
   return (
-    <div style={{ position: 'absolute', inset: 0, color: '#F4F7FC', fontFamily: FONT }}>
+    <div style={{ position: 'absolute', inset: 0, color: '#22262B', fontFamily: FONT }}>
       <div style={{ position: 'absolute', inset: 0, background: SCRIM }} />
       <Leaders badges={badges} />
       {badges.map((badge) => (
@@ -149,10 +159,10 @@ export function Overlay({ input, timeline }: { input: RendererInput; timeline: T
             fontVariantNumeric: 'tabular-nums',
           }}
         >
-          <span style={{ fontSize: 26, fontWeight: 600, letterSpacing: 3, color: '#8A9AB3' }}>
+          <span style={{ fontSize: 24, fontWeight: 600, letterSpacing: 4, color: '#6E6A64' }}>
             TOTAL DISTANCE
           </span>
-          <span style={{ fontSize: 52, fontWeight: 800, color: '#38D9F5' }}>
+          <span style={{ fontFamily: SERIF, fontSize: 54, fontWeight: 500, color: '#3D6FB0' }}>
             {formatKm(kmAt(timeline, input.totalDistanceKm, frame))}
           </span>
         </div>

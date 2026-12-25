@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { AdditiveBlending, DoubleSide, SphereGeometry, type PerspectiveCamera } from 'three';
+import { DoubleSide, SphereGeometry, type PerspectiveCamera } from 'three';
 import { useThree } from '@react-three/fiber';
 import type { RendererInput } from '../shared/contracts';
 import { arcPoint, arcTangent, latLonToVector, planeQuaternion, routeColor } from './geometry';
@@ -15,13 +15,7 @@ function ArcMeshes({ tubes, color, order }: { tubes: ArcTubes; color: string; or
   return (
     <>
       <mesh geometry={tubes.glow} renderOrder={order}>
-        <meshBasicMaterial
-          color={color}
-          transparent
-          opacity={0.2}
-          depthWrite={false}
-          blending={AdditiveBlending}
-        />
+        <meshBasicMaterial color={color} transparent opacity={0.14} depthWrite={false} />
       </mesh>
       <mesh geometry={tubes.core} renderOrder={order}>
         <meshBasicMaterial color={color} transparent depthWrite={false} />
@@ -101,7 +95,7 @@ export function Stops({ timeline, frame }: { timeline: Timeline; frame: number }
       scale={0.0085}
       visible={legIndex < index || (legIndex === index && (!arrival || landed))}
     >
-      <meshBasicMaterial color="#F4F7FC" />
+      <meshBasicMaterial color="#22262B" />
     </mesh>
   ));
 }
@@ -132,15 +126,15 @@ export function Plane({
     >
       <mesh geometry={geometry} scale={1.3} renderOrder={10}>
         <meshBasicMaterial
-          color="#050B18"
+          color="#FAF7F2"
           side={DoubleSide}
           depthTest={false}
           transparent
-          opacity={0.55}
+          opacity={0.9}
         />
       </mesh>
       <mesh geometry={geometry} renderOrder={11}>
-        <meshBasicMaterial color="#FFFFFF" side={DoubleSide} depthTest={false} transparent />
+        <meshBasicMaterial color="#22262B" side={DoubleSide} depthTest={false} transparent />
       </mesh>
     </group>
   );

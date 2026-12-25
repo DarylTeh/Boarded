@@ -12,7 +12,7 @@ export type TravelVideoProps = { input: RendererInput };
 export function TravelVideo({ input }: TravelVideoProps) {
   const timeline = useMemo(() => createTimeline(input), [input]);
   return (
-    <AbsoluteFill style={{ backgroundColor: '#050B18' }}>
+    <AbsoluteFill style={{ backgroundColor: '#FAF7F2' }}>
       <GlobeCanvas input={input} timeline={timeline} />
       <Overlay input={input} timeline={timeline} />
     </AbsoluteFill>

@@ -35,7 +35,7 @@ function noiseTile(): HTMLCanvasElement {
   const ctx = context(512, 512);
   const random = seededRandom(TEXTURE_SEED);
   for (let i = 0; i < 6000; i++) {
-    ctx.fillStyle = random() < 0.5 ? 'rgba(4,12,28,0.18)' : 'rgba(80,140,170,0.12)';
+    ctx.fillStyle = random() < 0.5 ? 'rgba(34,38,43,0.035)' : 'rgba(255,255,255,0.25)';
     ctx.fillRect(random() * 510, random() * 510, 1 + random() * 3, 1 + random() * 3);
   }
   return ctx.canvas;
@@ -43,7 +43,7 @@ function noiseTile(): HTMLCanvasElement {
 
 function drawSurface(land: number[][]): HTMLCanvasElement {
   const ctx = context();
-  ctx.fillStyle = '#071430';
+  ctx.fillStyle = '#dfe8f3';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   const shape = new Path2D();
   for (const ring of land) {
@@ -55,17 +55,17 @@ function drawSurface(land: number[][]): HTMLCanvasElement {
     }
     shape.closePath();
   }
-  ctx.fillStyle = '#17335a';
+  ctx.fillStyle = '#fbf8f2';
   ctx.fill(shape, 'evenodd');
   const grain = ctx.createPattern(noiseTile(), 'repeat');
   if (grain) {
     ctx.fillStyle = grain;
     ctx.fill(shape, 'evenodd');
   }
-  ctx.strokeStyle = 'rgba(90,190,225,0.45)';
+  ctx.strokeStyle = 'rgba(61,111,176,0.55)';
   ctx.lineWidth = 1.6;
   ctx.stroke(shape);
-  ctx.strokeStyle = 'rgba(120,180,230,0.07)';
+  ctx.strokeStyle = 'rgba(61,111,176,0.10)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   for (let lon = -180; lon <= 180; lon += 30) {
