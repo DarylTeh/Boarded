@@ -2,7 +2,7 @@ import type { ExtractedFlight, FlightField, FlightTime, MessageRef } from '../sh
 import { stableId } from '../shared/utils/ids';
 import { findDate, parseFlightTime } from './datetime';
 import type { Replaced, Segment } from './segments';
-import { statusFor, statusOf, type NoticeStatus, type StatusNotice } from './status';
+import { classify, statusFor, type NoticeStatus, type StatusNotice } from './status';
 import { parseAirport, parseFlightNumber } from './values';
 
 export const EXTRACTOR_VERSION = '1.0.0';
@@ -35,15 +35,16 @@ export function evidence(segment: Segment): number {
 
 function labelledStatus(value: string | undefined): NoticeStatus | null {
   if (!value) return null;
-  if (/cancell?ed/i.test(value)) return 'cancelled';
-  if (/delayed/i.test(value)) return 'delayed';
-  if (/changed|rebooked|rescheduled/i.test(value)) return 'changed';
-  return statusOf(value);
+  if (/^\W*cancell?ed\b/i.test(value)) return 'cancelled';
+  if (/^\W*delayed\b/i.test(value)) return 'delayed';
+  if (/^\W*(changed|rebooked|rescheduled)\b/i.test(value)) return 'changed';
+  const verdict = classify(value);
+  return verdict?.certain ? verdict.status : null;
 }
 
 export function buildFlight(
   segment: Segment,
-  index: number,
+  index: number | 'booking',
   facts: MessageFacts,
   replaces: Replaced | null,
 ): ExtractedFlight {
@@ -65,10 +66,16 @@ export function buildFlight(
   );
   if (facts.forwarded) originalValues['forwarded'] = 'true';
   const { ref } = facts;
-  let status = labelledStatus(segment.status) ?? statusFor(flightNumber, facts.notices);
+  const noted = statusFor(flightNumber, facts.notices);
+  const labelled = labelledStatus(segment.status);
+  // A status field that cannot be read is itself a reason to look.
+  const unread = !labelled && segment.status && classify(segment.status)?.status;
+  const doubt = labelled ? null : unread || noted.doubt;
+  let status = labelled ?? noted.status;
   if (replaces && status === 'confirmed') status = 'changed';
   // A status mail that restates another flight says nothing new about that flight.
   else if (status === 'confirmed' && facts.notices.length) originalValues['restated'] = 'true';
+  if (doubt) originalValues['doubt'] = doubt;
   return {
     extractionId: extractionId(ref, index),
     flightNumber,
@@ -77,7 +84,7 @@ export function buildFlight(
     arrivalAirport,
     arrivalTime,
     status,
-    needsReview: missingFields.length > 0,
+    needsReview: missingFields.length > 0 || !!doubt,
     missingFields,
     bookingReference: facts.bookingReference,
     replaces,
@@ -89,5 +96,5 @@ export function buildFlight(
   };
 }
 
-const extractionId = (ref: MessageRef, index: number) =>
+const extractionId = (ref: MessageRef, index: number | 'booking') =>
   stableId('ext', ref.accountId, ref.messageId, String(index));

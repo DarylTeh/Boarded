@@ -56,7 +56,11 @@ export function matchUserLegs(
  * The user's flight details and deletion always win. Mail may still add sources, booking
  * references and status changes, none of which the user can edit.
  */
-export function mergeUserLeg(user: FlightLeg, computed: FlightLeg): FlightLeg {
+export function mergeUserLeg(
+  user: FlightLeg,
+  computed: FlightLeg,
+  doubts: ReadonlySet<string>,
+): FlightLeg {
   const merged: FlightLeg = { ...computed, id: user.id, deletedAt: user.deletedAt };
   if (!user.userEdited) return merged;
   return {
@@ -66,7 +70,8 @@ export function mergeUserLeg(user: FlightLeg, computed: FlightLeg): FlightLeg {
     departureTime: user.departureTime,
     arrivalAirport: user.arrivalAirport,
     arrivalTime: user.arrivalTime,
-    needsReview: user.needsReview,
+    // Saving the leg settles earlier doubts; a new doubtful email raises the flag again.
+    needsReview: user.needsReview || [...doubts].some((m) => !user.sourceMessageIds.includes(m)),
     missingFields: user.missingFields,
     sortKey: user.sortKey,
     ambiguousWithLegIds: [],

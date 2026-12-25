@@ -23,13 +23,16 @@ const completeness = (f: ExtractedFlight) =>
   [f.flightNumber, f.departureTime?.localDate, f.departureAirport, f.arrivalAirport].filter(Boolean)
     .length;
 
-/** A status for a named flight with nothing to say which day or route. */
+/** The status a sentence hinted at without plainly saying. */
+export const doubtOf = (f: ExtractedFlight) => f.originalValues['doubt'];
+
+/** A status, or a hint of one, for a named flight with no route to identify it by. */
 export const isFlightNotice = (f: ExtractedFlight) =>
   !!f.flightNumber &&
-  f.status !== 'confirmed' &&
+  (f.status !== 'confirmed' || !!doubtOf(f)) &&
   !f.departureAirport &&
   !f.arrivalAirport &&
-  !f.departureTime;
+  !f.departureTime?.localTime;
 
 export const isBookingNotice = (f: ExtractedFlight) =>
   !f.flightNumber && !f.departureAirport && !f.arrivalAirport && !f.departureTime;

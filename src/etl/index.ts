@@ -113,12 +113,23 @@ export function createFlightHistoryService(options: FlightHistoryOptions): Inges
       return rebuild(await update(leg));
     });
 
-  /** An edit that lands back on what the mail says is no longer an edit, so mail applies again. */
+  /**
+   * An edit that lands back on what the mail says is no longer an edit, so mail applies again.
+   * Undoing an edit may restore a value that newer mail has since changed, so for an edited leg
+   * whatever any earlier stage of its mail said counts too.
+   */
   async function edited(leg: FlightLeg, draft: LegDraft): Promise<FlightLeg> {
     const next = { ...leg, ...userFields(draft, airports) };
     if (!next.sourceMessageIds.length) return next;
-    const fromMail = buildLegs(await repository.listExtractions(), [], airports);
-    return matchesSource(next, fromMail) ? { ...next, userEdited: false } : next;
+    const all = await repository.listExtractions();
+    const matches = (extractions: ExtractedFlight[]) =>
+      matchesSource(next, buildLegs(extractions, [], airports));
+    const sources = new Set(next.sourceMessageIds);
+    const own = all
+      .filter((f) => sources.has(f.sourceMessageId))
+      .sort((a, b) => compareText(a.sourceReceivedAt, b.sourceReceivedAt));
+    const undone = leg.userEdited && own.some((_, i) => matches(own.slice(0, i + 1)));
+    return undone || matches(all) ? { ...next, userEdited: false } : next;
   }
 
   return {

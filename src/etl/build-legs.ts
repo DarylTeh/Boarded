@@ -1,6 +1,6 @@
 import type { AirportDirectory, ExtractedFlight, FlightLeg } from '../shared/contracts';
 import { stableId } from '../shared/utils/ids';
-import { clusterFlights } from './dedupe';
+import { clusterFlights, doubtOf } from './dedupe';
 import { flagAmbiguities, linkReplacements, type Draft } from './links';
 import { hasUnknownAirport, missingFieldsOf, normalizeExtraction, sortKeyOf } from './normalize';
 import { applyNotices } from './notices';
@@ -43,6 +43,7 @@ function toLeg(draft: Draft, id: string, airports: AirportDirectory): FlightLeg 
       missingFields.length > 0 ||
       draft.conflicting ||
       draft.ambiguousWith.size > 0 ||
+      draft.doubts.size > 0 ||
       hasUnknownAirport(core, airports),
     missingFields,
     sortKey: sortKeyOf(core),
@@ -73,6 +74,7 @@ export function buildLegs(
     replaces: null,
     replacedBy: null,
     ambiguousWith: new Set<Draft>(),
+    doubts: new Set(cluster.records.filter(doubtOf).map((f) => f.sourceMessageId)),
   }));
   const drafts = linkReplacements(applyNotices(clustered));
   flagAmbiguities(drafts);
@@ -91,7 +93,7 @@ export function buildLegs(
       ambiguousWithLegIds: [...draft.ambiguousWith].map(idOf).sort(),
     };
     const user = matches.get(i);
-    return user ? mergeUserLeg(user, linked) : linked;
+    return user ? mergeUserLeg(user, linked, draft.doubts) : linked;
   });
   const matched = new Set([...matches.values()].map((l) => l.id));
   const current = new Set(ids);
