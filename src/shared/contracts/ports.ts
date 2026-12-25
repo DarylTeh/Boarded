@@ -77,6 +77,8 @@ export interface FlightHistoryService {
   updateLeg(legId: string, draft: LegDraft): Promise<HistorySnapshot>;
   deleteLeg(legId: string): Promise<HistorySnapshot>;
   restoreLeg(legId: string): Promise<HistorySnapshot>;
+  /** Dismisses the leg's current warnings. Missing fields still need filling in. */
+  markReviewed(legId: string): Promise<HistorySnapshot>;
 }
 
 export interface RenderService {

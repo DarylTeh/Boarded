@@ -11,9 +11,10 @@ interface Props {
   airports: AirportDirectory;
   editor: LegEditorState;
   onDelete: (leg: FlightLeg) => void;
+  onReviewed: (leg: FlightLeg) => void;
 }
 
-export function HistoryList({ items, airports, editor, onDelete }: Props) {
+export function HistoryList({ items, airports, editor, onDelete, onReviewed }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const { rows, totalSize, measure } = useListVirtualizer({
     count: items.length,
@@ -57,6 +58,7 @@ export function HistoryList({ items, airports, editor, onDelete }: Props) {
                   airports={airports}
                   onEdit={editor.open}
                   onDelete={onDelete}
+                  onReviewed={onReviewed}
                 />
               )}
             </div>

@@ -1,4 +1,4 @@
-import { Pencil, Plane, Trash2, TriangleAlert } from 'lucide-react';
+import { Check, Pencil, Plane, Trash2, TriangleAlert } from 'lucide-react';
 import { memo } from 'react';
 import type {
   AirportDirectory,
@@ -34,7 +34,8 @@ function warnings(leg: FlightLeg, airports: AirportDirectory): string[] {
   for (const code of [leg.departureAirport, leg.arrivalAirport])
     if (code && !airports.find(code)) list.push(`Unknown airport ${code}, left out of the video`);
   if (leg.ambiguousWithLegIds.length) list.push('Possible duplicate of another flight');
-  if (leg.needsReview && !list.length) list.push('Please check these details');
+  if (leg.needsReview && !list.length)
+    list.push('An email may report a change or a conflict. Please check this flight');
   return list;
 }
 
@@ -66,12 +67,18 @@ interface Props {
   airports: AirportDirectory;
   onEdit: (leg: FlightLeg) => void;
   onDelete: (leg: FlightLeg) => void;
+  onReviewed: (leg: FlightLeg) => void;
 }
 
-export const LegRow = memo(function LegRow({ leg, airports, onEdit, onDelete }: Props) {
+export const LegRow = memo(function LegRow({ leg, airports, onEdit, onDelete, onReviewed }: Props) {
   const status = STATUS[leg.status];
   const notes = warnings(leg, airports);
   const saving = leg.id.startsWith(PENDING_PREFIX);
+  // Missing fields and unknown airports are fixed by editing, not by marking the flight reviewed.
+  const reviewable =
+    leg.needsReview &&
+    !leg.missingFields.length &&
+    [leg.departureAirport, leg.arrivalAirport].every((code) => code && airports.find(code));
   const name = `${leg.flightNumber ?? 'flight without number'} ${leg.departureAirport ?? '???'} to ${
     leg.arrivalAirport ?? '???'
   }`;
@@ -102,6 +109,17 @@ export const LegRow = memo(function LegRow({ leg, airports, onEdit, onDelete }: 
         <Stop code={leg.arrivalAirport} time={leg.arrivalTime} airports={airports} end />
       </div>
       <div className="ml-auto flex">
+        {reviewable && (
+          <IconButton
+            label={`Mark ${name} as reviewed`}
+            tip="Reviewed"
+            side="left"
+            disabled={saving}
+            onClick={() => onReviewed(leg)}
+          >
+            <Check size={18} />
+          </IconButton>
+        )}
         <IconButton
           label={`Edit ${name}`}
           tip="Edit"

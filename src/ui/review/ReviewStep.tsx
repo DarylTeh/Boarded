@@ -103,7 +103,13 @@ export function ReviewStep({ history, airports, editor }: Props) {
       </p>
       {editorHidden && <LegEditor editor={editor} />}
       {items.length ? (
-        <HistoryList items={items} airports={airports} editor={editor} onDelete={history.remove} />
+        <HistoryList
+          items={items}
+          airports={airports}
+          editor={editor}
+          onDelete={history.remove}
+          onReviewed={history.review}
+        />
       ) : (
         <p className="card m-0 p-8 text-center text-muted">
           {legs.length

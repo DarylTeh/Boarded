@@ -26,6 +26,7 @@ export function serializeHistory(inner: IngestingHistory): IngestingHistory {
     updateLeg: (id, d) => queued(() => inner.updateLeg(id, d)),
     deleteLeg: (id) => queued(() => inner.deleteLeg(id)),
     restoreLeg: (id) => queued(() => inner.restoreLeg(id)),
+    markReviewed: (id) => queued(() => inner.markReviewed(id)),
     ingest: (f) => queued(() => inner.ingest(f)),
   };
 }

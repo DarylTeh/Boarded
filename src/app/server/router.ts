@@ -76,6 +76,7 @@ export function createRouter({ inbox, history, renders, airports }: ServerDeps) 
     ],
     ['DELETE', /^\/api\/legs\/([\w-]+)$/, json((_r, id) => history.deleteLeg(id))],
     ['POST', /^\/api\/legs\/([\w-]+)\/restore$/, json((_r, id) => history.restoreLeg(id))],
+    ['POST', /^\/api\/legs\/([\w-]+)\/reviewed$/, json((_r, id) => history.markReviewed(id))],
     [
       'POST',
       /^\/api\/renders$/,

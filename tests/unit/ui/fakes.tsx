@@ -68,6 +68,7 @@ export function leg(id: string, over: Partial<FlightLeg> = {}): FlightLeg {
     statusHistory: [],
     replacesLegId: null,
     replacedByLegId: null,
+    reviewedMessageIds: [],
     ambiguousWithLegIds: [],
     userEdited: false,
     deletedAt: null,
@@ -113,6 +114,7 @@ export function fakeHistory(initial: FlightLeg[]) {
     updateLeg: vi.fn((id: string, draft: LegDraft) => edit(id, draft)),
     deleteLeg: vi.fn((id: string) => edit(id, { deletedAt: '2026-01-01T00:00:00Z' })),
     restoreLeg: vi.fn((id: string) => edit(id, { deletedAt: null })),
+    markReviewed: vi.fn((id: string) => edit(id, { needsReview: false })),
   } satisfies FlightHistoryService;
 }
 

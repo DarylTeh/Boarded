@@ -49,6 +49,7 @@ export const addPatch =
           statusHistory: [],
           replacesLegId: null,
           replacedByLegId: null,
+          reviewedMessageIds: [],
           ambiguousWithLegIds: [],
           userEdited: true,
           deletedAt: null,

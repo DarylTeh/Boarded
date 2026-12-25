@@ -93,6 +93,8 @@ export const FlightLegSchema = z
     replacedByLegId: IdSchema.nullable(),
     ambiguousWithLegIds: z.array(IdSchema),
     userEdited: z.boolean(),
+    /** Emails whose doubts the user has checked. A newer doubtful email flags the leg again. */
+    reviewedMessageIds: z.array(IdSchema).default([]),
     deletedAt: InstantSchema.nullable(),
   })
   .refine(reviewRule, reviewMessage);

@@ -1,6 +1,8 @@
-# Open defect: flight status is read wrongly from some email wording
+# Fixed defect: flight status is read wrongly from some email wording
 
-Status: **open, release blocker.** Stopped under the three-edit rule on 2026-12-25.
+Status: **fixed** with the approach below, approved on 2026-12-25 after stopping under the
+three-edit rule. Regression tests: `tests/unit/etl/status-defects.test.ts`. Free-text reading is
+still incomplete by nature; real airline emails have not been tested.
 
 ## Effect
 - B1: policy footers can cancel a confirmed flight with no review flag. It then leaves the video and KM total.

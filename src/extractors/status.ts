@@ -1,13 +1,13 @@
 /**
- * Status wording is classified to fail safe: a change is applied only when the sentence plainly
- * asserts it. Any other mention of a status word that is not clearly boilerplate is "uncertain",
- * which flags the flight for review and leaves its status alone.
+ * Status wording fails safe. Only the explicit forms in status-forms.ts change a status. Any other
+ * mention of a status that is not clearly boilerplate is "uncertain": it flags the flight for
+ * review and leaves its status alone.
  */
-import type { FlightStatus } from '../shared/contracts';
 import { findDate } from './datetime';
+import { assertionIn, type NoticeStatus } from './status-forms';
 import { flightNumbersIn } from './values';
 
-export type NoticeStatus = Extract<FlightStatus, 'confirmed' | 'delayed' | 'cancelled' | 'changed'>;
+export type { NoticeStatus };
 
 export interface StatusNotice {
   status: NoticeStatus;
@@ -22,51 +22,31 @@ export interface StatusNotice {
 
 /** Product names and generic plurals that contain status words without reporting a status. */
 const NOUN_BOILERPLATE =
-  /\b(free cancell?ation|(cancell?ation|delay)s? (policy|policies|insurance|protection|fees?|charges?|cover|terms|waiver)|delays|cancell?ations)\b/gi;
+  /\b(free cancell?ation|(cancell?ation|delay|change)s? (policy|policies|insurance|protection|fees?|charges?|cover|terms|waiver)|delays|cancell?ations)\b/gi;
 
+/** Conditions and general rules: these describe what would happen, not what did. */
 const HARD_CONDITION =
-  /\b(if|in case|in the event|unless|whether|should (your|the|a|this|any|you))\b/i;
+  /\b(if|in case|in the event|unless|whether|should (your|the|a|this|any|you))\b|^(where|once|when)\b|\b(any|a) (flight|booking|ticket) (that|which)\b|\bany (flight|booking|ticket)s?\b/i;
 /** "may" is matched in lower case only, so that dates in May are not read as hedging. */
 const SOFT_CONDITION = /\b([Ww]hen|[Mm]ight|may|[Cc]ould|[Ww]ould)\b/;
 const GENERIC = /\b(can|policy|policies|terms|insurance|protection)\b/i;
+const POLICY = /\b(policy|policies|terms|insurance|protection)\b/i;
 const ABOUT_THIS_BOOKING = /\byour (flight|booking)\b[^,.]{0,20}\b(has|is|was)\b/i;
+/** Self-service instructions, not news. */
+const OPTION =
+  /^\W*(to|how to) (make (a )?)?(change|cancel)|\byou (can|may|could) (still )?(make (a )?)?(change|cancel)/i;
 
-/** Words allowed between an auxiliary and its participle. Negations are deliberately absent. */
-const ADVERBS =
-  '(?:\\s+(?:now|also|been|just|since|officially|(?!likely|possibly|only\\b)\\w+ly))*';
-const AUXILIARY = `(?:\\b(?:has|have|is|was|are|were)|['’](?:s|ve))${ADVERBS}\\s+`;
-const OPENING =
-  '^\\W*(?:(?:important|urgent|notice|update|alert)\\W+)?(?:your )?(?:flight |booking )?(?:status\\W+)?';
-const FLIGHT_REF =
-  '\\b(?:flight|(?:[A-Z][A-Z0-9]|[0-9][A-Z])\\s?\\d{1,4})(?:\\s*\\([^)]*\\))?[\\s:–-]*';
-
-const asserts = (words: string) =>
-  [AUXILIARY, OPENING, FLIGHT_REF].map((lead) => `${lead}(?:${words})\\b`).join('|');
-
-const RULES: { status: NoticeStatus; signal: RegExp; assertion: RegExp }[] = [
-  {
-    status: 'cancelled',
-    signal:
-      /\b(cancell?(ed|ation)|cancell?ing|had to cancel|will not operate|no longer operating)\b/i,
-    assertion: new RegExp(
-      `${asserts('cancell?ed')}|\\bcancell?ation (notice|confirmation|of (your |the )?(flight|booking))\\b|\\bnotice of cancell?ation\\b`,
-      'i',
-    ),
-  },
-  {
-    status: 'changed',
-    signal:
-      /\b(rebooked|rescheduled|retimed|schedule change|new flight|(itinerary|schedule) (change|update)d?|(has|have) been (\w+ly )?(changed|replaced|moved)|(has|have) (\w+ly )?changed)\b/i,
-    assertion: new RegExp(
-      `${asserts('rebooked|rescheduled|retimed|changed|replaced|moved')}|\\b(schedule change|new flight|itinerary (change|update))`,
-      'i',
-    ),
-  },
-  {
-    status: 'delayed',
-    signal: /\b(delay(ed)?|postponed|running late|pushed back|new departure time)\b/i,
-    assertion: new RegExp(`${asserts('delayed|postponed|delay')}|\\bnew departure time\\b`, 'i'),
-  },
+/** Deliberately broad: a hit that is not an explicit form only ever raises a review flag. */
+const SIGNALS: [NoticeStatus, RegExp][] = [
+  [
+    'cancelled',
+    /\b(cancell?(ed|ation)|cancell?ing|(need|needs|had|have|has|forced|going|decided) to cancel|cancel(s|led)? (your|this|the) (flight|booking)|(will not|won['’]t|not) (be )?operat(e|ing)|no longer operating|called off)\b/i,
+  ],
+  [
+    'changed',
+    /\b(rebooked|rescheduled|retimed|new flight|(schedule|itinerary|flight) (change|update)d?|change[sd]? (to|in) (your|the) (flight|booking|itinerary|schedule|departure)|((has|have)( been)?|['’](s|ve)( been)?) (\w+ly )?(changed|replaced|moved)|(changed|moved) your (flight|booking|departure))\b/i,
+  ],
+  ['delayed', /\b(delay(ed)?|postponed|running late|pushed back|new departure time)\b/i],
 ];
 
 export const PRECEDENCE: NoticeStatus[] = ['cancelled', 'changed', 'delayed'];
@@ -79,40 +59,43 @@ export const sentencesOf = (text: string): string[] =>
     .map((s) => s.trim())
     .filter(Boolean);
 
-type Verdict = 'certain' | 'uncertain' | 'boilerplate';
-
-const POLICY = /\b(policy|policies|terms|insurance|protection)\b/i;
-
-function judge(text: string, assertion: RegExpExecArray | null, at: number): Verdict {
-  const lead = text.slice(0, at);
-  if (HARD_CONDITION.test(lead.split(/[,;:]/).at(-1) ?? '')) return 'boilerplate';
-  const specific = flightNumbersIn(text).length > 0 || ABOUT_THIS_BOOKING.test(text);
-  if (!specific && POLICY.test(text)) return 'boilerplate';
-  // A condition in an earlier clause may or may not govern these words.
-  if (HARD_CONDITION.test(lead)) return 'uncertain';
-  if (assertion) {
-    return SOFT_CONDITION.test(lead) || text.endsWith('?') ? 'uncertain' : 'certain';
-  }
-  const hedged = [HARD_CONDITION, SOFT_CONDITION, GENERIC].some((p) => p.test(text));
-  return !hedged || specific ? 'uncertain' : 'boilerplate';
-}
-
-export function classify(sentence: string): { status: NoticeStatus; certain: boolean } | null {
-  const text = sentence.replace(NOUN_BOILERPLATE, ' ').trim();
-  let doubtful: NoticeStatus | null = null;
-  for (const { status, signal, assertion } of RULES) {
-    const found = signal.exec(text);
-    if (!found) continue;
-    const asserted = assertion.exec(text);
-    const verdict = judge(text, asserted, (asserted ?? found).index);
-    if (verdict === 'certain') return { status, certain: true };
-    if (verdict === 'uncertain') doubtful ??= status;
-  }
-  return doubtful ? { status: doubtful, certain: false } : null;
+export interface Verdict {
+  status: NoticeStatus;
+  certain: boolean;
+  wholeBooking: boolean;
 }
 
 const WHOLE = /\b(booking|reservation|itinerary|trip|all (of )?(your )?flights)\b/i;
 const PART = /\b(return|outbound|inbound|connecting|one of|segment|leg|first|second)\b/i;
+
+/** A status word that is not an explicit statement: news worth checking, or boilerplate? */
+function isBoilerplate(text: string, at: number): boolean {
+  const clause = text.slice(0, at).split(/[,;:]/).at(-1)?.trim() ?? '';
+  if (HARD_CONDITION.test(clause) || OPTION.test(text)) return true;
+  const specific = flightNumbersIn(text).length > 0 || ABOUT_THIS_BOOKING.test(text);
+  if (specific) return false;
+  if (POLICY.test(text)) return true;
+  if (HARD_CONDITION.test(text.slice(0, at))) return false;
+  return [HARD_CONDITION, SOFT_CONDITION, GENERIC].some((p) => p.test(text));
+}
+
+export function classify(sentence: string): Verdict | null {
+  const text = sentence.replace(NOUN_BOILERPLATE, ' ').trim();
+  const stated = assertionIn(text);
+  if (stated) {
+    const hedged =
+      HARD_CONDITION.test(stated.rest) || SOFT_CONDITION.test(stated.rest) || text.endsWith('?');
+    if (!hedged) {
+      return { status: stated.status, certain: true, wholeBooking: stated.wholeBooking };
+    }
+  }
+  for (const [status, signal] of SIGNALS) {
+    const found = signal.exec(text);
+    if (!found || isBoilerplate(text, found.index)) continue;
+    return { status, certain: false, wholeBooking: WHOLE.test(text) && !PART.test(text) };
+  }
+  return null;
+}
 
 function dateAfterOn(sentence: string): string | null {
   const after = /\bon\s+(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?(.{6,20})/i.exec(sentence);
@@ -124,12 +107,7 @@ export function readNotices(subject: string, body: string): StatusNotice[] {
   return [plainSubject, ...sentencesOf(body)].flatMap((sentence) => {
     const verdict = classify(sentence);
     if (!verdict) return [];
-    return {
-      ...verdict,
-      flights: flightNumbersIn(sentence),
-      date: dateAfterOn(sentence),
-      wholeBooking: WHOLE.test(sentence) && !PART.test(sentence),
-    };
+    return { ...verdict, flights: flightNumbersIn(sentence), date: dateAfterOn(sentence) };
   });
 }
 

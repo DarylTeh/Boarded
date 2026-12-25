@@ -74,6 +74,7 @@ function manualLeg(draft: LegDraft, airports: AirportDirectory, existing: Flight
     statusHistory: [],
     replacesLegId: null,
     replacedByLegId: null,
+    reviewedMessageIds: [],
     deletedAt: null,
   };
 }
@@ -151,5 +152,12 @@ export function createFlightHistoryService(options: FlightHistoryOptions): Inges
     updateLeg: (legId, draft) => change(legId, (leg) => edited(leg, draft)),
     deleteLeg: (legId) => change(legId, (leg) => ({ ...leg, deletedAt: now().toISOString() })),
     restoreLeg: (legId) => change(legId, (leg) => ({ ...leg, deletedAt: null })),
+    markReviewed: (legId) =>
+      change(legId, (leg) => ({
+        ...leg,
+        reviewedMessageIds: [
+          ...new Set([...leg.reviewedMessageIds, ...leg.sourceMessageIds]),
+        ].sort(),
+      })),
   };
 }

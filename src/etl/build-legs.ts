@@ -54,7 +54,28 @@ function toLeg(draft: Draft, id: string, airports: AirportDirectory): FlightLeg 
     replacedByLegId: null,
     ambiguousWithLegIds: [],
     userEdited: false,
+    reviewedMessageIds: [],
     deletedAt: null,
+  };
+}
+
+/**
+ * A reviewed leg stays quiet until an email the user has not seen joins it. Missing fields and
+ * unknown airports are facts about the record, so reviewing cannot dismiss them.
+ */
+function applyReview(
+  leg: FlightLeg,
+  reviewed: string[] | undefined,
+  airports: AirportDirectory,
+): FlightLeg {
+  if (!reviewed?.length) return leg;
+  const seen = leg.sourceMessageIds.every((m) => reviewed.includes(m));
+  const incomplete = leg.missingFields.length > 0 || hasUnknownAirport(leg, airports);
+  return {
+    ...leg,
+    reviewedMessageIds: reviewed,
+    needsReview: seen ? incomplete : leg.needsReview,
+    ambiguousWithLegIds: seen ? [] : leg.ambiguousWithLegIds,
   };
 }
 
@@ -85,6 +106,7 @@ export function buildLegs(
   const ids = computed.map((leg, i) => matches.get(i)?.id ?? leg.id);
   const idByDraft = new Map(drafts.map((d, i) => [d, ids[i] ?? '']));
   const idOf = (draft: Draft) => idByDraft.get(draft) ?? '';
+  const reviewed = new Map(existing.map((l) => [l.id, l.reviewedMessageIds]));
   const legs = drafts.map((draft, i) => {
     const linked: FlightLeg = {
       ...toLeg(draft, idOf(draft), airports),
@@ -93,7 +115,8 @@ export function buildLegs(
       ambiguousWithLegIds: [...draft.ambiguousWith].map(idOf).sort(),
     };
     const user = matches.get(i);
-    return user ? mergeUserLeg(user, linked, draft.doubts) : linked;
+    const merged = user ? mergeUserLeg(user, linked, draft.doubts) : linked;
+    return applyReview(merged, reviewed.get(merged.id), airports);
   });
   const matched = new Set([...matches.values()].map((l) => l.id));
   const current = new Set(ids);

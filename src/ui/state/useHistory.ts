@@ -149,6 +149,19 @@ export function useHistory(history: FlightHistoryService, bus: ToastBus) {
     [history, run, pushUndo],
   );
 
+  const review = useCallback(
+    (leg: FlightLeg) =>
+      run(
+        (s) => ({
+          ...s,
+          legs: s.legs.map((l) => (l.id === leg.id ? { ...l, needsReview: false } : l)),
+        }),
+        () => history.markReviewed(leg.id),
+        {},
+      ),
+    [history, run],
+  );
+
   const undo = useCallback(() => {
     const entry = undoRef.current.at(-1);
     if (!entry) return;
@@ -172,6 +185,7 @@ export function useHistory(history: FlightHistoryService, bus: ToastBus) {
     add,
     update,
     remove,
+    review,
     undo,
   };
 }

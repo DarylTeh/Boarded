@@ -40,8 +40,8 @@ Disconnecting deletes stored credentials but keeps imported flights and the valu
 It does not revoke the grant at Google: do that in your Google account.
 
 ## Known limitations
-- **Open defect:** cancellation, delay and change wording can be misread. See
-  [docs/status-detection-defect.md](docs/status-detection-defect.md). Check flight statuses by hand.
+- Cancellations, delays and changes apply only on explicit English wording. Other mentions flag the
+  flight for review, and unfamiliar wording can be missed altogether: check statuses before exporting.
 - Not tested against a live Gmail or IMAP account, or real airline emails.
 - English-language, text and HTML emails only; no PDF or calendar attachments.
 - IMAP searches the inbox folder only.

@@ -27,6 +27,8 @@ are the source; types are inferred. Frozen by contracts.lock.
 - Distances are approximate great-circle (direct flight) distances, not flown distances.
 - A user-edited leg is never overwritten by a later sync.
 - Newer email wins on status; every change is appended to statusHistory.
+- Only the explicit forms in extractors/status-forms.ts change a status. Other status wording only
+  sets needsReview. "Mark reviewed" clears it until an unseen email joins the leg.
 
 ## Events
 InboxService emits ScanProgressEvent; the server streams it (SSE); the UI subscribes and maps it to

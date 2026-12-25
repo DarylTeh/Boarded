@@ -64,7 +64,10 @@ function bookingNotice(facts: MessageFacts, sender: string | null): ExtractedFli
   if (!facts.bookingReference && !(sender && general.some((n) => n.certain))) return null;
   const about = { ...facts, notices: general, ruleId: `${sender ?? 'generic'}.booking-notice` };
   const flight = buildFlight({}, 'booking', about, null);
-  if (!general.some((n) => n.wholeBooking)) flight.originalValues['scope'] = 'partial';
+  const plain = general.filter((n) => n.certain);
+  if (!(plain.length ? plain : general).some((n) => n.wholeBooking)) {
+    flight.originalValues['scope'] = 'partial';
+  }
   return flight;
 }
 

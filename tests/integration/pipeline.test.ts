@@ -103,6 +103,14 @@ describe('full mock pipeline', () => {
     expect(has(await api<HistorySnapshot>(`/api/legs/${leg.id}/restore`, 'POST', {}))).toBe(true);
   });
 
+  it('marks a leg reviewed over HTTP without dismissing missing details', async () => {
+    const partial = (s: HistorySnapshot) => s.legs.find((l) => l.missingFields.length > 0);
+    const leg = partial(await api<HistorySnapshot>('/api/history'));
+    if (!leg) throw new Error('no partial leg');
+    const after = await api<HistorySnapshot>(`/api/legs/${leg.id}/reviewed`, 'POST', {});
+    expect(partial(after)?.needsReview).toBe(true);
+  });
+
   it('rejects cross-site and form-encoded requests', async () => {
     const cross = await fetch(`${base}/api/history`, {
       headers: { origin: 'https://evil.example' },
