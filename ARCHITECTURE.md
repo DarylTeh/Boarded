@@ -29,8 +29,8 @@ are the source; types are inferred. Frozen by contracts.lock.
 - Newer email wins on status; every change is appended to statusHistory.
 
 ## Events
-InboxService emits ScanProgressEvent; the server streams it (SSE); src/app maps it to ToastEvent on
-the Toast Bus. Events carry IDs and counts only.
+InboxService emits ScanProgressEvent; the server streams it (SSE); the UI subscribes and maps it to
+ToastEvent on its Toast Bus. Events carry IDs and counts only.
 
 ## Persistence
 node:sqlite behind PersistenceRepository, data in BOARDED_DATA_DIR. Deletes are soft (deletedAt) for
