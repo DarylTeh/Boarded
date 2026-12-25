@@ -102,6 +102,39 @@ describe('connection states', () => {
     expect(shown.map((t) => [t.dataset.taskId, t.dataset.kind])).toEqual([['scan-9', 'error']]);
   });
 
+  it('dismisses the scan toast when the account is disconnected mid-scan', async () => {
+    const { inbox } = setup({ accounts: [account()] });
+    await screen.findByTestId('account-row');
+    const scan = { accountId: 'acc-1', taskId: 'scan-1' };
+    act(() => inbox.events.emit({ type: 'scan.started', ...scan }));
+    expect(screen.getByText('Scanning inbox')).toBeTruthy();
+    act(() => inbox.events.emit({ type: 'account.disconnected', accountId: 'acc-1' }));
+    expect(screen.queryByText('Scanning inbox')).toBeNull();
+    expect(screen.queryByText('Scanning for flights')).toBeNull();
+  });
+
+  it('says imported flights are kept before disconnecting', async () => {
+    setup({ accounts: [account()] });
+    await screen.findByTestId('account-row');
+    click('Disconnect demo@example.com');
+    expect(screen.getByText(/Flights already imported are kept/)).toBeTruthy();
+  });
+
+  it('reloads history after a failed scan', async () => {
+    const { inbox, history } = setup({ accounts: [account()] });
+    await screen.findByTestId('account-row');
+    const loads = history.snapshot.mock.calls.length;
+    act(() =>
+      inbox.events.emit({
+        type: 'scan.failed',
+        accountId: 'acc-1',
+        taskId: 'scan-1',
+        error: { code: 'NETWORK', message: 'Lost', retryable: true, module: 'app' },
+      }),
+    );
+    await waitFor(() => expect(history.snapshot.mock.calls.length).toBeGreaterThan(loads));
+  });
+
   it('validates IMAP, sends the request and clears the password', async () => {
     const { inbox } = setup();
     click('Connect IMAP inbox');

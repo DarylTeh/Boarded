@@ -9,14 +9,17 @@ function TripRow({ trip, airports, settings }: RowProps) {
   const destination = trip.destination ? airports.find(trip.destination) : null;
   const route = `${trip.origin ?? '???'} to ${trip.destination ?? '???'}`;
   const date = trip.startDate ?? 'Date unknown';
-  const legs = trip.legIds.length;
+  const flown = settings.flownCounts.get(trip.id) ?? 0;
   return (
-    <label className="card flex min-h-14 items-center gap-3 px-4 py-2">
+    <label
+      className={`card flex min-h-14 items-center gap-3 px-4 py-2 ${flown ? '' : 'border-dashed'}`}
+    >
       <input
         type="checkbox"
         className="h-5 w-5 flex-none accent-cyan"
         aria-label={`Include trip ${route}, ${date}`}
-        checked={!settings.excluded.has(trip.id)}
+        disabled={!flown}
+        checked={flown > 0 && !settings.excluded.has(trip.id)}
         onChange={(e) => settings.setSelected([trip.id], e.target.checked)}
       />
       <span className="min-w-0 flex-1">
@@ -26,14 +29,19 @@ function TripRow({ trip, airports, settings }: RowProps) {
           <Flag airport={destination} />
         </span>
         <span className="block truncate text-xs text-muted">
-          {date} · {legs} {legs === 1 ? 'flight' : 'flights'}
+          {date} ·{' '}
+          {flown
+            ? `${flown} ${flown === 1 ? 'flight' : 'flights'}`
+            : 'Cancelled or replaced, not in the video'}
           {trip.needsReview && <span className="text-warning"> · needs review</span>}
         </span>
       </span>
-      <span className="text-right text-xs text-muted">
-        {trip.distanceIncomplete ? 'at least ' : ''}
-        {Math.round(trip.totalDistanceKm).toLocaleString('en-US')} km
-      </span>
+      {flown > 0 && (
+        <span className="text-right text-xs text-muted">
+          {trip.distanceIncomplete ? 'at least ' : ''}
+          {Math.round(trip.totalDistanceKm).toLocaleString('en-US')} km
+        </span>
+      )}
     </label>
   );
 }
