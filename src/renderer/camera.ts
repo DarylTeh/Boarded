@@ -21,6 +21,19 @@ const clampLatitude = (direction: Vector3): Vector3 => {
   return new Vector3(v.x * scale, Math.sign(v.y) * limit, scale ? v.z * scale : 0.53).normalize();
 };
 
+/** Above this many legs per journey frame, chasing single flights would only jitter. */
+const DENSE_LEGS_PER_FRAME = 0.5;
+
+const isDense = (timeline: Timeline): boolean =>
+  timeline.legs.length > (timeline.journeyEnd - timeline.introFrames) * DENSE_LEGS_PER_FRAME;
+
+/** A slow orbit that arrives on the overview as the journey ends. */
+function orbit(timeline: Timeline, frame: number, fps: number): CameraPose {
+  const angle = (Math.min(0, frame - timeline.journeyEnd) / fps) * 0.12;
+  const axis = new Vector3(0, 1, 0);
+  return { direction: timeline.overview.clone().applyAxisAngle(axis, angle), distance: 5 };
+}
+
 function followTarget(timeline: Timeline, frame: number): CameraPose {
   const leg = timeline.legs[activeLegIndex(timeline, frame)];
   if (!leg) throw new Error('followTarget needs at least one leg');
@@ -48,23 +61,18 @@ function smoothedFollow(timeline: Timeline, frame: number, fps: number): CameraP
   return { direction: direction.normalize(), distance: distance / weightSum };
 }
 
-function overviewDirection(timeline: Timeline): Vector3 {
-  const sum = new Vector3();
-  for (const { arc } of timeline.legs) sum.add(arc.start).add(arcGround(arc, 1));
-  if (sum.lengthSq() < 0.04) return (timeline.legs[0]?.arc.start ?? new Vector3(0, 0, 1)).clone();
-  return sum.normalize();
-}
-
 export function cameraPose(timeline: Timeline, frame: number, fps: number): CameraPose {
   if (timeline.legs.length === 0) {
     const drift = latLonToVector({ latitude: 18, longitude: 60 + (frame / fps) * 7 });
     return { direction: drift, distance: OVERVIEW_DISTANCE };
   }
-  const follow = smoothedFollow(timeline, frame, fps);
+  const follow = isDense(timeline)
+    ? orbit(timeline, frame, fps)
+    : smoothedFollow(timeline, frame, fps);
   const intro = 1 - smoothstep(frame / (timeline.introFrames * 1.5));
   const outro = smoothstep((frame - timeline.journeyEnd + fps * 0.2) / (fps * 1.8));
-  const direction = follow.direction.lerp(overviewDirection(timeline), outro);
-  if (direction.lengthSq() < 1e-6) direction.copy(overviewDirection(timeline));
+  const direction = follow.direction.lerp(timeline.overview, outro);
+  if (direction.lengthSq() < 1e-6) direction.copy(timeline.overview);
   const distance = follow.distance + (OVERVIEW_DISTANCE - follow.distance) * outro;
   return { direction: clampLatitude(direction), distance: distance + intro * 1.4 };
 }

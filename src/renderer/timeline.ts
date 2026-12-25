@@ -1,5 +1,7 @@
+import { Vector3 } from 'three';
 import type { RendererInput, VideoConfig } from '../shared/contracts';
-import { createArc, type Arc } from './geometry';
+import { arcGround, createArc, type Arc } from './geometry';
+import { planRoutes, type RoutePlan } from './routes';
 
 /** Shared by the preview, the bundle entry and the Node exporter. */
 export const COMPOSITION_ID = 'TravelWrapped';
@@ -20,6 +22,10 @@ export interface Timeline {
   introFrames: number;
   journeyEnd: number;
   legs: ScheduledLeg[];
+  /** Precomputed once so that no per-frame work grows with the number of legs. */
+  kmBefore: number[];
+  overview: Vector3;
+  plan: RoutePlan;
 }
 
 /** Share of a leg's slot spent flying; the rest is a pause on arrival. */
@@ -40,7 +46,16 @@ export function createTimeline(input: RendererInput): Timeline {
     const end = i === arcs.length - 1 ? journeyEnd : cursor;
     return { arc, distanceKm: input.legs[i]?.distanceKm ?? 0, start, end };
   });
-  return { frames, introFrames, journeyEnd, legs };
+  const kmBefore = [0];
+  const ends = new Vector3();
+  for (const [i, leg] of legs.entries()) {
+    kmBefore.push((kmBefore[i] as number) + leg.distanceKm);
+    ends.add(leg.arc.start).add(arcGround(leg.arc, 1));
+  }
+  const first = legs[0]?.arc.start ?? new Vector3(0, 0, 1);
+  const overview = ends.lengthSq() < 0.04 ? first.clone() : ends.normalize();
+  const plan = planRoutes(input);
+  return { frames, introFrames, journeyEnd, legs, kmBefore, overview, plan };
 }
 
 export const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
@@ -56,17 +71,22 @@ export const legProgress = (leg: ScheduledLeg, frame: number): number =>
 
 /** Index of the leg whose slot contains the frame; clamped to the first and last. */
 export function activeLegIndex(timeline: Timeline, frame: number): number {
-  const index = timeline.legs.findIndex((leg) => frame < leg.end);
-  return index === -1 ? timeline.legs.length - 1 : index;
+  let low = 0;
+  let high = timeline.legs.length - 1;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (frame < (timeline.legs[middle] as ScheduledLeg).end) high = middle;
+    else low = middle + 1;
+  }
+  return timeline.legs.length ? low : -1;
 }
 
 /** Kilometres shown by the counter. Ends exactly on the input total. */
 export function kmAt(timeline: Timeline, totalDistanceKm: number, frame: number): number {
   if (timeline.legs.length === 0 || frame >= timeline.journeyEnd) return totalDistanceKm;
-  const flown = timeline.legs.reduce(
-    (sum, leg) => sum + leg.distanceKm * legProgress(leg, frame),
-    0,
-  );
+  const index = activeLegIndex(timeline, frame);
+  const leg = timeline.legs[index] as ScheduledLeg;
+  const flown = (timeline.kmBefore[index] as number) + leg.distanceKm * legProgress(leg, frame);
   return Math.min(flown, totalDistanceKm);
 }
 
