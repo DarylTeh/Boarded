@@ -8,7 +8,20 @@ interface Open {
   mailbox: Mailbox;
 }
 
-/** One lazily opened, read-only INBOX connection that reconnects after a failure. */
+/**
+ * Gmail archives mail out of INBOX, so where the server marks an "all mail" folder that is the
+ * one to search. Everywhere else INBOX is.
+ */
+async function mailboxPath(client: ImapClient): Promise<string> {
+  try {
+    const boxes = (await client.list?.()) ?? [];
+    return boxes.find((b) => b.specialUse === '\\All')?.path ?? 'INBOX';
+  } catch {
+    return 'INBOX';
+  }
+}
+
+/** One lazily opened, read-only mailbox connection that reconnects after a failure. */
 export class ImapSession {
   private opening: Promise<Open> | null = null;
   private closed = false;
@@ -25,7 +38,8 @@ export class ImapSession {
     client.on('error', () => undefined);
     try {
       await client.connect();
-      return { client, mailbox: await client.mailboxOpen('INBOX', { readOnly: true }) };
+      const path = await mailboxPath(client);
+      return { client, mailbox: await client.mailboxOpen(path, { readOnly: true }) };
     } catch (error) {
       client.close();
       throw error;
