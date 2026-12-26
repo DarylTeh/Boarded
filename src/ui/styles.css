@@ -122,6 +122,19 @@
   .input[aria-invalid='true'] {
     border-color: var(--color-danger);
   }
+  /* A text link that is still big enough to tap on a touch screen. */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  @media (width < 64rem) {
+    .link {
+      min-height: 2.5rem;
+    }
+  }
   .badge {
     display: inline-flex;
     align-items: center;

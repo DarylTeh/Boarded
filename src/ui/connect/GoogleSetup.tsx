@@ -66,12 +66,7 @@ export function GoogleSetup({ busy, onSave }: Props) {
         {STEPS.map((step) => (
           <li key={step.href}>
             {step.text}{' '}
-            <a
-              className="inline-flex items-center gap-1 text-accent underline"
-              href={step.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="link" href={step.href} target="_blank" rel="noopener noreferrer">
               {step.label}
               <ExternalLink size={12} aria-hidden="true" />
             </a>

@@ -30,7 +30,7 @@ export function HistoryList({ items, airports, editor, onDelete, onReviewed, onS
       role="region"
       aria-label="Flight history"
       tabIndex={0}
-      className="h-[max(24rem,calc(100vh-21rem))] overflow-y-auto"
+      className="h-[max(13rem,calc(100dvh-21rem))] overflow-y-auto"
     >
       <div className="relative w-full" style={{ height: totalSize }}>
         {rows.map((row) => {
