@@ -52,7 +52,7 @@ function AccountRow({ account, inbox }: { account: InboxAccount; inbox: InboxSta
   return (
     <li className="card flex flex-wrap items-center gap-2 p-4" data-testid="account-row">
       <div className="min-w-0 flex-1 basis-48">
-        <p className="m-0 truncate font-semibold">{email}</p>
+        <p className="m-0 font-semibold break-all">{email}</p>
         <p className="m-0 flex flex-wrap items-center gap-2 text-xs text-muted">
           {PROVIDER[account.provider]}
           <span className={`badge ${status.color}`}>{status.label}</span>

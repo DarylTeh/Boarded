@@ -57,7 +57,7 @@ function Stop({ code, time, airports, end }: StopProps) {
         <span className="font-mono text-xl font-bold tracking-wide">{code ?? '???'}</span>
       </div>
       <div className="truncate text-xs text-muted">{airport?.city ?? 'Unknown'}</div>
-      <div className="truncate font-mono text-xs">{clock(time)}</div>
+      <div className="font-mono text-xs">{clock(time)}</div>
     </div>
   );
 }
@@ -113,7 +113,7 @@ export const LegRow = memo(function LegRow({
         </span>
         <select
           aria-label={`Status of ${name}`}
-          className={`badge cursor-pointer bg-transparent ${status.color}`}
+          className={`badge cursor-pointer bg-transparent max-lg:min-h-10 max-lg:px-3 ${status.color}`}
           value={leg.status}
           disabled={saving}
           onChange={(e) => onStatus(leg, e.target.value ? (e.target.value as UserStatus) : null)}

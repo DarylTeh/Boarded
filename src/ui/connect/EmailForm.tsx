@@ -15,12 +15,7 @@ function Steps({ provider }: { provider: MailProvider }) {
         <li key={step.text}>
           {step.text}{' '}
           {step.link && (
-            <a
-              className="inline-flex items-center gap-1 text-accent underline"
-              href={step.link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="link" href={step.link.href} target="_blank" rel="noopener noreferrer">
               {step.link.label}
               <ExternalLink size={12} aria-hidden="true" />
             </a>

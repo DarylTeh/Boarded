@@ -8,8 +8,11 @@ interface Props {
 
 export function PreviewPanel({ input, PreviewComponent }: Props) {
   return (
-    <section aria-label="Video preview" className="mx-auto w-full max-w-80 lg:sticky lg:top-32">
-      <div className="card relative aspect-[9/16] overflow-hidden bg-ink">
+    <section
+      aria-label="Video preview"
+      className="mx-auto flex w-full max-w-80 justify-center md:sticky md:top-24"
+    >
+      <div className="card relative aspect-[9/16] h-[min(35.5rem,calc(100dvh-8rem))] max-w-full overflow-hidden bg-ink">
         {input.legs.length ? (
           <PreviewComponent input={input} />
         ) : (

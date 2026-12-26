@@ -72,7 +72,7 @@ export function TripList({
       data-testid="trip-scroll"
       role="group"
       aria-label="Trips"
-      className="h-96 overflow-y-auto"
+      className="h-[clamp(13rem,calc(100dvh-16rem),24rem)] overflow-y-auto"
     >
       <div className="relative w-full" style={{ height: totalSize }}>
         {rows.map((row) => {

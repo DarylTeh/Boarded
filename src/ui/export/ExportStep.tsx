@@ -19,7 +19,7 @@ export function ExportStep({ input, exporter, PreviewComponent }: Props) {
   const { durationSeconds, fps, width, height } = input.config;
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
       <div className="card flex flex-col gap-4 p-6">
         <h3 className="m-0 text-xl">Export your video</h3>
         <p className="m-0 text-muted">
