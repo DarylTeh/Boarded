@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { AdditiveBlending, DoubleSide, SphereGeometry, type PerspectiveCamera } from 'three';
+import { DoubleSide, SphereGeometry, type PerspectiveCamera } from 'three';
 import { useThree } from '@react-three/fiber';
-import type { RendererInput } from '../shared/contracts';
-import { arcPoint, arcTangent, latLonToVector, planeQuaternion, routeColor } from './geometry';
-import { planeGeometry } from './plane';
+import type { RendererInput, VideoTheme } from '../shared/contracts';
+import { routeColorOf } from '../shared/utils/video-theme';
+import { arcPoint, arcTangent, latLonToVector, planeQuaternion } from './geometry';
+import { vehicleGeometry } from './vehicles';
 import { activeLegIndex, legProgress, type Timeline } from './timeline';
 import { arcTubes, disposeTubes, FULL_DETAIL, LOW_DETAIL, TubeCache, type ArcTubes } from './tubes';
 
@@ -15,13 +16,7 @@ function ArcMeshes({ tubes, color, order }: { tubes: ArcTubes; color: string; or
   return (
     <>
       <mesh geometry={tubes.glow} renderOrder={order}>
-        <meshBasicMaterial
-          color={color}
-          transparent
-          opacity={0.2}
-          depthWrite={false}
-          blending={AdditiveBlending}
-        />
+        <meshBasicMaterial color={color} transparent opacity={0.14} depthWrite={false} />
       </mesh>
       <mesh geometry={tubes.core} renderOrder={order}>
         <meshBasicMaterial color={color} transparent depthWrite={false} />
@@ -31,7 +26,13 @@ function ArcMeshes({ tubes, color, order }: { tubes: ArcTubes; color: string; or
 }
 
 /** Routes already flown. Geometry is built once per airport pair and capped by the route plan. */
-export function FlownRoutes({ timeline, frame }: { timeline: Timeline; frame: number }) {
+interface FlownProps {
+  timeline: Timeline;
+  frame: number;
+  theme: VideoTheme;
+}
+
+export function FlownRoutes({ timeline, frame, theme }: FlownProps) {
   const { routes } = timeline.plan;
   const detailed = routes.length <= DETAILED_ROUTES;
   const built = useMemo(
@@ -44,7 +45,7 @@ export function FlownRoutes({ timeline, frame }: { timeline: Timeline; frame: nu
   return routes.map((route, i) => {
     const tubes = built[i];
     if (!tubes) return null;
-    const color = routeColor(route.firstLeg);
+    const color = routeColorOf(theme, route.firstLeg);
     return (
       <group key={route.key} visible={route.firstLeg < index}>
         {detailed ? (
@@ -84,10 +85,18 @@ export function ActiveRoute({
     }
     invalidate();
   }, [tubes, scheduled, frame, invalidate]);
-  return tubes ? <ArcMeshes tubes={tubes} color={routeColor(index)} order={1} /> : null;
+  return tubes ? (
+    <ArcMeshes tubes={tubes} color={routeColorOf(input.config.theme, index)} order={1} />
+  ) : null;
 }
 
-export function Stops({ timeline, frame }: { timeline: Timeline; frame: number }) {
+interface StopsProps {
+  timeline: Timeline;
+  frame: number;
+  color: string;
+}
+
+export function Stops({ timeline, frame, color }: StopsProps) {
   const geometry = useMemo(() => new SphereGeometry(1, 16, 12), []);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const index = activeLegIndex(timeline, frame);
@@ -101,27 +110,30 @@ export function Stops({ timeline, frame }: { timeline: Timeline; frame: number }
       scale={0.0085}
       visible={legIndex < index || (legIndex === index && (!arrival || landed))}
     >
-      <meshBasicMaterial color="#F4F7FC" />
+      <meshBasicMaterial color={color} />
     </mesh>
   ));
 }
 
-export function Plane({
-  timeline,
-  frame,
-  camera,
-}: {
+interface VehicleProps {
+  input: RendererInput;
   timeline: Timeline;
   frame: number;
   camera: Pick<PerspectiveCamera, 'position'>;
-}) {
-  const geometry = useMemo(() => planeGeometry(), []);
+}
+
+/** The icon travelling the current leg: its shape from the leg's mode, its colour from the theme. */
+export function Vehicle({ input, timeline, frame, camera }: VehicleProps) {
+  const index = activeLegIndex(timeline, frame);
+  const mode = input.legs[index]?.mode ?? 'plane';
+  const { theme } = input.config;
+  const geometry = useMemo(() => vehicleGeometry(mode), [mode]);
   useEffect(() => () => geometry.dispose(), [geometry]);
-  const leg = timeline.legs[activeLegIndex(timeline, frame)];
+  const leg = timeline.legs[index];
   if (!leg || frame >= timeline.journeyEnd) return null;
   const t = legProgress(leg, frame);
   const position = arcPoint(leg.arc, t);
-  // The far side of the globe hides the plane; depth testing is off to avoid clipping.
+  // The far side of the globe hides the icon; depth testing is off to avoid clipping.
   if (position.dot(camera.position) <= 0.9) return null;
   // Both parts are transparent so renderOrder, not the opaque pass, puts them on top.
   return (
@@ -132,15 +144,20 @@ export function Plane({
     >
       <mesh geometry={geometry} scale={1.3} renderOrder={10}>
         <meshBasicMaterial
-          color="#050B18"
+          color={theme.background}
           side={DoubleSide}
           depthTest={false}
           transparent
-          opacity={0.55}
+          opacity={0.9}
         />
       </mesh>
       <mesh geometry={geometry} renderOrder={11}>
-        <meshBasicMaterial color="#FFFFFF" side={DoubleSide} depthTest={false} transparent />
+        <meshBasicMaterial
+          color={theme.vehicles[mode]}
+          side={DoubleSide}
+          depthTest={false}
+          transparent
+        />
       </mesh>
     </group>
   );

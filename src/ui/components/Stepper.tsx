@@ -26,13 +26,13 @@ export function Stepper({ current, onSelect }: { current: StepId; onSelect: (s: 
               {i < index ? (
                 <Check size={16} className="text-green" aria-hidden="true" />
               ) : (
-                <Icon size={16} className={i === index ? 'text-cyan' : ''} aria-hidden="true" />
+                <Icon size={16} className={i === index ? 'text-accent' : ''} aria-hidden="true" />
               )}
               {label}
             </button>
             <div
               aria-hidden="true"
-              className={`h-1 rounded-full ${i <= index ? 'bg-linear-to-r from-cyan to-violet' : 'bg-line'}`}
+              className={`h-0.5 rounded-full ${i <= index ? 'bg-accent' : 'bg-line'}`}
             />
           </li>
         ))}

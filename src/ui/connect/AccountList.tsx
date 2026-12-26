@@ -8,14 +8,14 @@ const PROVIDER: Record<Provider, string> = { gmail: 'Gmail', imap: 'IMAP', mock:
 const STATUS: Record<InboxAccount['status'], { label: string; color: string }> = {
   connected: { label: 'Connected', color: 'text-green' },
   needs_auth: { label: 'Sign-in needed', color: 'text-warning' },
-  error: { label: 'Error', color: 'text-pink' },
+  error: { label: 'Error', color: 'text-danger' },
   disconnected: { label: 'Disconnected', color: 'text-muted' },
 };
 
 function ScanStatus({ scan, email }: { scan: ScanState; email: string }) {
   if (scan.status === 'failed')
     return (
-      <p role="alert" className="m-0 w-full text-sm text-pink">
+      <p role="alert" className="m-0 w-full text-sm text-danger">
         {scan.message}
       </p>
     );
@@ -30,10 +30,10 @@ function ScanStatus({ scan, email }: { scan: ScanState; email: string }) {
         aria-valuemin={0}
         aria-valuemax={total ?? undefined}
         aria-valuenow={total ? processed : undefined}
-        className="mb-1 h-1.5 overflow-hidden rounded-full bg-white/15"
+        className="mb-1 h-1.5 overflow-hidden rounded-full bg-ink/10"
       >
         <div
-          className={`h-full rounded-full bg-cyan ${total ? '' : 'w-1/3 animate-pulse'}`}
+          className={`h-full rounded-full bg-accent ${total ? '' : 'w-1/3 animate-pulse'}`}
           style={total ? { width: `${Math.min(100, (processed / total) * 100)}%` } : undefined}
         />
       </div>
@@ -66,7 +66,7 @@ function AccountRow({ account, inbox }: { account: InboxAccount; inbox: InboxSta
           <span className="text-sm">Disconnect this inbox? Flights already imported are kept.</span>
           <button
             type="button"
-            className="btn border-pink text-pink"
+            className="btn border-danger text-danger"
             autoFocus
             onClick={() => void inbox.disconnect(account.accountId)}
           >

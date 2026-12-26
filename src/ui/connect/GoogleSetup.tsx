@@ -56,7 +56,7 @@ export function GoogleSetup({ busy, onSave }: Props) {
       aria-label="Google sign-in setup"
       noValidate
       onSubmit={submit}
-      className="mt-4 border-t border-white/10 pt-4"
+      className="mt-4 border-t border-line pt-4"
     >
       <p className="m-0 mb-3 text-sm">
         One-time setup. Google only lets an app read Gmail once the app is registered with Google.
@@ -67,7 +67,7 @@ export function GoogleSetup({ busy, onSave }: Props) {
           <li key={step.href}>
             {step.text}{' '}
             <a
-              className="inline-flex items-center gap-1 text-cyan underline"
+              className="inline-flex items-center gap-1 text-accent underline"
               href={step.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -100,7 +100,7 @@ export function GoogleSetup({ busy, onSave }: Props) {
         </label>
       </div>
       {problem && (
-        <p role="alert" className="mt-3 mb-0 text-sm text-pink">
+        <p role="alert" className="mt-3 mb-0 text-sm text-danger">
           {problem}
         </p>
       )}

@@ -35,6 +35,10 @@ test('demo inbox to downloaded MP4', async ({ page }) => {
   await expect(page.getByRole('radio', { name: '15 s' })).toBeChecked();
   await page.getByRole('button', { name: 'Select all', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Video preview' })).toBeVisible();
+  // The exported video uses the colours picked here.
+  await page.getByRole('radio', { name: 'Night' }).click();
+  await page.getByLabel('Line 1').fill('#d1495b');
+  await expect(page.getByText('Custom colours')).toBeVisible();
   await page.waitForTimeout(3000);
   await page.screenshot({ path: 'test-results/customize.png' });
 

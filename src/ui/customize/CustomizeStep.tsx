@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { AirportDirectory, RendererInput } from '../../shared/contracts';
 import { PreviewPanel } from '../components/PreviewPanel';
+import { ThemePanel } from './ThemePanel';
 import { TripList } from './TripList';
 import type { VideoSettings } from './useVideoSettings';
 
@@ -19,8 +20,8 @@ function Choice<T extends number>({
         {options.map((option) => (
           <label
             key={option}
-            className={`btn has-focus-visible:outline-2 has-focus-visible:outline-cyan ${
-              option === value ? 'border-cyan text-cyan' : ''
+            className={`btn has-focus-visible:outline-2 has-focus-visible:outline-accent ${
+              option === value ? 'border-accent text-accent' : ''
             }`}
           >
             <input
@@ -98,6 +99,7 @@ export function CustomizeStep({ airports, settings, PreviewComponent }: Props) {
             </label>
           </div>
         </div>
+        <ThemePanel settings={settings} />
         <div className="flex flex-wrap items-center gap-2">
           <p role="status" className="m-0 mr-auto">
             <strong>

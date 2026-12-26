@@ -1,26 +1,39 @@
 import { useMemo, type CSSProperties } from 'react';
 import { useCurrentFrame } from 'remotion';
-import type { RendererInput } from '../shared/contracts';
+import type { RendererInput, VideoTheme } from '../shared/contracts';
+import { routeColorOf, withAlpha } from '../shared/utils/video-theme';
 import { flagClass } from './assets';
 import type { Rect } from './badges';
-import { routeColor } from './geometry';
 import { badgesAt, headerRect, journeyCities, pillRect, type Badge } from './layout';
 import { activeLegIndex, formatKm, kmAt, type Timeline } from './timeline';
 
 const FONT = '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
 
-/** Darkens the header and footer bands so text stays readable over a close-up globe. */
-const SCRIM =
-  'linear-gradient(to bottom, rgba(5,11,24,0.88) 0%, rgba(5,11,24,0.6) 16%, transparent 26%,' +
-  ' transparent 74%, rgba(5,11,24,0.55) 100%)';
+const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
 
-const frosted: CSSProperties = {
-  background: 'rgba(10, 20, 38, 0.62)',
-  border: '1.5px solid rgba(244, 247, 252, 0.18)',
-  backdropFilter: 'blur(14px)',
-  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)',
-  boxSizing: 'border-box',
-};
+/** Everything the overlay draws is coloured from the theme, here and nowhere else. */
+function overlayColors(theme: VideoTheme) {
+  const paper = (alpha: number) => withAlpha(theme.background, alpha);
+  return {
+    text: theme.text,
+    muted: withAlpha(theme.text, 0.62),
+    accent: theme.accent,
+    leader: theme.text,
+    shadow: `0 1px 10px ${theme.background}`,
+    /** Fades the header and footer bands so text stays readable over a close-up globe. */
+    scrim:
+      `linear-gradient(to bottom, ${paper(0.94)} 0%, ${paper(0.7)} 16%, transparent 26%,` +
+      ` transparent 74%, ${paper(0.6)} 100%)`,
+    card: {
+      background: paper(0.9),
+      border: `1.5px solid ${withAlpha(theme.text, 0.14)}`,
+      backdropFilter: 'blur(14px)',
+      boxShadow: `0 8px 24px ${withAlpha(theme.text, 0.08)}`,
+      boxSizing: 'border-box',
+    } satisfies CSSProperties,
+  };
+}
+type Colors = ReturnType<typeof overlayColors>;
 
 const box = ({ x, y, width, height }: Rect): CSSProperties => ({
   position: 'absolute',
@@ -36,13 +49,13 @@ const oneLine: CSSProperties = {
   textOverflow: 'ellipsis',
 };
 
-function CityBadge({ badge }: { badge: Badge }) {
+function CityBadge({ badge, colors }: { badge: Badge; colors: Colors }) {
   const { city } = badge;
   return (
     <div
       style={{
         ...box(badge),
-        ...frosted,
+        ...colors.card,
         borderRadius: 20,
         opacity: badge.opacity,
         display: 'flex',
@@ -56,14 +69,14 @@ function CityBadge({ badge }: { badge: Badge }) {
         style={{ width: 44, height: 33, borderRadius: 5, flexShrink: 0, backgroundSize: 'cover' }}
       />
       <div style={{ minWidth: 0, lineHeight: 1.1 }}>
-        <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: 1 }}>{city.iata}</div>
-        <div style={{ ...oneLine, fontSize: 22, color: '#8A9AB3' }}>{city.city}</div>
+        <div style={{ fontSize: 32, fontWeight: 600, letterSpacing: 1 }}>{city.iata}</div>
+        <div style={{ ...oneLine, fontSize: 22, color: colors.muted }}>{city.city}</div>
       </div>
     </div>
   );
 }
 
-function Leaders({ badges }: { badges: Badge[] }) {
+function Leaders({ badges, color }: { badges: Badge[]; color: string }) {
   return (
     <svg width="100%" height="100%" style={{ position: 'absolute' }}>
       {badges.map((b) => (
@@ -73,7 +86,7 @@ function Leaders({ badges }: { badges: Badge[] }) {
           y1={b.anchorY}
           x2={Math.min(b.x + b.width, Math.max(b.x, b.anchorX))}
           y2={Math.min(b.y + b.height, Math.max(b.y, b.anchorY))}
-          stroke="#F4F7FC"
+          stroke={color}
           strokeWidth={2}
           opacity={0.55 * b.opacity}
         />
@@ -82,7 +95,13 @@ function Leaders({ badges }: { badges: Badge[] }) {
   );
 }
 
-function Header({ input, timeline }: { input: RendererInput; timeline: Timeline }) {
+interface HeaderProps {
+  input: RendererInput;
+  timeline: Timeline;
+  colors: Colors;
+}
+
+function Header({ input, timeline, colors }: HeaderProps) {
   const frame = useCurrentFrame();
   const index = activeLegIndex(timeline, frame);
   const leg = input.legs[index];
@@ -94,16 +113,24 @@ function Header({ input, timeline }: { input: RendererInput; timeline: Timeline 
       style={{
         ...box(headerRect(input.config)),
         textAlign: 'center',
-        textShadow: '0 2px 14px #050B18',
+        textShadow: colors.shadow,
       }}
     >
-      <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: 12, color: '#38D9F5' }}>
+      <div style={{ fontSize: 26, fontWeight: 600, letterSpacing: 12, color: colors.accent }}>
         BOARDED
       </div>
-      <div style={{ fontSize: 62, fontWeight: 800, letterSpacing: 1, lineHeight: 1.2 }}>
+      <div
+        style={{
+          fontFamily: SERIF,
+          fontSize: 68,
+          fontWeight: 500,
+          letterSpacing: -0.5,
+          lineHeight: 1.2,
+        }}
+      >
         Travel Wrapped
       </div>
-      <div style={{ fontSize: 30, fontWeight: 600, color: '#8A9AB3' }}>
+      <div style={{ fontSize: 30, fontWeight: 500, color: colors.muted }}>
         {!leg ? (
           'No flights to show yet'
         ) : done ? (
@@ -112,7 +139,8 @@ function Header({ input, timeline }: { input: RendererInput; timeline: Timeline 
             .join('  ·  ')
         ) : (
           <span>
-            <span style={{ color: routeColor(index) }}>●</span> {leg.from.iata} → {leg.to.iata}
+            <span style={{ color: routeColorOf(input.config.theme, index) }}>●</span>{' '}
+            {leg.from.iata} → {leg.to.iata}
             {'  ·  '}
             {index + 1} of {input.legs.length}
           </span>
@@ -127,18 +155,19 @@ export function Overlay({ input, timeline }: { input: RendererInput; timeline: T
   const cities = useMemo(() => journeyCities(input, timeline), [input, timeline]);
   const badges = badgesAt({ input, timeline, cities }, frame);
   const pill = pillRect(input.config);
+  const colors = useMemo(() => overlayColors(input.config.theme), [input.config.theme]);
   return (
-    <div style={{ position: 'absolute', inset: 0, color: '#F4F7FC', fontFamily: FONT }}>
-      <div style={{ position: 'absolute', inset: 0, background: SCRIM }} />
-      <Leaders badges={badges} />
+    <div style={{ position: 'absolute', inset: 0, color: colors.text, fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: colors.scrim }} />
+      <Leaders badges={badges} color={colors.leader} />
       {badges.map((badge) => (
-        <CityBadge key={badge.id} badge={badge} />
+        <CityBadge key={badge.id} badge={badge} colors={colors} />
       ))}
-      <Header input={input} timeline={timeline} />
+      <Header input={input} timeline={timeline} colors={colors} />
       <div style={{ ...box(pill), display: 'flex', justifyContent: 'center' }}>
         <div
           style={{
-            ...frosted,
+            ...colors.card,
             height: pill.height,
             borderRadius: pill.height / 2,
             padding: '0 40px',
@@ -149,10 +178,10 @@ export function Overlay({ input, timeline }: { input: RendererInput; timeline: T
             fontVariantNumeric: 'tabular-nums',
           }}
         >
-          <span style={{ fontSize: 26, fontWeight: 600, letterSpacing: 3, color: '#8A9AB3' }}>
+          <span style={{ fontSize: 24, fontWeight: 600, letterSpacing: 4, color: colors.muted }}>
             TOTAL DISTANCE
           </span>
-          <span style={{ fontSize: 52, fontWeight: 800, color: '#38D9F5' }}>
+          <span style={{ fontFamily: SERIF, fontSize: 54, fontWeight: 500, color: colors.accent }}>
             {formatKm(kmAt(timeline, input.totalDistanceKm, frame))}
           </span>
         </div>

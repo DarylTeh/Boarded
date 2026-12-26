@@ -14,8 +14,8 @@ export function Spinner({ label }: { label: string }) {
   return (
     <div className="flex flex-col items-center gap-3 p-6 text-center">
       <div className="relative h-14 w-14" aria-hidden="true">
-        <div className="absolute inset-0 animate-spin rounded-full border-2 border-line border-t-cyan" />
-        <PlaneTakeoff className="absolute inset-0 m-auto text-violet" size={22} />
+        <div className="absolute inset-0 animate-spin rounded-full border-2 border-line border-t-accent" />
+        <PlaneTakeoff className="absolute inset-0 m-auto text-accent" size={22} />
       </div>
       <p role="status" className="m-0 font-semibold">
         {label}

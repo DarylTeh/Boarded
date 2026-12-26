@@ -1,48 +1,16 @@
 import { useThree } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
-import {
-  AdditiveBlending,
-  BackSide,
-  BufferGeometry,
-  CanvasTexture,
-  Color,
-  Float32BufferAttribute,
-} from 'three';
+import { BackSide, CanvasTexture, Color, LinearSRGBColorSpace } from 'three';
+import type { VideoTheme } from '../shared/contracts';
 import { atmosphereShader, globeShader, vertexShader } from './shaders';
-import { globeCanvases, seededRandom, TEXTURE_SEED, type GlobeData } from './textures';
+import { globeCanvases, type GlobeData } from './textures';
 
-function starGeometry(): BufferGeometry {
-  const random = seededRandom(TEXTURE_SEED + 2);
-  const positions: number[] = [];
-  for (let i = 0; i < 2500; i++) {
-    const z = random() * 2 - 1;
-    const turn = random() * Math.PI * 2;
-    const flat = Math.sqrt(1 - z * z);
-    positions.push(60 * flat * Math.cos(turn), 60 * z, 60 * flat * Math.sin(turn));
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-  return geometry;
-}
+/** The shaders write colours straight to the screen, so they take the picked values as they are. */
+const paint = (target: Color, hex: string) => target.setStyle(hex, LinearSRGBColorSpace);
 
-export function Stars() {
-  const geometry = useMemo(() => starGeometry(), []);
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  return (
-    <points geometry={geometry}>
-      <pointsMaterial
-        color="#8A9AB3"
-        size={2.2}
-        sizeAttenuation={false}
-        transparent
-        opacity={0.55}
-      />
-    </points>
-  );
-}
-
-export function Globe({ data }: { data: GlobeData }) {
+export function Globe({ data, theme }: { data: GlobeData; theme: VideoTheme['globe'] }) {
   const gl = useThree((state) => state.gl);
+  const invalidate = useThree((state) => state.invalidate);
   const uniforms = useMemo(() => {
     const canvases = globeCanvases(data);
     const texture = (canvas: HTMLCanvasElement) => {
@@ -50,7 +18,14 @@ export function Globe({ data }: { data: GlobeData }) {
       map.anisotropy = gl.capabilities.getMaxAnisotropy();
       return { value: map };
     };
-    return { surface: texture(canvases.surface), lights: texture(canvases.lights) };
+    return {
+      surface: texture(canvases.surface),
+      lights: texture(canvases.lights),
+      ocean: { value: new Color() },
+      land: { value: new Color() },
+      coast: { value: new Color() },
+      halo: { value: new Color() },
+    };
   }, [data, gl]);
   useEffect(
     () => () => {
@@ -59,7 +34,16 @@ export function Globe({ data }: { data: GlobeData }) {
     },
     [uniforms],
   );
-  const tint = useMemo(() => ({ tint: { value: new Color('#38D9F5') } }), []);
+  const tint = useMemo(() => ({ tint: { value: new Color() } }), []);
+  // Colours are uniforms, not baked into the textures, so changing one costs nothing.
+  useMemo(() => {
+    paint(uniforms.ocean.value, theme.ocean);
+    paint(uniforms.land.value, theme.land);
+    paint(uniforms.coast.value, theme.coast);
+    paint(uniforms.halo.value, theme.halo);
+    paint(tint.tint.value, theme.halo);
+  }, [uniforms, tint, theme]);
+  useEffect(() => invalidate(), [theme, invalidate]);
   return (
     <>
       {/* Sphere UVs put longitude 0 on +X; turn it to +Z to match latLonToVector. */}
@@ -79,7 +63,6 @@ export function Globe({ data }: { data: GlobeData }) {
           vertexShader={vertexShader}
           fragmentShader={atmosphereShader}
           side={BackSide}
-          blending={AdditiveBlending}
           transparent
           depthWrite={false}
         />

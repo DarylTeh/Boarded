@@ -60,10 +60,10 @@ export function BoardedApp(props: BoardedAppProps) {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-line bg-night/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:gap-8">
-          <h1 className="m-0 flex items-center gap-2 text-lg font-black tracking-[0.3em]">
-            <Plane size={20} className="-rotate-12 text-cyan" aria-hidden="true" />
+          <h1 className="m-0 flex items-center gap-2 font-serif text-xl font-semibold tracking-[0.18em]">
+            <Plane size={20} className="-rotate-12 text-accent" aria-hidden="true" />
             BOARDED
           </h1>
           <div className="flex-1">
@@ -72,7 +72,9 @@ export function BoardedApp(props: BoardedAppProps) {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 pt-6 pb-28">
-        <h2 className="m-0 mb-4 text-2xl font-bold sm:text-3xl">{HEADINGS[step]}</h2>
+        <h2 className="m-0 mb-6 text-3xl font-medium tracking-tight sm:text-4xl">
+          {HEADINGS[step]}
+        </h2>
         {step === 'connect' && (
           <ConnectStep inbox={inbox} googleSignIn={googleSignIn} onGoogleSetup={onGoogleSetup} />
         )}

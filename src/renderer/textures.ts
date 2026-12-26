@@ -35,15 +35,20 @@ function noiseTile(): HTMLCanvasElement {
   const ctx = context(512, 512);
   const random = seededRandom(TEXTURE_SEED);
   for (let i = 0; i < 6000; i++) {
-    ctx.fillStyle = random() < 0.5 ? 'rgba(4,12,28,0.18)' : 'rgba(80,140,170,0.12)';
+    // Slightly less "land" in places, so the land colour gets a faint paper grain.
+    ctx.fillStyle = `rgba(0,0,0,${0.03 + random() * 0.05})`;
     ctx.fillRect(random() * 510, random() * 510, 1 + random() * 3, 1 + random() * 3);
   }
   return ctx.canvas;
 }
 
+/**
+ * A mask, not a picture: red is land, green is coastlines and the grid. The shader colours it
+ * from the theme, so the texture is drawn once whatever colours the user picks.
+ */
 function drawSurface(land: number[][]): HTMLCanvasElement {
   const ctx = context();
-  ctx.fillStyle = '#071430';
+  ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   const shape = new Path2D();
   for (const ring of land) {
@@ -55,17 +60,19 @@ function drawSurface(land: number[][]): HTMLCanvasElement {
     }
     shape.closePath();
   }
-  ctx.fillStyle = '#17335a';
+  ctx.fillStyle = '#f00';
   ctx.fill(shape, 'evenodd');
   const grain = ctx.createPattern(noiseTile(), 'repeat');
   if (grain) {
     ctx.fillStyle = grain;
     ctx.fill(shape, 'evenodd');
   }
-  ctx.strokeStyle = 'rgba(90,190,225,0.45)';
+  // "lighter" adds green without removing the red underneath.
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = 'rgba(0,255,0,0.55)';
   ctx.lineWidth = 1.6;
   ctx.stroke(shape);
-  ctx.strokeStyle = 'rgba(120,180,230,0.07)';
+  ctx.strokeStyle = 'rgba(0,255,0,0.1)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   for (let lon = -180; lon <= 180; lon += 30) {

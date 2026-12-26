@@ -46,6 +46,8 @@ export function buildRendererInput(
       from: point(from),
       to: point(to),
       distanceKm: greatCircleKm(from, to),
+      // Only flights are imported today; other modes come with other kinds of trip.
+      mode: 'plane',
     });
   }
   return {

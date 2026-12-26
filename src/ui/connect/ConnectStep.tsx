@@ -24,7 +24,7 @@ export function ConnectStep({ inbox, googleSignIn, onGoogleSetup }: Props) {
       <div className="flex flex-col gap-4">
         <div className="card p-5">
           <h3 className="m-0 mb-1 flex items-center gap-2 text-lg">
-            <Mail size={20} className="text-pink" aria-hidden="true" /> Gmail
+            <Mail size={20} className="text-accent" aria-hidden="true" /> Gmail
           </h3>
           <p className="m-0 mb-4 text-sm text-muted">
             Sign in with Google in your browser, as you would on any website. BOARDED can only read,
@@ -71,7 +71,7 @@ export function ConnectStep({ inbox, googleSignIn, onGoogleSetup }: Props) {
       <section aria-label="Connected inboxes" className="flex flex-col gap-3">
         <h3 className="m-0 text-lg">Connected inboxes</h3>
         {inbox.error && (
-          <p role="alert" className="card m-0 flex gap-2 border-pink/50 p-4 text-pink">
+          <p role="alert" className="card m-0 flex gap-2 border-danger/50 p-4 text-danger">
             <TriangleAlert size={18} className="flex-none" aria-hidden="true" />
             {inbox.error}
           </p>

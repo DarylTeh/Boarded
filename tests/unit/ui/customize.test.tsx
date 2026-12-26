@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { NIGHT_THEME, PAPER_THEME } from '../../../src/shared/constants/video-theme';
 import { goTo, leg, previewInput, setup, time, useFakeLayout } from './fakes';
 
 useFakeLayout();
@@ -81,5 +82,27 @@ describe('customize', () => {
     fireEvent.click(screen.getByLabelText('60 s'));
     fireEvent.click(screen.getByLabelText('60 fps'));
     expect(previewInput().config).toMatchObject({ durationSeconds: 60, fps: 60 });
+  });
+
+  it('lets the user pick every video colour, switch preset, and sends them to the preview', async () => {
+    await customize();
+    expect(previewInput().config.theme).toEqual(PAPER_THEME);
+    const pick = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    pick('Ocean', '#112233');
+    pick('Line 2', '#445566');
+    pick('Plane', '#778899');
+    pick('Bus', '#aabbcc');
+    pick('Text and stops', '#010203');
+    const { theme } = previewInput().config;
+    expect(theme.globe.ocean).toBe('#112233');
+    expect(theme.routes[1]).toBe('#445566');
+    expect(theme.vehicles).toMatchObject({ plane: '#778899', bus: '#aabbcc' });
+    expect(theme.text).toBe('#010203');
+    expect(theme.globe.land).toBe(PAPER_THEME.globe.land);
+    expect(screen.getByText('Custom colours')).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: 'Night' }));
+    expect(previewInput().config.theme).toEqual(NIGHT_THEME);
+    expect(previewInput().legs.every((l) => l.mode === 'plane')).toBe(true);
   });
 });

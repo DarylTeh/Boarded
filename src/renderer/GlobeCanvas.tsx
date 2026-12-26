@@ -6,8 +6,8 @@ import { PerspectiveCamera } from 'three';
 import type { RendererInput } from '../shared/contracts';
 import { loadGlobeData, preloadFlags } from './assets';
 import { applyPose, cameraPose } from './camera';
-import { Globe, Stars } from './GlobeScene';
-import { ActiveRoute, FlownRoutes, Plane, Stops } from './RouteScene';
+import { Globe } from './GlobeScene';
+import { ActiveRoute, FlownRoutes, Stops, Vehicle } from './RouteScene';
 import type { GlobeData } from './textures';
 import type { Timeline } from './timeline';
 
@@ -22,6 +22,7 @@ function Journey({ input, timeline }: SceneProps) {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const invalidate = useThree((state) => state.invalidate);
   const { config } = input;
+  const { theme } = config;
   const view = useMemo(
     () => applyPose(new PerspectiveCamera(), cameraPose(timeline, frame, config.fps), config),
     [timeline, frame, config],
@@ -34,10 +35,10 @@ function Journey({ input, timeline }: SceneProps) {
   }, [camera, timeline, frame, config, invalidate]);
   return (
     <>
-      <FlownRoutes timeline={timeline} frame={frame} />
+      <FlownRoutes timeline={timeline} frame={frame} theme={theme} />
       <ActiveRoute input={input} timeline={timeline} frame={frame} />
-      <Stops timeline={timeline} frame={frame} />
-      <Plane timeline={timeline} frame={frame} camera={view} />
+      <Stops timeline={timeline} frame={frame} color={theme.text} />
+      <Vehicle input={input} timeline={timeline} frame={frame} camera={view} />
     </>
   );
 }
@@ -78,9 +79,8 @@ export function GlobeCanvas({ input, timeline }: SceneProps) {
       frameloop="demand"
       gl={{ antialias: true, preserveDrawingBuffer: true }}
     >
-      <color attach="background" args={['#050B18']} />
-      <Stars />
-      <Globe data={data} />
+      <color attach="background" args={[input.config.theme.background]} />
+      <Globe data={data} theme={input.config.theme.globe} />
       <Journey input={input} timeline={timeline} />
     </ThreeCanvas>
   );

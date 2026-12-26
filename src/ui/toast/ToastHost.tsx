@@ -13,11 +13,11 @@ const POSITION: Record<Corner, string> = {
   'top-right': 'top-[7.5rem] right-3 md:top-20',
 };
 const ICON = {
-  info: <Info size={18} className="text-cyan" />,
-  progress: <LoaderCircle size={18} className="animate-spin text-cyan" />,
+  info: <Info size={18} className="text-accent" />,
+  progress: <LoaderCircle size={18} className="animate-spin text-accent" />,
   success: <CircleCheck size={18} className="text-green" />,
   warning: <TriangleAlert size={18} className="text-warning" />,
-  error: <CircleX size={18} className="text-pink" />,
+  error: <CircleX size={18} className="text-danger" />,
 };
 export const AUTO_DISMISS_MS = 6000;
 export const MAX_VISIBLE = 2;
@@ -38,7 +38,7 @@ function ToastCard({ toast, bus }: { toast: Toast; bus: ToastBus }) {
       data-testid="toast"
       data-task-id={toast.taskId}
       data-kind={toast.kind}
-      className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-line py-2 pr-1 pl-4 shadow-2xl backdrop-blur"
+      className="pointer-events-auto flex items-start gap-3 rounded-xl border border-line py-2 pr-1 pl-4 shadow-lg shadow-ink/10"
       style={{ backgroundColor: 'rgba(0, 0, 0, 0.8)' }}
     >
       <span className="mt-3 flex-none" aria-hidden="true">
@@ -54,9 +54,9 @@ function ToastCard({ toast, bus }: { toast: Toast; bus: ToastBus }) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={percent}
-            className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15"
+            className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/20"
           >
-            <div className="h-full rounded-full bg-cyan" style={{ width: `${percent}%` }} />
+            <div className="h-full rounded-full bg-accent" style={{ width: `${percent}%` }} />
           </div>
         )}
       </div>
@@ -85,7 +85,7 @@ export function ToastHost({ bus }: { bus: ToastBus }) {
       aria-label="Notifications"
       data-testid="toast-host"
       data-corner={corner}
-      className={`pointer-events-none fixed z-50 flex w-[min(22rem,calc(100vw-1.5rem))] flex-col gap-2 ${POSITION[corner]}`}
+      className={`toast-dark pointer-events-none fixed z-50 flex w-[min(22rem,calc(100vw-1.5rem))] flex-col gap-2 ${POSITION[corner]}`}
     >
       {toasts.length > 0 && (
         <div

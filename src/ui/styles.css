@@ -2,35 +2,41 @@
 @source './';
 
 @theme {
-  --color-night: #050b18;
-  --color-deck: #0a1426;
-  --color-cyan: #38d9f5;
-  --color-pink: #ff5aa5;
-  --color-violet: #a78bfa;
-  --color-orange: #ff9d57;
-  --color-green: #48e0a4;
-  --color-ink: #f4f7fc;
-  --color-muted: #8a9ab3;
-  --color-warning: #f5b942;
-  --color-line: rgb(138 154 179 / 0.2);
+  --color-paper: #faf7f2;
+  --color-surface: #fffefb;
+  --color-ink: #22262b;
+  --color-muted: #6e6a64;
+  --color-line: rgb(34 38 43 / 0.12);
+  --color-accent: #3d6fb0;
+  --color-accent-soft: #e4ecf7;
+  --color-danger: #b4443a;
+  --color-warning: #94640f;
+  --color-orange: #9c5212;
+  --color-green: #2e7a57;
   --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, Menlo, monospace;
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     margin: 0;
     min-height: 100vh;
-    background:
-      radial-gradient(900px 500px at 85% -10%, rgb(167 139 250 / 0.14), transparent 70%),
-      radial-gradient(800px 500px at -10% 10%, rgb(56 217 245 / 0.12), transparent 70%),
-      var(--color-night);
-    background-attachment: fixed;
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
   button,
   a,
@@ -41,7 +47,7 @@
     outline-offset: 2px;
   }
   :focus-visible {
-    outline-color: var(--color-cyan);
+    outline-color: var(--color-accent);
   }
   button:not(:disabled),
   label:has(input[type='checkbox'], input[type='radio']) {
@@ -52,9 +58,8 @@
 @layer components {
   .card {
     border: 1px solid var(--color-line);
-    border-radius: 1.25rem;
-    background: linear-gradient(180deg, rgb(16 30 56 / 0.85), rgb(10 20 38 / 0.85));
-    box-shadow: 0 20px 45px -30px rgb(0 0 0 / 0.9);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
   }
   .btn {
     display: inline-flex;
@@ -62,28 +67,35 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.75rem;
+    border-radius: 0.5rem;
     border: 1px solid var(--color-line);
+    background: var(--color-surface);
     padding: 0.5rem 1.1rem;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--color-ink);
     text-decoration: none;
     transition:
       border-color 150ms,
-      filter 150ms;
+      background-color 150ms;
   }
   .btn:hover:not(:disabled) {
-    border-color: var(--color-cyan);
+    border-color: var(--color-accent);
+  }
+  .btn[aria-checked='true'],
+  .btn:has(input:checked) {
+    background: var(--color-accent-soft);
   }
   .btn:disabled {
     opacity: 0.45;
   }
   .btn-primary {
-    border-color: transparent;
-    background: linear-gradient(100deg, var(--color-cyan), var(--color-violet));
-    color: var(--color-night);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #fff;
   }
   .btn-primary:hover:not(:disabled) {
-    filter: brightness(1.1);
+    border-color: #335f99;
+    background: #335f99;
   }
   .field {
     display: flex;
@@ -97,15 +109,18 @@
     min-height: 2.75rem;
     width: 100%;
     box-sizing: border-box;
-    border-radius: 0.75rem;
+    border-radius: 0.5rem;
     border: 1px solid var(--color-line);
-    background: var(--color-night);
+    background: #fff;
     padding: 0.5rem 0.75rem;
     font-size: 0.95rem;
     color: var(--color-ink);
   }
+  .input:focus {
+    border-color: var(--color-accent);
+  }
   .input[aria-invalid='true'] {
-    border-color: var(--color-pink);
+    border-color: var(--color-danger);
   }
   .badge {
     display: inline-flex;
@@ -115,7 +130,22 @@
     border: 1px solid currentColor;
     padding: 0.1rem 0.6rem;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 500;
+  }
+
+  /* Toasts sit on 80% black, so inside them the palette is inverted. */
+  .toast-dark {
+    --color-ink: #faf7f2;
+    --color-muted: #cbc7c0;
+    --color-line: rgb(255 255 255 / 0.2);
+    --color-accent: #a9c6ee;
+    --color-green: #86d3ad;
+    --color-warning: #e8c46e;
+    --color-danger: #f1a79e;
+    color: var(--color-ink);
+  }
+  .toast-dark button {
+    color: inherit;
   }
 
   .icon-btn {
@@ -144,10 +174,10 @@
     display: none;
     white-space: nowrap;
     border-radius: 0.4rem;
-    background: #000;
+    background: var(--color-ink);
     padding: 0.25rem 0.5rem;
     font-size: 0.72rem;
-    color: var(--color-ink);
+    color: var(--color-paper);
     pointer-events: none;
   }
   .icon-btn:hover::after,

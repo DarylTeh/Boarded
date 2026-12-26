@@ -16,8 +16,8 @@ import { PENDING_PREFIX } from '../state/useHistory';
 const STATUS: Record<FlightStatus, { label: string; color: string }> = {
   confirmed: { label: 'Confirmed', color: 'text-muted' },
   delayed: { label: 'Delayed', color: 'text-orange' },
-  changed: { label: 'Changed', color: 'text-violet' },
-  cancelled: { label: 'Cancelled', color: 'text-pink' },
+  changed: { label: 'Changed', color: 'text-accent' },
+  cancelled: { label: 'Cancelled', color: 'text-danger' },
   superseded: { label: 'Superseded', color: 'text-muted' },
 };
 const FIELD_LABEL: Record<FlightField, string> = {
@@ -108,7 +108,9 @@ export const LegRow = memo(function LegRow({
       } ${isActiveLeg(leg) ? '' : 'border-dashed'}`}
     >
       <div className="flex w-full items-center gap-2 sm:w-32 sm:flex-col sm:items-start sm:gap-1">
-        <span className="font-mono font-semibold text-cyan">{leg.flightNumber ?? 'No number'}</span>
+        <span className="font-mono font-semibold text-accent">
+          {leg.flightNumber ?? 'No number'}
+        </span>
         <select
           aria-label={`Status of ${name}`}
           className={`badge cursor-pointer bg-transparent ${status.color}`}
@@ -137,7 +139,7 @@ export const LegRow = memo(function LegRow({
         <Stop code={leg.departureAirport} time={leg.departureTime} airports={airports} />
         <div className="flex items-center gap-1 text-muted" aria-hidden="true">
           <span className="w-4 border-t border-dashed border-muted sm:w-10" />
-          <Plane size={16} className="rotate-45 text-violet" />
+          <Plane size={16} className="rotate-45 text-accent" />
           <span className="w-4 border-t border-dashed border-muted sm:w-10" />
         </div>
         <Stop code={leg.arrivalAirport} time={leg.arrivalTime} airports={airports} end />
