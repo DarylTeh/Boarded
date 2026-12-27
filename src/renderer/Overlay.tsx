@@ -1,8 +1,8 @@
 import { useMemo, type CSSProperties } from 'react';
-import { useCurrentFrame } from 'remotion';
+import { Img, useCurrentFrame } from 'remotion';
 import type { RendererInput, VideoTheme } from '../shared/contracts';
 import { routeColorOf, withAlpha } from '../shared/utils/video-theme';
-import { flagClass } from './assets';
+import { flagImage } from './assets';
 import type { Rect } from './badges';
 import { badgesAt, headerRect, journeyCities, pillRect, type Badge } from './layout';
 import { activeLegIndex, formatKm, kmAt, type Timeline } from './timeline';
@@ -49,6 +49,12 @@ const oneLine: CSSProperties = {
   textOverflow: 'ellipsis',
 };
 
+function Flag({ countryCode }: { countryCode: string }) {
+  const style: CSSProperties = { width: 44, height: 33, borderRadius: 5, flexShrink: 0 };
+  const image = flagImage(countryCode);
+  return image ? <Img src={image} style={style} /> : <span style={style} />;
+}
+
 function CityBadge({ badge, colors }: { badge: Badge; colors: Colors }) {
   const { city } = badge;
   return (
@@ -64,10 +70,7 @@ function CityBadge({ badge, colors }: { badge: Badge; colors: Colors }) {
         padding: '0 16px',
       }}
     >
-      <span
-        className={flagClass(city.countryCode)}
-        style={{ width: 44, height: 33, borderRadius: 5, flexShrink: 0, backgroundSize: 'cover' }}
-      />
+      <Flag countryCode={city.countryCode} />
       <div style={{ minWidth: 0, lineHeight: 1.1 }}>
         <div style={{ fontSize: 32, fontWeight: 600, letterSpacing: 1 }}>{city.iata}</div>
         <div style={{ ...oneLine, fontSize: 22, color: colors.muted }}>{city.city}</div>
