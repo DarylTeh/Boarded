@@ -57,7 +57,13 @@ function preferScan(parsed: Parsed, lines: string[], ref: MessageRef): Parsed {
   if (!scanned.length) return parsed;
   const [whole, fields] = worth(scanned);
   const [heldWhole, heldFields] = worth(parsed.segments);
-  const better = whole > heldWhole || (whole === heldWhole && fields > heldFields && whole > 0);
+  // The labelled reading lists a flight twice, as it was and as it is; the block reading knows which.
+  const numbers = (segments: Segment[]) => segments.map((s) => parseFlightNumber(s.flight ?? ''));
+  const twice = (list: (string | null)[]) => list.some((n, i) => n && list.indexOf(n) !== i);
+  const untangled =
+    twice(numbers(parsed.segments)) && !twice(numbers(scanned)) && whole === scanned.length;
+  const better =
+    untangled || whole > heldWhole || (whole === heldWhole && fields > heldFields && whole > 0);
   // "Original flight / New flight" sections are read as one flight replacing another.
   const settled = parsed.replaced !== null && heldWhole > 0;
   if ((!better || settled) && parsed.segments.length) return parsed;

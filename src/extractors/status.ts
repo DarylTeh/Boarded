@@ -114,9 +114,10 @@ export function sentencesIn(text: string): { text: string; list: ListContext }[]
     const wrapped =
       previous && i > 0 && list === context[i - 1] && /[a-z,]$/.test(lines[i - 1] ?? '');
     // A line that stops on a joining word was cut by the wrap, whatever the next one starts with.
-    const cut = / (?:to|the|a|an|of|from|for|and|in|on|at|your|our|with|that)$/.test(
-      lines[i - 1] ?? '',
-    );
+    const cut =
+      / (?:to|the|a|an|of|from|for|and|in|on|at|your|our|with|that|has|have|been|is|are|was|will)$/.test(
+        lines[i - 1] ?? '',
+      );
     if (wrapped && (/^[a-z]/.test(line) || (cut && /^[A-Z][a-z]/.test(line)))) {
       const [head, ...rest] = line.split(/(?<=[.!?])\s+/);
       previous.text += ` ${head}`;
@@ -159,8 +160,12 @@ function isBoilerplate(text: string, found: RegExpExecArray): boolean {
   return [HARD_CONDITION, SOFT_CONDITION, GENERIC].some((p) => p.test(text));
 }
 
+/** "This rate cannot be changed or cancelled": a condition of sale, never news. */
+const NOT_ALLOWED =
+  /\b(?:cannot|can['’]t|may not|can not) be (?:changed|cancell?ed|refunded|amended)\b/i;
+
 export function classify(sentence: string): Verdict | null {
-  if (FARE_RULE.test(sentence)) return null;
+  if (FARE_RULE.test(sentence) || NOT_ALLOWED.test(sentence)) return null;
   const text = sentence.replace(NOUN_BOILERPLATE, ' ').trim();
   const stated = assertionIn(text);
   if (stated) {

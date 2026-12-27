@@ -1,0 +1,26 @@
+{
+  "id": "f13-austrian-schedule-change",
+  "basedOn": "Austrian Airlines (Lufthansa Group style) \"Change to your flight\" notification with previous flight struck through and new flight times, accept/alternatives buttons; HTML only; layout confidence medium-low",
+  "sender": "Austrian Airlines <no-reply@austrian.com>",
+  "subject": "Change to your flight on 03 May 2027 - booking code PX4RNM",
+  "receivedAt": "2027-03-22T06:15:00Z",
+  "content": {
+    "text": null,
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Change to your flight</title></head>\n<body style=\"margin:0;background:#f2f2f2;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">The departure time of your flight to London has changed. Please check your new itinerary.</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\">\n<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;\">\n<tr><td style=\"padding:18px 24px;border-bottom:4px solid #e2001a;\"><img src=\"https://example.com/austrian/logo.png\" width=\"150\" height=\"28\" alt=\"Austrian\"></td><td align=\"right\" style=\"padding:18px 24px;border-bottom:4px solid #e2001a;font-size:10px;color:#666666;\">A STAR ALLIANCE MEMBER</td></tr>\n<tr><td colspan=\"2\" style=\"padding:24px 24px 6px 24px;font-size:22px;font-weight:bold;\">Your flight has changed</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 14px 24px;font-size:14px;line-height:21px;\">Dear Mr Traveller,<br><br>Unfortunately we have had to make a change to our flight schedule which affects your journey. Your flight from Vienna to London will now depart later than originally planned. We apologise for any inconvenience this may cause.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 14px 24px;font-size:13px;\">Booking code: <b style=\"font-size:17px;\">PX4RNM</b> &nbsp;&middot;&nbsp; Passenger: Alex Traveller &nbsp;&middot;&nbsp; Ticket: 257-2417709495</td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:0 24px 4px 24px;font-size:13px;font-weight:bold;color:#666666;\">PREVIOUS FLIGHT</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 12px 24px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"9\" cellspacing=\"0\" style=\"border:1px solid #d5d5d5;font-size:13px;color:#888888;\">\n <tr><td width=\"22%\"><s>OS 455</s></td><td width=\"26%\"><s>Mon, 03 May 2027</s></td><td width=\"26%\"><s>16:35 Vienna (VIE)</s></td><td width=\"26%\"><s>18:00 London Heathrow (LHR)</s></td></tr></table></td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:0 24px 4px 24px;font-size:13px;font-weight:bold;color:#e2001a;\">NEW FLIGHT</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 16px 24px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"9\" cellspacing=\"0\" style=\"border:2px solid #e2001a;font-size:13px;\">\n <tr><td width=\"22%\"><b>OS 455</b><br><span style=\"font-size:11px;color:#666666;\">Economy Classic (W)<br>Airbus A320</span></td><td width=\"26%\"><b>Mon, 03 May 2027</b></td><td width=\"26%\"><b style=\"font-size:17px;\">17:50</b><br>Vienna (VIE)</td><td width=\"26%\"><b style=\"font-size:17px;\">19:15</b><br>London Heathrow (LHR)<br><span style=\"font-size:11px;color:#666666;\">Terminal 2</span></td></tr>\n <tr><td colspan=\"4\" style=\"font-size:11px;color:#666666;background:#f7f7f7;\">Operated by Austrian Airlines &middot; Seat 17C (unchanged) &middot; Baggage 1 x 23 kg</td></tr></table></td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:0 24px 16px 24px;font-size:13px;line-height:20px;\">Your booking has been updated automatically and your ticket remains valid &ndash; you do not need to do anything if the new flight suits you. If it does not, you can choose an alternative flight free of charge or request a refund.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 22px 24px;\"><a href=\"https://example.com/austrian/accept?code=PX4RNM\" style=\"background:#e2001a;color:#ffffff;text-decoration:none;font-weight:bold;font-size:13px;padding:11px 20px;\">Accept new flight</a> &nbsp; <a href=\"https://example.com/austrian/alternatives?code=PX4RNM\" style=\"border:1px solid #1a1a1a;color:#1a1a1a;text-decoration:none;font-size:13px;padding:10px 20px;\">View alternatives</a></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 24px;background:#1a1a1a;color:#bbbbbb;font-size:10px;line-height:15px;\">This e-mail was sent to alex.traveller@example.com because this address was provided in the booking. Miles &amp; More 9920 0418 2275 6.<br>Austrian Airlines AG, Office Park 2, P.O. Box 100, 1300 Vienna-Airport, Austria &middot; Commercial Court Korneuburg, FN 111000k<br>Please do not reply to this automatically generated e-mail. <a href=\"https://example.com/austrian/privacy\" style=\"color:#bbbbbb;\">Data protection</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "OS455",
+        "from": "VIE",
+        "to": "LHR",
+        "departureDate": "2027-05-03",
+        "departureTime": "17:50",
+        "arrivalDate": "2027-05-03",
+        "arrivalTime": "19:15",
+        "status": "changed",
+        "bookingReference": "PX4RNM"
+      }
+    ]
+  }
+}

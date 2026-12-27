@@ -1,0 +1,37 @@
+{
+  "id": "f14-icelandair-schedule-change-connection-text",
+  "basedOn": "Icelandair \"Changes to your booking\" plain-text schedule change notification for a connection via Keflavik where both flights were retimed (ORIGINAL vs NEW itinerary blocks); text only; layout confidence low",
+  "sender": "Icelandair <no-reply@icelandair.is>",
+  "subject": "Important: changes to your Icelandair booking 5TQWJB",
+  "receivedAt": "2027-04-07T10:02:00Z",
+  "content": {
+    "text": "ICELANDAIR\n\nChanges to your booking\n\nBooking reference: 5TQWJB\nPassenger: Mr Alex Traveller\nTicket number: 108-2417709503\n\nDear Alex,\n\nDue to a change in our flight schedule, the times of your flights have\nbeen changed. Please review your new itinerary carefully. Your\nconnection in Iceland is still guaranteed and your seats and baggage\nallowance have been carried over.\n\n----------------------------------------------------------------\nORIGINAL ITINERARY (no longer valid)\n----------------------------------------------------------------\nFI451   18 Jun 2027   London Heathrow (LHR) 13:10  ->  Keflavik Intl. (KEF) 15:20\nFI615   18 Jun 2027   Keflavik Intl. (KEF) 17:00  ->  New York (JFK) 19:05\n\n----------------------------------------------------------------\nNEW ITINERARY\n----------------------------------------------------------------\nFlight:      FI451\nDate:        Friday 18 June 2027\nDeparture:   12:05  London Heathrow (LHR), Terminal 2\nArrival:     14:15  Keflavik Intl. (KEF)\nCabin:       Economy Standard     Seat: 21A\nStatus:      Confirmed - time changed\n\nFlight:      FI615\nDate:        Friday 18 June 2027\nDeparture:   16:40  Keflavik Intl. (KEF)\nArrival:     18:45  New York (JFK), Terminal 7\nCabin:       Economy Standard     Seat: 24F\nStatus:      Confirmed - time changed\n\nConnection time in Keflavik: 2h 25m\n\nWHAT YOU NEED TO DO\nIf the new times suit you, no action is needed. Your e-ticket has been\nupdated and remains valid.\n\nIf the new itinerary does not suit you, you can change to another\nIcelandair flight within 7 days of your original travel date free of\ncharge, or request a full refund of the unused ticket:\nhttps://example.com/icelandair/manage-booking?ref=5TQWJB\n\nSaga Club members: your Saga Points for this trip are not affected.\n\nWe apologise for the inconvenience and look forward to welcoming you\non board.\n\nKind regards,\nIcelandair\n\nIcelandair ehf., Reykjavik Airport, 102 Reykjavik, Iceland\nReg. no. 461202-3490. This is an automated message - replies to this\naddress are not read.",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "FI451",
+        "from": "LHR",
+        "to": "KEF",
+        "departureDate": "2027-06-18",
+        "departureTime": "12:05",
+        "arrivalDate": "2027-06-18",
+        "arrivalTime": "14:15",
+        "status": "changed",
+        "bookingReference": "5TQWJB"
+      },
+      {
+        "flightNumber": "FI615",
+        "from": "KEF",
+        "to": "JFK",
+        "departureDate": "2027-06-18",
+        "departureTime": "16:40",
+        "arrivalDate": "2027-06-18",
+        "arrivalTime": "18:45",
+        "status": "changed",
+        "bookingReference": "5TQWJB"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "f16-airbaltic-cancellation",
+  "basedOn": "airBaltic \"Your flight has been cancelled\" notification with the cancelled flight details and rebook/refund options (no replacement flight offered in the e-mail); HTML only; layout confidence low",
+  "sender": "airBaltic <no-reply@info.airbaltic.com>",
+  "subject": "Your flight BT651 on 14.02.2027 has been cancelled - booking M3QZ8V",
+  "receivedAt": "2027-02-09T14:27:00Z",
+  "content": {
+    "text": null,
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Flight cancellation</title></head>\n<body style=\"margin:0;background:#f1f3ea;font-family:Arial,Helvetica,sans-serif;color:#2a2a2a;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">We are sorry &ndash; flight BT651 Riga - London has been cancelled. See your options.</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\">\n<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;\">\n<tr><td style=\"padding:18px 24px;background:#cddc29;\"><img src=\"https://example.com/airbaltic/logo.png\" width=\"140\" height=\"30\" alt=\"airBaltic\"></td></tr>\n<tr><td style=\"padding:24px 24px 6px 24px;font-size:22px;font-weight:bold;color:#132a5e;\">Your flight has been cancelled</td></tr>\n<tr><td style=\"padding:0 24px 16px 24px;font-size:14px;line-height:21px;\">Dear Alex Traveller,<br><br>We regret to inform you that, due to operational reasons, your airBaltic flight listed below has been cancelled. We sincerely apologise for the disruption to your travel plans.</td></tr>\n<tr><td style=\"padding:0 24px 16px 24px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"border:1px solid #d4d4d4;font-size:13px;\">\n <tr style=\"background:#132a5e;color:#ffffff;\"><td colspan=\"2\">Booking reference: <b>M3QZ8V</b></td><td align=\"right\" style=\"color:#ff8a8a;\"><b>CANCELLED</b></td></tr>\n <tr><td width=\"24%\" valign=\"top\">Flight<br><b style=\"font-size:16px;\">BT651</b><br><span style=\"font-size:11px;color:#707070;\">Airbus A220-300<br>Economy Classic</span></td>\n <td width=\"38%\" valign=\"top\">Departure<br><b>Riga (RIX)</b><br>14.02.2027 &nbsp;<b>07:45</b></td>\n <td width=\"38%\" valign=\"top\">Arrival<br><b>London Gatwick (LGW)</b><br>14.02.2027 &nbsp;<b>08:35</b></td></tr>\n <tr><td colspan=\"3\" style=\"font-size:11px;color:#707070;background:#f7f7f7;\">Passenger: Mr Alex Traveller &middot; Ticket number 657-2417709511 &middot; airBaltic Club 4410 2298 71</td></tr></table></td></tr>\n<tr><td style=\"padding:0 24px 6px 24px;font-size:16px;font-weight:bold;color:#132a5e;\">Your options</td></tr>\n<tr><td style=\"padding:0 24px 16px 24px;font-size:13px;line-height:20px;\">\n <b>1. Rebook free of charge</b> to another airBaltic flight on the same route within 14 days before or after your original travel date, subject to seat availability.<br>\n <b>2. Request a full refund</b> of the unused ticket to your original form of payment. Refunds are processed within 7 days.<br>\n <b>3. Receive an airBaltic gift voucher</b> worth 120% of the ticket price, valid for 12 months.</td></tr>\n<tr><td style=\"padding:0 24px 22px 24px;\"><a href=\"https://example.com/airbaltic/rebook?ref=M3QZ8V\" style=\"background:#132a5e;color:#ffffff;text-decoration:none;font-weight:bold;font-size:13px;padding:11px 20px;\">Choose a new flight</a> &nbsp; <a href=\"https://example.com/airbaltic/refund?ref=M3QZ8V\" style=\"color:#132a5e;font-size:13px;\">Request refund</a></td></tr>\n<tr><td style=\"padding:0 24px 18px 24px;font-size:12px;line-height:18px;color:#707070;\">If you take no action, your booking will remain on hold. You may be entitled to compensation and assistance under Regulation (EC) No 261/2004 &ndash; <a href=\"https://example.com/airbaltic/passenger-rights\">read about your rights</a>. If you booked through a travel agency, please contact the agency directly.</td></tr>\n<tr><td style=\"padding:14px 24px;background:#132a5e;color:#c6cde0;font-size:10px;line-height:15px;\">AS Air Baltic Corporation, Tehnikas iela 3, Lidosta \"R&#299;ga\", M&#257;rupes novads, LV-1053, Latvia &middot; Reg. No. 40003245752<br>This is an automatically generated message sent to alex.traveller@example.com. Please do not reply.</td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "BT651",
+        "from": "RIX",
+        "to": "LGW",
+        "departureDate": "2027-02-14",
+        "departureTime": "07:45",
+        "arrivalDate": "2027-02-14",
+        "arrivalTime": "08:35",
+        "status": "cancelled",
+        "bookingReference": "M3QZ8V"
+      }
+    ]
+  }
+}

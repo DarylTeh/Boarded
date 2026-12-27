@@ -1,0 +1,37 @@
+{
+  "id": "f11-ethiopian-overnight-connection-text",
+  "basedOn": "Ethiopian Airlines GDS-style \"E-Ticket Receipt / Itinerary\" plain-text e-mail, overnight long-haul to Addis Ababa then an onward connection (DDMMMYY dates, 4-digit times, \"ARR 26FEB\" next-day marker, fare calculation line); text only; layout confidence medium",
+  "sender": "Ethiopian Airlines <noreply@ethiopianairlines.com>",
+  "subject": "Ethiopian Airlines E-Ticket Receipt - PNR: BWQKLD",
+  "receivedAt": "2027-01-11T15:54:00Z",
+  "content": {
+    "text": "                     ETHIOPIAN AIRLINES\n               ELECTRONIC TICKET ITINERARY / RECEIPT\n                  THE NEW SPIRIT OF AFRICA\n                   A STAR ALLIANCE MEMBER\n\nNAME: TRAVELLER/ALEX MR                 BOOKING REF (PNR): BWQKLD\nETKT NBR: 071 2417709479                DATE OF ISSUE: 11JAN27\nISSUING AIRLINE: ETHIOPIAN AIRLINES     ISSUING OFFICE: ET WEB LON\nFQTV: ET 0114482076 (SHEBAMILES BLUE)   IATA: 91200046\n\n--------------------------------------------------------------------\nFROM / TO              FLIGHT  CL  DATE     DEP   ARR   BAG  ST  FARE BASIS\n--------------------------------------------------------------------\nLONDON LHR             ET 701  T   25FEB27  2110  0650  2PC  OK  TLOWGB\nTERMINAL 2                                        ARR 26FEB27\nADDIS ABABA ADD                                   B787-9  DURATION 07:40\nTERMINAL 2\n\nADDIS ABABA ADD        ET 308  T   26FEB27  1025  1230  2PC  OK  TLOWGB\nTERMINAL 2                                        ARR 26FEB27\nNAIROBI NBO                                       B737-8  DURATION 02:05\nJOMO KENYATTA TERMINAL 1A\n--------------------------------------------------------------------\nSEATS: ET 701 33K / ET 308 19A        MEAL: STANDARD\nNOT VALID BEFORE: 25FEB27             NOT VALID AFTER: 25FEB28\n\nFARE CALCULATION: LON ET X/ADD ET NBO 312.50NUC312.50END ROE0.787431\nFARE:        GBP 246.00\nTAXES:       GBP 88.00GB  GBP 58.13UB  GBP 161.00YQ  GBP 3.90ET\nTOTAL:       GBP 557.03\nFORM OF PAYMENT: CC VI XXXXXXXXXXXX1846\nENDORSEMENTS: NON END/CHNG FEE APPLY/REF FEE APPLY\n\nAT CHECK-IN, PLEASE SHOW A PICTURE IDENTIFICATION AND THE DOCUMENT\nYOU GAVE FOR REFERENCE AT RESERVATION TIME. CHECK-IN COUNTERS CLOSE\n60 MINUTES BEFORE DEPARTURE. ONLINE CHECK-IN OPENS 48 HOURS BEFORE\nDEPARTURE AT https://example.com/ethiopian/checkin\n\nTRANSIT PASSENGERS WITH A CONNECTION OF 8 TO 24 HOURS IN ADDIS ABABA\nMAY BE ELIGIBLE FOR TRANSIT ACCOMMODATION. YOUR CONNECTION TIME IS\n03:35 AND DOES NOT QUALIFY.\n\nNOTICE: CARRIAGE AND OTHER SERVICES PROVIDED BY THE CARRIER ARE\nSUBJECT TO CONDITIONS OF CARRIAGE, WHICH ARE HEREBY INCORPORATED BY\nREFERENCE. THESE CONDITIONS MAY BE OBTAINED FROM THE ISSUING CARRIER.\nIF THE PASSENGER'S JOURNEY INVOLVES AN ULTIMATE DESTINATION OR STOP\nIN A COUNTRY OTHER THAN THE COUNTRY OF DEPARTURE THE MONTREAL\nCONVENTION OR THE WARSAW CONVENTION MAY BE APPLICABLE.\n\nETHIOPIAN AIRLINES GROUP, BOLE INTERNATIONAL AIRPORT, P.O. BOX 1755,\nADDIS ABABA, ETHIOPIA",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "ET701",
+        "from": "LHR",
+        "to": "ADD",
+        "departureDate": "2027-02-25",
+        "departureTime": "21:10",
+        "arrivalDate": "2027-02-26",
+        "arrivalTime": "06:50",
+        "status": "confirmed",
+        "bookingReference": "BWQKLD"
+      },
+      {
+        "flightNumber": "ET308",
+        "from": "ADD",
+        "to": "NBO",
+        "departureDate": "2027-02-26",
+        "departureTime": "10:25",
+        "arrivalDate": "2027-02-26",
+        "arrivalTime": "12:30",
+        "status": "confirmed",
+        "bookingReference": "BWQKLD"
+      }
+    ]
+  }
+}

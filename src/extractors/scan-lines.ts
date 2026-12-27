@@ -22,6 +22,8 @@ export interface LineFacts {
   replaces: 'departure' | 'arrival' | null;
   /** A departure time given as what was planned; used when the flight has no other. */
   former: string | null;
+  /** Under a heading such as "Previous flight": what the booking used to be. */
+  superseded: boolean;
 }
 
 const CODESHARE = /code-?share|marketed as|also sold as|sold as/i;
@@ -48,6 +50,12 @@ const META =
   /\b(booking|reservation|confirmation) (reference|ref|code|number|no)\b|\bticket (number|#)|\be-?ticket number|\bmembership\b|\bfrequent fl[iy]er\b|\bmanage booking\b|^dear\b|\bconfirmation #/i;
 const PAIRS = /\b(previous|original|old)\b.{0,40}\b(new|revised|updated)\b/i;
 const STATUS = /^(?:status\s*:?\s+)?(cancell?ed|delayed|rescheduled|confirmed)$/i;
+/** A column header: "Scheduled   New estimated time". */
+const PAIRS_HEADER = /^(scheduled|planned)\b.{0,20}\b(new|revised|updated|estimated)\b/i;
+const OLD_SECTION =
+  /^(your )?(previous|original|old|former|cancell?ed)\b.{0,12}\b(flights?|itinerary|schedule|booking|times?)\b.{0,24}$/i;
+const NEW_SECTION =
+  /^(your )?(new|revised|updated|current)\b.{0,12}\b(flights?|itinerary|schedule|booking|times?)\b.{0,24}$/i;
 const UPDATE = /^(?:new|revised|updated|estimated)\s+(departure|arrival)\b/i;
 /** "(previously 16:05)": what a value used to be is not the value. */
 const SUPERSEDED = /\(?\b(?:previously|formerly|originally|was|instead of)\b[^)\n]*\)?/gi;
@@ -97,10 +105,13 @@ export function readLines(
   let skipDates = false;
   let skipTimes = false;
   let pairs = false;
+  let superseded = false;
   return lines.map((written) => {
     const line = written.replace(SUPERSEDED, ' ');
     const short = line.trim();
-    pairs ||= PAIRS.test(line);
+    pairs ||= PAIRS.test(line) || PAIRS_HEADER.test(short);
+    if (OLD_SECTION.test(short) && !/^cancel/i.test(short)) superseded = true;
+    else if (NEW_SECTION.test(short) || HEADING.test(short)) superseded = false;
     const old = OLD_VALUE.test(short);
     const notFlight = old || NOT_THE_FLIGHT.test(line) || skipDates;
     const noClock = notFlight || skipTimes || (OTHER_CLOCK.test(line) && !ABOUT_TIMES.test(line));
@@ -125,6 +136,7 @@ export function readLines(
       heading: HEADING.test(short),
       meta: META.test(line),
       pairs,
+      superseded,
       former: FORMER.test(written) ? (clockTimes(written, context.reference)[0] ?? null) : null,
       replaces:
         (UPDATE.exec(short)?.[1]?.toLowerCase() as 'departure' | 'arrival' | undefined) ?? null,

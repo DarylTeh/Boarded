@@ -53,13 +53,22 @@ const LEADING = /^([A-Z]{3})(?=$|\s+\d|\s*[·•|:–-]|\s+[A-Z][a-z])/;
 /** A ticket printed in capitals: "SINGAPORE SIN  TG 404". */
 const AFTER_CITY = /^[A-Z][A-Z .'/-]{2,30}?\s([A-Z]{3})(?=\s|$)/;
 
+/** "Palma, Mallorca · PMI": the code closes the line after a separator. */
+const TRAILING = /[·•|]\s*([A-Z]{3})$/;
+/** "19:05 MIA". */
+const AFTER_TIME = /^\d{1,2}[:.]\d{2}(?:\s?[ap]m)?\s+([A-Z]{3})(?=\s|$)/i;
+
 /** Airport codes written on a line, in order. Only codes of real airports are returned. */
 export function airportCodesIn(line: string): string[] {
   const bracketed = [...line.matchAll(BRACKETED)].map((m) => m[1]).filter(known);
   if (bracketed.length) return bracketed;
   const pair = PAIR.exec(line);
   if (pair && bare(pair[1]) && bare(pair[2])) return [pair[1], pair[2]];
-  const single = LEADING.exec(line)?.[1] ?? AFTER_CITY.exec(line)?.[1];
+  const single =
+    LEADING.exec(line)?.[1] ??
+    AFTER_CITY.exec(line)?.[1] ??
+    TRAILING.exec(line.trim())?.[1] ??
+    AFTER_TIME.exec(line.trim())?.[1];
   return bare(single) ? [single] : [];
 }
 

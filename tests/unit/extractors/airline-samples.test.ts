@@ -52,6 +52,22 @@ describe('held-out airline-style emails', () => {
   });
 });
 
+/**
+ * A third set, also written blind, scored after the fixes above and before any of its own: 13 of
+ * 20 exact, which is the fairest measure so far of a layout never seen. Its causes were then fixed.
+ */
+describe('fresh airline-style emails', () => {
+  const samples = loadSamples('data/airline-fresh');
+
+  it('has the whole fresh set', () => {
+    expect(samples.length).toBe(20);
+  });
+
+  it.each(samples.map((sample) => [sample.id, sample] as const))('reads %s', (_, sample) => {
+    expect(checkSample(sample).problems).toEqual([]);
+  });
+});
+
 describe('look-alikes that are not flights or times', () => {
   it.each([
     'Flight time 3H35M',

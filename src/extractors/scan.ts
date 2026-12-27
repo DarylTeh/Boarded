@@ -29,6 +29,8 @@ interface Block {
   filled: number;
   complete: boolean;
   departureDate: string | null;
+  /** The day the flight lands, for a connection that prints no date of its own. */
+  lastDate: string | null;
   lastLine: number;
 }
 
@@ -113,6 +115,7 @@ function readBlock(
   anchor: number,
   flight: string,
   floor: number,
+  inherited: string | null,
 ): Block | null {
   const other = (line: number) => (facts[line]?.flights ?? []).some((f) => f !== flight);
   const same = (line: number) => (facts[line]?.flights ?? []).includes(flight);
@@ -121,6 +124,8 @@ function readBlock(
   while (start - 1 >= Math.max(floor, anchor - LINES_ABOVE)) {
     const above = facts[start - 1];
     if (!above || other(start - 1) || above.heading || above.meta) break;
+    // What the flight used to be is not part of what it is now.
+    if (above.superseded !== facts[anchor]?.superseded) break;
     start--;
   }
 
@@ -165,9 +170,19 @@ function readBlock(
   const besideArrival = (line: number) =>
     !!arrives && line === arrives.line && line !== departs?.line;
   const own = dates.filter((d) => !d.value.arrivalOnly && !besideArrival(d.line));
-  const departure = departs ? closest(own, departs.line, false) : (own[0] ?? null);
-  const departureDate = departure?.value.date ?? null;
+  // The departure's date is printed before the arrival time; one further down is another flight's.
+  const reach =
+    arrives && arrives.line > (departs?.line ?? 0) ? arrives.line : (departs?.line ?? 0) + 1;
+  const early = own.filter((d) => d.line <= reach);
+  const departure = departs
+    ? closest(early.length ? early : own, departs.line, false)
+    : (own[0] ?? null);
+  const departureDate = departure?.value.date ?? (dates.length ? null : inherited);
   let arrivalDate: string | null = null;
+  if (arrives && !departure && departureDate) {
+    const marked = nextDay.some((line) => line >= arrives.line && line <= arrives.line + NEAR);
+    arrivalDate = marked ? addDays(departureDate, 1) : departureDate;
+  }
   if (arrives && departure && departureDate) {
     const later = dates.filter(
       (d) =>
@@ -201,6 +216,7 @@ function readBlock(
         filled,
         complete: filled === parts.length,
         departureDate,
+        lastDate: arrivalDate ?? departureDate,
         lastLine: Math.max(anchor, ...used),
       }
     : null;
@@ -219,7 +235,13 @@ export function scanItinerary(
     for (const flight of fact.flights) {
       const earlier = found.filter((entry) => entry.flight === flight);
       if (line < floor && earlier.length) continue;
-      const block = readBlock(lines, facts, line, flight, floor);
+      // What the booking used to be is skipped when the same flight is given again as it is now.
+      const restated = facts.some((other) => !other.superseded && other.flights.includes(flight));
+      if (fact.superseded && restated) continue;
+      // A connection printed straight after another flight flies on the day that one lands.
+      const before = found.at(-1)?.block;
+      const inherited = before && line - before.lastLine <= LINES_ABOVE ? before.lastDate : null;
+      const block = readBlock(lines, facts, line, flight, floor, inherited);
       if (!block) continue;
       const repeat = earlier.find((entry) => entry.block.departureDate === block.departureDate);
       const partial = earlier.find((entry) => !entry.block.complete);
