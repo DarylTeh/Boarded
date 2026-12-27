@@ -31,12 +31,12 @@ const SampleSchema = z.strictObject({
 });
 export type Sample = z.infer<typeof SampleSchema>;
 
-export function loadSamples(): Sample[] {
-  if (!existsSync(SAMPLES_DIR)) return [];
-  return readdirSync(SAMPLES_DIR)
+export function loadSamples(dir: string = SAMPLES_DIR): Sample[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
     .filter((file) => file.endsWith('.json'))
     .sort()
-    .map((file) => SampleSchema.parse(JSON.parse(readFileSync(`${SAMPLES_DIR}/${file}`, 'utf8'))));
+    .map((file) => SampleSchema.parse(JSON.parse(readFileSync(`${dir}/${file}`, 'utf8'))));
 }
 
 const read = (flight: ExtractedFlight): ExpectedFlight => ({

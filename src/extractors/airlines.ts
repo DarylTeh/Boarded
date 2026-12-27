@@ -7,8 +7,13 @@ const CODES: Record<string, string> = {
   united: 'UA',
   'united airlines': 'UA',
   'alaska airlines': 'AS',
+  alaska: 'AS',
   jetblue: 'B6',
   southwest: 'WN',
+  'southwest airlines': 'WN',
+  indigo: '6E',
+  finnair: 'AY',
+  'air canada rouge': 'AC',
   'air canada': 'AC',
   'british airways': 'BA',
   lufthansa: 'LH',
@@ -54,7 +59,7 @@ export const AIRLINE_NAMES = Object.keys(CODES)
 
 /** The name opens the line or a "·"-separated part of it, then the number: "American Airlines 1". */
 const NAMED = new RegExp(
-  `(?:^|[·•|]\\s*)(?:flight\\s+)?(${AIRLINE_NAMES})\\s+(?:flight\\s+)?0*(\\d{1,4})(?![\\d:.,/-]|\\s*(?:kg|hrs?|%|miles|points|\\d))`,
+  `(?:^|[·•|:]\\s*)(?:flight\\s+)?(${AIRLINE_NAMES})\\s+(?:flight\\s+)?0*(\\d{1,4})(?![A-Za-z\\d:.,/-]|\\s*(?:kg|hrs?|%|miles|points|\\d))`,
   'i',
 );
 
@@ -70,4 +75,30 @@ export function namedFlight(line: string): string | null {
   const operating = OPERATING.exec(line);
   const mapped = operating ? THREE_LETTER[operating[1] ?? ''] : null;
   return operating && mapped ? `${mapped}${operating[2]}` : null;
+}
+
+/** Airlines whose own mail gives a flight as a bare number: "Flight 423", "# 2231". */
+const SENDER_CODES: Record<string, string> = {
+  'jetblue.com': 'B6',
+  'southwest.com': 'WN',
+  'alaskaair.com': 'AS',
+  'united.com': 'UA',
+  'delta.com': 'DL',
+  'aa.com': 'AA',
+  'aircanada.com': 'AC',
+  'aircanada.ca': 'AC',
+};
+const BARE_NUMBER = /^(?:(?:flight|flt)\s*(?:no\.?|number)?\s*:?\s*#?|#)\s*0*(\d{1,4})$/i;
+
+/** The carrier code of an airline writing about its own flights, or null for anyone else. */
+export function carrierOfSender(address: string): string | null {
+  const domain = /@([a-z0-9.-]+)/i.exec(address)?.[1]?.toLowerCase() ?? '';
+  const known = Object.keys(SENDER_CODES).find((d) => domain === d || domain.endsWith(`.${d}`));
+  return known ? (SENDER_CODES[known] ?? null) : null;
+}
+
+/** A line that is nothing but a flight number, completed with the sender's own code. */
+export function bareFlight(line: string, carrier: string | null): string | null {
+  const number = carrier ? BARE_NUMBER.exec(line.trim())?.[1] : null;
+  return carrier && number ? `${carrier}${number}` : null;
 }

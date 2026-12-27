@@ -1,5 +1,5 @@
-import { namedFlight } from './airlines';
-import { findDates, findTimes } from './datetime';
+import { bareFlight, namedFlight } from './airlines';
+import { findDates, findTimes, type DateContext } from './datetime';
 import { airportCodesIn } from './places';
 import { flightNumbersIn } from './values';
 
@@ -20,6 +20,8 @@ export interface LineFacts {
   pairs: boolean;
   /** "New departure time: 23:55": this line's time replaces the one already read. */
   replaces: 'departure' | 'arrival' | null;
+  /** A departure time given as what was planned; used when the flight has no other. */
+  former: string | null;
 }
 
 const CODESHARE = /code-?share|marketed as|also sold as|sold as/i;
@@ -30,51 +32,68 @@ const OLD_VALUE = /^(original|previous|old|former)\b/i;
 const STOPOVER = /\b(connection|transit|layover|stop-?over)\b/i;
 /** Dates and times on these lines are about the booking or an offer, not the flight. */
 const NOT_THE_FLIGHT =
-  /\bbook(ed|ing)? (on|date|by)\b|\bbooked\b|\bissue|\bpurchase|\bpayment\b|\bpaid\b|\bcharged\b|\bexpir|\bvalid\b|\bsale\b|\boffer|travel period|\bcheck(ed)?[- ]?in\b|\boriginally\b/i;
+  /\bbook(ed|ing)? (on|date|by)\b|\bbooked\b|\bissue|\bpurchase|\bpayment\b|\bpaid\b|\bcharged\b|\bexpir|\bvalid\b|\bsale\b|\boffer|travel period|\bcheck(ed)?[- ]?in\b|\boriginally\b|\bpick-?up\b|\bdrop-?off\b|\bcheck-?out\b|\bnights?\b/i;
 /** Clock times on these lines are not departures or arrivals. */
 const OTHER_CLOCK =
   /\bduration\b|\bjourney\b|flight time|travel time|\bboarding\b|\bgate\b|bag ?drop|\bcloses?\b|\bopens?\b/i;
 const ABOUT_TIMES = /\b(depart|arriv)/i;
 /** A label alone on its line whose value, on the next line, is not the flight's. */
 const LABEL_BEFORE_DATE =
-  /^(booked on|booking date|date of (issue|booking|purchase)|issued( on)?|purchase date|payment date)\s*:?$/i;
+  /(^|[/|·]\s*)(booked( on)?|booking date|date of (issue|booking|purchase)|issued( on)?|purchase date|payment date|statement date|payment due date)\s*:?$/i;
 const LABEL_BEFORE_TIME = /^(boarding( time)?|gate closes|bag ?drop( closes| opens)?)\s*:?$/i;
 
 const HEADING =
-  /^(passengers?( and extras| list| details| information)?|passenger\(s\)|guest details|travell?er(\(s\)|s)?( details)?|payment( details| summary| information| receipt)?|price (summary|breakdown|& payment)|receipt details|ticket receipt|purchase summary|your purchase|what you can do next|your rights|before you (fly|go))\s*:?$/i;
+  /^(passengers?( and extras| list| details| information)?|passenger\(s\)|guest details|travell?er(\(s\)|s)?( details)?|payment( details| summary| information| receipt)?|price (summary|breakdown|& payment)|receipt details|ticket receipt|purchase summary|your purchase|what you can do next|your rights|before you (fly|go)|(hotel|car|rail|train) - .*)\s*:?$/i;
 const META =
   /\b(booking|reservation|confirmation) (reference|ref|code|number|no)\b|\bticket (number|#)|\be-?ticket number|\bmembership\b|\bfrequent fl[iy]er\b|\bmanage booking\b|^dear\b|\bconfirmation #/i;
 const PAIRS = /\b(previous|original|old)\b.{0,40}\b(new|revised|updated)\b/i;
-const STATUS = /^(?:status\s*:\s*)?(cancell?ed|delayed|rescheduled|confirmed)$/i;
+const STATUS = /^(?:status\s*:?\s+)?(cancell?ed|delayed|rescheduled|confirmed)$/i;
 const UPDATE = /^(?:new|revised|updated|estimated)\s+(departure|arrival)\b/i;
 /** "(previously 16:05)": what a value used to be is not the value. */
 const SUPERSEDED = /\(?\b(?:previously|formerly|originally|was|instead of)\b[^)\n]*\)?/gi;
+/** "Was scheduled to depart at 14:10": the only time a cancelled flight still has. */
+const FORMER = /\b(?:was|originally) scheduled to depart\b/i;
 const NEXT_DAY = /\+\s?1(?!\d)|next day|翌日/i;
 
 /** "14NOV  1225  1350" and "DEP 2150": four digits are a time only in these two settings. */
-const COMPACT_DATE = /(?<![A-Za-z0-9])\d{1,2}[A-Z]{3}(?![A-Za-z])/;
+const COMPACT_DATE = /(?<![A-Za-z0-9])\d{1,2} ?[A-Z]{3}(?![A-Za-z])/;
+const ONLY_FOUR_DIGITS = /^([01]\d|2[0-3])([0-5]\d)$/;
 const FOUR_DIGITS = /(?<![\d.:,/-])([01]\d|2[0-3])([0-5]\d)(?![\d.:,/])/g;
-const KEYED_TIME = /\b(?:DEP|ARR)\.?\s*([01]\d|2[0-3])([0-5]\d)(?!\d)/g;
+const KEYED_TIME = /\b(?:DEP|ARR|TIME)\.?\s*:?\s*([01]\d|2[0-3])([0-5]\d)(?!\d)/g;
 
-function clockTimes(line: string): string[] {
+function clockTimes(line: string, reference: string | null): string[] {
   const written = findTimes(line).map((found) => found.time);
   const keyed = [...line.matchAll(KEYED_TIME)].map((m) => `${m[1]}:${m[2]}`);
   if (written.length || keyed.length) return [...written, ...keyed];
-  if (!COMPACT_DATE.test(line)) return [];
-  const afterDate = line.slice((COMPACT_DATE.exec(line)?.index ?? 0) + 5);
-  return [...afterDate.matchAll(FOUR_DIGITS)].slice(0, 2).map((m) => `${m[1]}:${m[2]}`);
+  const alone = ONLY_FOUR_DIGITS.exec(line.trim());
+  if (alone) return [`${alone[1]}:${alone[2]}`];
+  const date = COMPACT_DATE.exec(line);
+  if (!date) return [];
+  const afterDate = line.slice(date.index + date[0].length);
+  // "20 OCT 2026": the year of the date, not a time.
+  const year = reference ? Number(reference.slice(0, 4)) : null;
+  const isYear = (digits: string) =>
+    year === null ? /^20/.test(digits) : Math.abs(Number(digits) - year) <= 1;
+  return [...afterDate.matchAll(FOUR_DIGITS)]
+    .filter((m) => !(isYear(m[0]) && /(?:^|[A-Z]{3})\s*$/.test(afterDate.slice(0, m.index))))
+    .slice(0, 2)
+    .map((m) => `${m[1]}:${m[2]}`);
 }
 
 const distinct = (values: string[]) => values.filter((v, i) => values.indexOf(v) === i);
 
-function flightsOn(line: string): string[] {
+function flightsOn(line: string, carrier: string | null): string[] {
   if (CODESHARE.test(line) || NOT_A_FLIGHT_LINE.test(line)) return [];
-  const named = namedFlight(line);
+  const named = namedFlight(line) ?? bareFlight(line, carrier);
   return distinct([...flightNumbersIn(line), ...(named ? [named] : [])]);
 }
 
-/** Reads every line once. `reference` is the local date the mail was received. */
-export function readLines(lines: string[], reference: string | null): LineFacts[] {
+/** Reads every line once. `carrier` is the sender's own airline code, when the sender is one. */
+export function readLines(
+  lines: string[],
+  context: DateContext,
+  carrier: string | null,
+): LineFacts[] {
   let skipDates = false;
   let skipTimes = false;
   let pairs = false;
@@ -89,17 +108,15 @@ export function readLines(lines: string[], reference: string | null): LineFacts[
     skipTimes = skipDates || LABEL_BEFORE_TIME.test(short);
     const stopover = STOPOVER.test(line);
     const arrivalOnly = /\barriv/i.test(line) && !/\bdepart/i.test(line);
-    let times = noClock || stopover ? [] : distinct(clockTimes(line));
-    let dates = notFlight
-      ? []
-      : findDates(line, reference).flatMap((d) => (d.date ? [d.date] : []));
+    let times = noClock || stopover ? [] : distinct(clockTimes(line, context.reference));
+    let dates = notFlight ? [] : findDates(line, context).flatMap((d) => (d.date ? [d.date] : []));
     if (pairs) {
       // The first of two is the superseded value.
       if (times.length === 2) times = times.slice(1);
       if (dates.length === 2) dates = dates.slice(1);
     }
     return {
-      flights: flightsOn(line),
+      flights: flightsOn(line, carrier),
       airports: stopover || old ? [] : airportCodesIn(line),
       times,
       dates: dates.map((date) => ({ date, arrivalOnly })),
@@ -108,6 +125,7 @@ export function readLines(lines: string[], reference: string | null): LineFacts[
       heading: HEADING.test(short),
       meta: META.test(line),
       pairs,
+      former: FORMER.test(written) ? (clockTimes(written, context.reference)[0] ?? null) : null,
       replaces:
         (UPDATE.exec(short)?.[1]?.toLowerCase() as 'departure' | 'arrival' | undefined) ?? null,
     };

@@ -1,7 +1,8 @@
-// Prints how the extractor reads each synthetic airline email. Usage: tsx scripts/airline-samples.ts
+// Prints how the extractor reads each synthetic airline email.
+// Usage: tsx scripts/airline-samples.ts [samples-dir]
 import { checkSample, loadSamples } from '../tests/unit/extractors/samples';
 
-const results = loadSamples().map(checkSample);
+const results = loadSamples(process.argv[2]).map(checkSample);
 for (const result of results) {
   const mark = result.problems.length ? 'FAIL' : 'ok  ';
   console.log(`${mark} ${result.id} (${result.found}/${result.expected} flights)`);

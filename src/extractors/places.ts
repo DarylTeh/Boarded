@@ -30,7 +30,7 @@ const NOT_BARE = new Set(
     'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC MON TUE WED THU FRI SAT SUN ' +
     'SGD USD EUR GBP AUD MYR THB IDR JPY HKD CNY INR NZD CAD CHF KRW PHP VND TWD AED QAR ' +
     'THE AND FOR YOU ALL NEW ONE PER END BAG OFF DAY NOT ANY OUT VIA NON TAX FEE PAX ADT CHD ' +
-    'INF DEP ARR ECO PNR PDF ETA GMT UTC NUC ROE EXP VAT GST APD PSC TKT REF STD ETD STA'
+    'INF DEP ARR NVB NVA ECO PNR PDF ETA GMT UTC NUC ROE EXP VAT GST APD PSC TKT REF STD ETD STA'
   ).split(' '),
 );
 
@@ -46,7 +46,8 @@ const bare = (code: string | undefined): code is string => known(code) && !NOT_B
 /** True for a code that can stand without brackets and still be read as an airport. */
 export const isBareAirport = (code: string): boolean => bare(code);
 
-const BRACKETED = /[(（]\s*([A-Z]{3})\s*[)）]/g;
+/** "(SIN)" and "(SIN/Changi)". */
+const BRACKETED = /[(（]\s*([A-Z]{3})\s*[)）/]/g;
 const PAIR = /(?<![A-Za-z])([A-Z]{3})\s*(?:-|–|—|→|✈|>|\bto\b)\s*([A-Z]{3})(?![A-Za-z])/;
 const LEADING = /^([A-Z]{3})(?=$|\s+\d|\s*[·•|:–-]|\s+[A-Z][a-z])/;
 /** A ticket printed in capitals: "SINGAPORE SIN  TG 404". */
@@ -74,13 +75,31 @@ function cityAt(words: string[], from: number): { places: Place[]; used: number 
   return null;
 }
 
+/** "Ninoy Aquino Intl": two words in a row that only one airport's name contains. */
+function byAirportName(words: string[]): string | null {
+  for (let i = 0; i + 1 < words.length; i++) {
+    const [first = '', second = ''] = words.slice(i, i + 2);
+    if (first.length < 4 || second.length < 4 || GENERIC.has(first) || GENERIC.has(second))
+      continue;
+    const matches = PLACES.filter((place) => plain(place.name).includes(`${first} ${second}`));
+    if (matches.length === 1) return matches[0]?.iata ?? null;
+  }
+  return null;
+}
+
 /**
  * The airport a line names without giving its code, such as "Heathrow (London)" or "SEATTLE".
  * The line must open with a city, or carry one in brackets, and the rest of the line has to leave
  * exactly one of that city's airports standing. Anything less certain resolves to nothing.
  */
 export function airportNamed(line: string): string | null {
-  const text = line.replace(LABEL, '');
+  // A printed ticket keeps the place in its first column.
+  const text =
+    line
+      .trim()
+      .replace(LABEL, '')
+      .trim()
+      .split(/\s{2,}|\t/)[0] ?? '';
   const words = plain(text).split(' ').filter(Boolean);
   if (!words.length || words.length > MAX_WORDS) return null;
   let found = cityAt(words, 0);
@@ -94,7 +113,7 @@ export function airportNamed(line: string): string | null {
       break;
     }
   }
-  if (!found) return null;
+  if (!found) return byAirportName(words);
   const { places } = found;
   if (places.length === 1) return places[0]?.iata ?? null;
   const hints = words.filter((w) => w.length >= 4 && !GENERIC.has(w) && !cityWords.includes(w));

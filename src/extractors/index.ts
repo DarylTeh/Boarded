@@ -5,7 +5,8 @@ import type {
   MessageRef,
 } from '../shared/contracts';
 import { buildFlight, evidence, type MessageFacts } from './build';
-import { findTime } from './datetime';
+import { carrierOfSender } from './airlines';
+import { findTime, slashOrder } from './datetime';
 import { htmlToText } from './html';
 import { prepare } from './prepare';
 import { scanItinerary } from './scan';
@@ -50,8 +51,9 @@ function worth(segments: Segment[]): [number, number] {
  * Most airlines lay a flight out as a block of text with no labels. That reading replaces the
  * labelled one only when it recovers more of the itinerary.
  */
-function preferScan(parsed: Parsed, lines: string[], receivedAt: string): Parsed {
-  const scanned = scanItinerary(lines, receivedAt.slice(0, 10));
+function preferScan(parsed: Parsed, lines: string[], ref: MessageRef): Parsed {
+  const context = { reference: ref.receivedAt.slice(0, 10), slash: slashOrder(lines.join('\n')) };
+  const scanned = scanItinerary(lines, context, carrierOfSender(ref.sender));
   if (!scanned.length) return parsed;
   const [whole, fields] = worth(scanned);
   const [heldWhole, heldFields] = worth(parsed.segments);
@@ -118,11 +120,7 @@ function extractBody(ref: MessageRef, body: string): ExtractedFlight[] {
   const sender = senderRule(ref.sender) ?? senderRule(originalSender ?? '');
   if (!bookingReference && !sender && !CONTEXT.test(everything)) return [];
 
-  const parsed = preferScan(
-    parseSegments(lines, !!(bookingReference || sender)),
-    lines,
-    ref.receivedAt,
-  );
+  const parsed = preferScan(parseSegments(lines, !!(bookingReference || sender)), lines, ref);
   // "Book now" also appears in footers, so it only rejects mail that lays out no itinerary.
   const departureLine = lines.some((l) => /^(departure|departs|departing)\b[^:]{0,20}:/i.test(l));
   const itinerary =

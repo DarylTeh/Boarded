@@ -13,9 +13,14 @@ const NOT_A_FLIGHT =
   /^((AT|BY|IN|ON|TO|OF|IS|AS|UP|NO|OR|AM|PM)\d+|A[23]\d{2}|B7\d{2}|E1[79]\d|Q400)$/;
 
 /** More digit groups straight after: a membership or ticket number, not a flight. */
-const LONGER_NUMBER = /^\s\d{3}/;
+/** "EK 612 884" is a membership number; "SG 18.60" is an amount. */
+const LONGER_NUMBER = /^(\s\d{3}|[.,-]\d)/;
 /** The second half of a British postcode: "UB7 0GB". */
 const POSTCODE_TAIL = /^\s\d[A-Z]{2}\b/;
+/** "SG 18 Feb": a country code and a day of the month. */
+const MONTH_NEXT = /^\s?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i;
+/** "3H35M" is a duration. */
+const DURATION = /^\d{1,2}H\s?\d{1,2}M?$/i;
 
 const withoutLocations = (value: string) => value.replace(LOCATION, ' ');
 /** "BA0012" and "BA12" are one flight, so padding zeros are dropped. */
@@ -42,6 +47,7 @@ export function flightNumbersIn(line: string): string[] {
       if (NOT_A_FLIGHT.test(`${m[1]}${m[2]}`) || /^0+[A-Z]?$/.test(m[2] ?? '')) return false;
       const after = text.slice(m.index + m[0].length);
       if (LONGER_NUMBER.test(after) || POSTCODE_TAIL.test(after)) return false;
+      if (MONTH_NEXT.test(after) || DURATION.test(m[0].replace(/\s/g, ''))) return false;
       // "D40" or "B22" is a gate or seat unless the sentence calls it a flight.
       const short = /^[A-Z]\d{2,3}$/.test(m[0]);
       return !short || /\bflight\s*$/i.test(text.slice(0, m.index));

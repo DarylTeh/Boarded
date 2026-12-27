@@ -1,0 +1,37 @@
+{
+  "id": "h11-cebupacific-return",
+  "basedOn": "Cebu Pacific \"Itinerary Receipt\" booking confirmation e-mail (12-hour AM/PM times, booking date block, add-ons and payment tables); layout confidence medium",
+  "sender": "Cebu Pacific Air <itinerary@cebupacificair.com>",
+  "subject": "Your Cebu Pacific Itinerary Receipt - B7WQ2K",
+  "receivedAt": "2026-05-02T12:44:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta charset=\"utf-8\"><title>Itinerary Receipt</title></head>\n<body style=\"margin:0;padding:0;background:#f0f0f0;\">\n<div style=\"display:none;font-size:1px;color:#f0f0f0;\">Booking confirmed! Reference B7WQ2K. Check in online from 7 days up to 1 hour before your flight.</div>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\">\n<table width=\"640\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;\">\n<tr><td style=\"background:#ffd300;padding:14px 22px;\"><table width=\"100%\"><tr><td><img src=\"https://example.com/5j/cebpac-logo.png\" width=\"150\" height=\"38\" alt=\"Cebu Pacific\"></td><td align=\"right\" style=\"font-size:20px;font-weight:bold;color:#0b5fa5;\">ITINERARY RECEIPT</td></tr></table></td></tr>\n<tr><td style=\"padding:18px 22px 8px 22px;\">\n <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr>\n <td valign=\"top\" width=\"50%\" style=\"font-size:12px;line-height:19px;\">Booking Reference:<br><span style=\"font-size:28px;font-weight:bold;color:#0b5fa5;letter-spacing:3px;\">B7WQ2K</span><br>Status: <b style=\"color:#3f9c35;\">CONFIRMED</b></td>\n <td valign=\"top\" width=\"50%\" style=\"font-size:12px;line-height:19px;\">Booking Date: Sat. May 02, 2026<br>Booked via: Website (SG)<br>Contact: ALEX TRAVELLER<br>alex.traveller@example.com</td></tr></table></td></tr>\n<tr><td style=\"padding:8px 22px;\"><div style=\"background:#0b5fa5;color:#ffffff;font-weight:bold;padding:7px 10px;\">FLIGHT DETAILS</div>\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border:1px solid #cfd8e0;border-top:0;font-size:12px;\">\n <tr style=\"background:#eaf2f8;font-weight:bold;\"><td width=\"16%\">Flight No.</td><td width=\"42%\">Departure</td><td width=\"42%\">Arrival</td></tr>\n <tr><td valign=\"top\"><b>5J 814</b><br>Airbus A321neo<br><span style=\"color:#777777;\">Fare: GO Basic</span></td>\n  <td valign=\"top\"><b>Singapore - Changi Airport</b><br>Terminal 4<br>Sat. Jul 11, 2026 &bull; <b>12:35 AM</b></td>\n  <td valign=\"top\"><b>Manila - Ninoy Aquino Intl</b><br>Terminal 3<br>Sat. Jul 11, 2026 &bull; <b>4:15 AM</b></td></tr>\n <tr><td colspan=\"3\" style=\"border-top:1px dashed #cfd8e0;padding:0;font-size:1px;line-height:1px;\">&nbsp;</td></tr>\n <tr><td valign=\"top\"><b>5J 813</b><br>Airbus A321neo<br><span style=\"color:#777777;\">Fare: GO Easy</span></td>\n  <td valign=\"top\"><b>Manila - Ninoy Aquino Intl</b><br>Terminal 3<br>Sat. Jul 18, 2026 &bull; <b>7:55 PM</b></td>\n  <td valign=\"top\"><b>Singapore - Changi Airport</b><br>Terminal 4<br>Sat. Jul 18, 2026 &bull; <b>11:40 PM</b></td></tr></table>\n <div style=\"font-size:11px;color:#777777;padding-top:4px;\">Route codes: SIN-MNL / MNL-SIN. All times are local. Check-in counters open 3 hours and close strictly 1 hour before departure.</div></td></tr>\n<tr><td style=\"padding:8px 22px;\"><div style=\"background:#0b5fa5;color:#ffffff;font-weight:bold;padding:7px 10px;\">GUEST DETAILS</div>\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border:1px solid #cfd8e0;border-top:0;font-size:12px;\">\n <tr style=\"background:#eaf2f8;font-weight:bold;\"><td>Guest Name</td><td>Flight</td><td>Seat</td><td>Baggage</td><td>Add-ons</td></tr>\n <tr><td rowspan=\"2\" valign=\"top\">1. TRAVELLER / ALEX MR<br>Go Rewards: 6012 4477 0938</td><td>5J 814</td><td>22D</td><td>7 kg hand-carry only</td><td>CEB Flexi</td></tr>\n <tr><td>5J 813</td><td>18A</td><td>7 kg hand-carry + 20 kg checked</td><td>Hot meal (Chicken Adobo), Travel Insurance</td></tr></table></td></tr>\n<tr><td style=\"padding:8px 22px;\"><div style=\"background:#0b5fa5;color:#ffffff;font-weight:bold;padding:7px 10px;\">PAYMENT DETAILS</div>\n <table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border:1px solid #cfd8e0;border-top:0;font-size:12px;\">\n <tr><td>Base Fare</td><td align=\"right\">SGD 128.00</td></tr>\n <tr><td>Fuel Surcharge</td><td align=\"right\">SGD 34.00</td></tr>\n <tr><td>Baggage / Seats / Meals / Insurance</td><td align=\"right\">SGD 61.50</td></tr>\n <tr><td>SG Passenger Service &amp; Security Fee, Aviation Levy</td><td align=\"right\">SGD 65.20</td></tr>\n <tr><td>PH Passenger Service Charge</td><td align=\"right\">SGD 22.40</td></tr>\n <tr><td>Admin Fee</td><td align=\"right\">SGD 6.00</td></tr>\n <tr style=\"font-weight:bold;background:#fff8d6;\"><td>TOTAL AMOUNT PAID</td><td align=\"right\">SGD 317.10</td></tr>\n <tr><td colspan=\"2\" style=\"color:#777777;\">Paid 02 May 2026 8:42 PM via Credit Card (Visa ending 3350). Official receipt no. 5J-OR-260502-774120.</td></tr></table></td></tr>\n<tr><td style=\"padding:10px 22px;\"><table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td width=\"50%\" style=\"padding-right:5px;\"><a href=\"https://example.com/5j/addons\"><img src=\"https://example.com/5j/promo-baggage.png\" width=\"293\" height=\"100\" alt=\"Add baggage now, save up to 40%\" border=\"0\"></a></td><td width=\"50%\" style=\"padding-left:5px;\"><a href=\"https://example.com/5j/seatsale\"><img src=\"https://example.com/5j/promo-piso.png\" width=\"293\" height=\"100\" alt=\"7.7 Seat Sale - fly from SGD 1 base fare\" border=\"0\"></a></td></tr></table></td></tr>\n<tr><td style=\"padding:10px 22px 20px 22px;font-size:10px;line-height:15px;color:#777777;\">REMINDERS: Present this itinerary receipt and a valid passport at check-in. Name changes are not permitted. Flight changes may be made up to 2 hours before the flight, subject to rebooking fees and fare difference. Philippine eTravel registration is required within 72 hours before arrival in Manila.<br><br>Cebu Air, Inc., Cebu Pacific Building, Domestic Road, Barangay 191, Zone 20, Pasay City 1301, Philippines. VAT REG TIN 000-948-229-000. This is a system-generated message; please do not reply. <a href=\"https://example.com/5j/terms\">Conditions of Carriage</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "5J814",
+        "from": "SIN",
+        "to": "MNL",
+        "departureDate": "2026-07-11",
+        "departureTime": "00:35",
+        "arrivalDate": "2026-07-11",
+        "arrivalTime": "04:15",
+        "status": "confirmed",
+        "bookingReference": "B7WQ2K"
+      },
+      {
+        "flightNumber": "5J813",
+        "from": "MNL",
+        "to": "SIN",
+        "departureDate": "2026-07-18",
+        "departureTime": "19:55",
+        "arrivalDate": "2026-07-18",
+        "arrivalTime": "23:40",
+        "status": "confirmed",
+        "bookingReference": "B7WQ2K"
+      }
+    ]
+  }
+}

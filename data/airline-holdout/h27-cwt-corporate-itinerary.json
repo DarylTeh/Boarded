@@ -1,0 +1,59 @@
+{
+  "id": "h27-cwt-corporate-itinerary",
+  "basedOn": "Corporate travel agency (CWT-style, Sabre/Amadeus generated) plain-text itinerary with air, hotel and car segments, agency trip locator plus per-airline references; layout confidence medium",
+  "sender": "CWT Itinerary <itinerary@mycwt.com>",
+  "subject": "CWT Itinerary for TRAVELLER/ALEX MR - 20 OCT 2026 SIN FRA - Trip Locator ZKJ4PW",
+  "receivedAt": "2026-09-28T07:45:00Z",
+  "content": {
+    "text": "**********************************************************************\nCWT ITINERARY                                   STATUS: TICKETED\n**********************************************************************\n\nTRAVELLER       : TRAVELLER/ALEX MR\nCOMPANY         : EXAMPLE HOLDINGS PTE LTD\nCOST CENTRE     : 40417-EU-SALES\nTRIP LOCATOR    : ZKJ4PW\nDATE ISSUED     : 28 SEP 2026\nTRAVEL ARRANGER : TRAVEL DESK <traveldesk@example.com>\nAGENT           : SIN/KT   CWT SINGAPORE\n\nPlease check all details and advise CWT immediately of any discrepancy.\nManage this trip on myCWT: https://example.com/cwt/trip/ZKJ4PW\n\n----------------------------------------------------------------------\nAIR - TUESDAY 20 OCT 2026\n----------------------------------------------------------------------\nLUFTHANSA                       LH 779           ECONOMY / CLASS M\nAIRLINE REFERENCE : LH/7HQ2MK                    STATUS: CONFIRMED\n\nDEPART : SINGAPORE CHANGI (SIN)         TERMINAL 2      20 OCT  2355\nARRIVE : FRANKFURT INTL (FRA)           TERMINAL 1      21 OCT  0640\nDURATION 12:45   NON-STOP   EQUIPMENT: AIRBUS A350-900   MEAL: DINNER\nSEAT 32C CONFIRMED   BAGGAGE: 1PC   FREQUENT FLYER: LH 992004177265108\nE-TICKET: 220 2417 768 440\n\n----------------------------------------------------------------------\nAIR - WEDNESDAY 21 OCT 2026\n----------------------------------------------------------------------\nLUFTHANSA                       LH 800           ECONOMY / CLASS M\nAIRLINE REFERENCE : LH/7HQ2MK                    STATUS: CONFIRMED\n\nDEPART : FRANKFURT INTL (FRA)           TERMINAL 1      21 OCT  0905\nARRIVE : STOCKHOLM ARLANDA (ARN)        TERMINAL 5      21 OCT  1110\nDURATION 02:05   NON-STOP   EQUIPMENT: AIRBUS A320NEO    MEAL: SNACK\nSEAT 11D CONFIRMED   BAGGAGE: 1PC\nE-TICKET: 220 2417 768 440\n\n----------------------------------------------------------------------\nHOTEL - WEDNESDAY 21 OCT 2026                              5 NIGHTS\n----------------------------------------------------------------------\nHARBOUR QUAY HOTEL STOCKHOLM\nSTRANDVAGEN 99, 114 56 STOCKHOLM         TEL: +46 8 555 0142\nCHECK-IN  : 21 OCT 2026   FROM 1500\nCHECK-OUT : 26 OCT 2026   BY 1200\nCONFIRMATION : 88417266      RATE: SEK 2190.00 PER NIGHT   CORPORATE RATE\nGUARANTEE : VI XXXXXXXXXXXX0417   CANCEL BY 1800 20 OCT 2026 LOCAL TIME\n\n----------------------------------------------------------------------\nCAR - THURSDAY 22 OCT 2026\n----------------------------------------------------------------------\nEUROPCAR   STOCKHOLM CITY CENTRAL STATION\nPICK-UP  : 22 OCT 2026  0830      DROP-OFF : 23 OCT 2026  1800\nCAR TYPE : CDMR COMPACT MANUAL    CONFIRMATION : 1104772098SE\nRATE     : SEK 640.00 DAILY  UNLIMITED KM\n\n----------------------------------------------------------------------\nAIR - MONDAY 26 OCT 2026\n----------------------------------------------------------------------\nBRITISH AIRWAYS                 BA 781           ECONOMY / CLASS B\nAIRLINE REFERENCE : BA/R4TZ9W                    STATUS: CONFIRMED\n\nDEPART : STOCKHOLM ARLANDA (ARN)        TERMINAL 2      26 OCT  1710\nARRIVE : LONDON HEATHROW (LHR)          TERMINAL 5      26 OCT  1855\nDURATION 02:45   NON-STOP   EQUIPMENT: AIRBUS A320       MEAL: REFRESHMENTS\nSEAT 9F CONFIRMED    BAGGAGE: 1PC\nE-TICKET: 125 2417 768 441\n\n----------------------------------------------------------------------\nAIR - MONDAY 26 OCT 2026\n----------------------------------------------------------------------\nBRITISH AIRWAYS                 BA 011           ECONOMY / CLASS B\nAIRLINE REFERENCE : BA/R4TZ9W                    STATUS: CONFIRMED\n\nDEPART : LONDON HEATHROW (LHR)          TERMINAL 5      26 OCT  2105\nARRIVE : SINGAPORE CHANGI (SIN)         TERMINAL 1      27 OCT  1755\nDURATION 12:50   NON-STOP   EQUIPMENT: AIRBUS A380-800   MEAL: DINNER\nSEAT 41K CONFIRMED   BAGGAGE: 1PC   FREQUENT FLYER: BA 61204477\nE-TICKET: 125 2417 768 441\n\n----------------------------------------------------------------------\nTICKET / INVOICE INFORMATION\n----------------------------------------------------------------------\nTICKET 220 2417768440   LH   SIN-FRA-ARN        SGD 2104.30\nTICKET 125 2417768441   BA   ARN-LHR-SIN        SGD 1877.90\nCWT TRANSACTION FEE                             SGD   45.00\nTOTAL CHARGED TO VI XXXXXXXXXXXX0417            SGD 4027.20\nINVOICE NO. SG-26-0928-55180\n\nFARE RULES: LH - CHANGES PERMITTED SGD 250 / NON-REFUNDABLE.\n            BA - CHANGES PERMITTED SGD 300 / REFUND FEE SGD 450.\nPOLICY: LOWEST LOGICAL FARE ACCEPTED. APPROVED BY TRAVEL DESK 28 SEP 2026.\n\n----------------------------------------------------------------------\nGENERAL INFORMATION\n----------------------------------------------------------------------\nALL TIMES SHOWN ARE LOCAL. CHECK-IN CLOSES 60 MINUTES BEFORE DEPARTURE\nFOR INTERNATIONAL FLIGHTS. SCHENGEN ENTRY: PASSPORT MUST BE VALID FOR\n3 MONTHS BEYOND 26 OCT 2026. UK ETA REQUIRED FOR TRANSIT VIA LHR.\n\n24-HOUR EMERGENCY SERVICE: +65 6555 0100 (QUOTE TRIP LOCATOR ZKJ4PW)\n\nCWT - CARLSON WAGONLIT TRAVEL. THIS ITINERARY WAS GENERATED AUTOMATICALLY.\nTHIS E-MAIL AND ANY ATTACHMENT ARE CONFIDENTIAL AND INTENDED SOLELY FOR\nalex.traveller@example.com.\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "LH779",
+        "from": "SIN",
+        "to": "FRA",
+        "departureDate": "2026-10-20",
+        "departureTime": "23:55",
+        "arrivalDate": "2026-10-21",
+        "arrivalTime": "06:40",
+        "status": "confirmed",
+        "bookingReference": "7HQ2MK"
+      },
+      {
+        "flightNumber": "LH800",
+        "from": "FRA",
+        "to": "ARN",
+        "departureDate": "2026-10-21",
+        "departureTime": "09:05",
+        "arrivalDate": "2026-10-21",
+        "arrivalTime": "11:10",
+        "status": "confirmed",
+        "bookingReference": "7HQ2MK"
+      },
+      {
+        "flightNumber": "BA781",
+        "from": "ARN",
+        "to": "LHR",
+        "departureDate": "2026-10-26",
+        "departureTime": "17:10",
+        "arrivalDate": "2026-10-26",
+        "arrivalTime": "18:55",
+        "status": "confirmed",
+        "bookingReference": "R4TZ9W"
+      },
+      {
+        "flightNumber": "BA11",
+        "from": "LHR",
+        "to": "SIN",
+        "departureDate": "2026-10-26",
+        "departureTime": "21:05",
+        "arrivalDate": "2026-10-27",
+        "arrivalTime": "17:55",
+        "status": "confirmed",
+        "bookingReference": "R4TZ9W"
+      }
+    ]
+  }
+}

@@ -113,7 +113,11 @@ export function sentencesIn(text: string): { text: string; list: ListContext }[]
     // Rejoin hard-wrapped prose, as sentencesOf does, but never across a list boundary.
     const wrapped =
       previous && i > 0 && list === context[i - 1] && /[a-z,]$/.test(lines[i - 1] ?? '');
-    if (wrapped && /^[a-z]/.test(line)) {
+    // A line that stops on a joining word was cut by the wrap, whatever the next one starts with.
+    const cut = / (?:to|the|a|an|of|from|for|and|in|on|at|your|our|with|that)$/.test(
+      lines[i - 1] ?? '',
+    );
+    if (wrapped && (/^[a-z]/.test(line) || (cut && /^[A-Z][a-z]/.test(line)))) {
       const [head, ...rest] = line.split(/(?<=[.!?])\s+/);
       previous.text += ` ${head}`;
       out.push(...rest.filter(Boolean).map((t) => ({ text: t, list })));

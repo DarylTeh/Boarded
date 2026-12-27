@@ -1,10 +1,10 @@
-// Prints an airline sample the way the extractor sees it. Usage: tsx scripts/sample-text.ts <id-prefix> [text|html]
+// Prints an airline sample the way the extractor sees it. Usage: tsx scripts/sample-text.ts <id-prefix> [text|html] [samples-dir]
 import { htmlToText } from '../src/extractors/html';
 import { prepare } from '../src/extractors/prepare';
 import { loadSamples } from '../tests/unit/extractors/samples';
 
-const [prefix = '', part = 'html'] = process.argv.slice(2);
-for (const sample of loadSamples().filter((s) => s.id.startsWith(prefix))) {
+const [prefix = '', part = 'html', dir] = process.argv.slice(2);
+for (const sample of loadSamples(dir).filter((s) => s.id.startsWith(prefix))) {
   const body =
     part === 'text' || !sample.content.html
       ? (sample.content.text ?? '')

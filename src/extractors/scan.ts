@@ -1,4 +1,4 @@
-import { addDays } from './datetime';
+import { addDays, type DateContext } from './datetime';
 import { airportNamed } from './places';
 import { readLines, type LineFacts } from './scan-lines';
 import type { Segment } from './segments';
@@ -12,7 +12,7 @@ import type { Segment } from './segments';
  * been seen. Lines about the booking itself, offers, check-in and boarding are left out.
  */
 
-const LINES_ABOVE = 8;
+const LINES_ABOVE = 12;
 const LINES_BELOW = 18;
 /** After the last time, an arrival date or a status may still follow. */
 const GRACE = 3;
@@ -51,9 +51,13 @@ function route(
   for (let line = start; line <= end; line++) {
     for (const value of facts[line]?.airports ?? []) coded.push({ line, value });
   }
-  const pair = firstTwo(coded.filter((code) => beside(code.line))) ?? firstTwo(coded);
-  if (pair) return pair;
-  // No codes: fall back on airports the lines name, such as "Heathrow (London)".
+  const labelled = labelledRoute(lines, facts, start, end);
+  if (labelled) return labelled;
+  const besideTimes =
+    firstTwo(coded.filter((code) => beside(code.line))) ??
+    firstTwo(coded.filter((code) => times.some((t) => Math.abs(t.line - code.line) <= 2 * NEAR)));
+  if (besideTimes) return besideTimes;
+  // Next, airports the lines beside the times name, such as "Heathrow (London)".
   const named: Placed<string>[] = [];
   for (let line = start; line <= end; line++) {
     if (!beside(line)) continue;
@@ -61,7 +65,8 @@ function route(
     const value = codes[0] ?? airportNamed(lines[line] ?? '');
     if (value) named.push({ line, value });
   }
-  const both = firstTwo(named);
+  // Last, codes anywhere in the block: a route in a heading or a footnote.
+  const both = firstTwo(named) ?? firstTwo(coded);
   if (both) return both;
   const only = named[0];
   if (!only) return [null, null];
@@ -70,6 +75,29 @@ function route(
   const isArrival =
     !!second && Math.abs(only.line - second.line) < Math.abs(only.line - (times[0]?.line ?? 0));
   return isArrival ? [null, only.value] : [only.value, null];
+}
+
+const FROM_LABEL = /^(from|depart(ure|s|ing)?|origin)\s*:/i;
+const TO_LABEL = /^(to|arriv(al|e|es|ing)|destination)\s*:/i;
+
+/** "Departure: Manila - Ninoy Aquino Intl": lines that say which end they are. */
+function labelledRoute(
+  lines: string[],
+  facts: LineFacts[],
+  start: number,
+  end: number,
+): [string, string] | null {
+  let from: string | null = null;
+  let to: string | null = null;
+  for (let line = start; line <= end; line++) {
+    const text = (lines[line] ?? '').trim();
+    const isFrom = FROM_LABEL.test(text);
+    if (!isFrom && !TO_LABEL.test(text)) continue;
+    const place = facts[line]?.airports[0] ?? airportNamed(text);
+    if (isFrom) from ??= place ?? null;
+    else to ??= place ?? null;
+  }
+  return from && to && from !== to ? [from, to] : null;
 }
 
 const closest = <T>(items: Placed<T>[], line: number, preferLater: boolean): Placed<T> | null =>
@@ -101,6 +129,7 @@ function readBlock(
   const codes = new Set<string>();
   const nextDay: number[] = [];
   let status: string | null = null;
+  let former: Placed<string> | null = null;
   let limit = anchor + LINES_BELOW;
   let stop = Number.POSITIVE_INFINITY;
   let end = start;
@@ -127,18 +156,22 @@ function readBlock(
     for (const value of fact.dates) dates.push({ line, value });
     if (fact.nextDay) nextDay.push(line);
     status ??= fact.status;
+    if (fact.former) former ??= { line, value: fact.former };
     if (!settled && times.length >= 2 && codes.size >= 2 && dates.length) stop = line + GRACE;
   }
 
-  const [departs, arrives] = times;
-  const own = dates.filter((d) => !d.value.arrivalOnly);
+  const [departs = former ?? undefined, arrives] = times;
+  // A date printed beside the arrival time, on a line of its own, is the arrival's.
+  const besideArrival = (line: number) =>
+    !!arrives && line === arrives.line && line !== departs?.line;
+  const own = dates.filter((d) => !d.value.arrivalOnly && !besideArrival(d.line));
   const departure = departs ? closest(own, departs.line, false) : (own[0] ?? null);
   const departureDate = departure?.value.date ?? null;
   let arrivalDate: string | null = null;
   if (arrives && departure && departureDate) {
     const later = dates.filter(
       (d) =>
-        (d.line > departure.line || d.value.arrivalOnly) &&
+        (d.line > departure.line || d.value.arrivalOnly || besideArrival(d.line)) &&
         d.value.date >= departureDate &&
         d.value.date <= addDays(departureDate, 2),
     );
@@ -173,9 +206,13 @@ function readBlock(
     : null;
 }
 
-/** Flights laid out as blocks of text. `reference` is the local date the mail was received. */
-export function scanItinerary(lines: string[], reference: string | null): Segment[] {
-  const facts = readLines(lines, reference);
+/** Flights laid out as blocks of text. `carrier` is the sender's own code, if it is an airline. */
+export function scanItinerary(
+  lines: string[],
+  context: DateContext,
+  carrier: string | null,
+): Segment[] {
+  const facts = readLines(lines, context, carrier);
   const found: { flight: string; block: Block }[] = [];
   let floor = 0;
   facts.forEach((fact, line) => {

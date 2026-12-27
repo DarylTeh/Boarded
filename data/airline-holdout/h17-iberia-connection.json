@@ -1,0 +1,37 @@
+{
+  "id": "h17-iberia-connection",
+  "basedOn": "Iberia \"Booking confirmation / Confirmacion de reserva\" e-mail (5-character booking code, \"h\" suffixed times, Iberia Express operated feeder leg, long-haul arriving next day); layout confidence medium-low",
+  "sender": "Iberia <confirmacion@iberia.com>",
+  "subject": "Iberia booking confirmation KW8DR | London - Buenos Aires",
+  "receivedAt": "2026-06-11T18:02:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta charset=\"iso-8859-1\"><title>Iberia - Booking confirmation</title></head>\n<body style=\"margin:0;background:#f0f0f0;font-family:Arial,Verdana,sans-serif;font-size:13px;color:#333333;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Your purchase is complete. Booking code KW8DR. Check in online from 24 hours before your flight.</div>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\">\n<table width=\"620\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;\">\n<tr><td style=\"padding:16px 22px;border-bottom:3px solid #d7192d;\"><img src=\"https://example.com/ib/iberia-logo.png\" width=\"130\" height=\"34\" alt=\"IBERIA\"></td><td align=\"right\" style=\"padding:16px 22px;border-bottom:3px solid #d7192d;\"><img src=\"https://example.com/ib/oneworld.png\" width=\"34\" height=\"34\" alt=\"oneworld\"></td></tr>\n<tr><td colspan=\"2\" style=\"padding:22px 22px 6px 22px;font-size:20px;color:#d7192d;\">Your booking is confirmed</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 16px 22px;line-height:20px;\">Dear Mr. Traveller,<br>Thank you for choosing Iberia. Your purchase was completed on 11/06/2026 and your electronic tickets have been issued.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 18px 22px;\">\n <table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"background:#f7f7f7;border:1px solid #e1e1e1;\"><tr>\n <td>Booking code<br><span style=\"font-size:24px;font-weight:bold;color:#d7192d;letter-spacing:2px;\">KW8DR</span></td>\n <td>Purchase date<br><b>11 Jun 2026</b></td>\n <td>Status<br><b>Confirmed and paid</b></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:15px;font-weight:bold;\">Outbound: London &rarr; Buenos Aires &nbsp;<span style=\"font-weight:normal;color:#777777;\">Wednesday, 09 Sep 2026</span></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 18px 22px;\">\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:12px;\" border=\"1\" bordercolor=\"#e1e1e1\">\n <tr bgcolor=\"#f7f7f7\"><th align=\"left\">Flight</th><th align=\"left\">Departure</th><th align=\"left\">Arrival</th><th align=\"left\">Cabin</th><th align=\"left\">Operated by</th></tr>\n <tr><td><b>IB3167</b></td><td><b>16:10 h</b><br>09 Sep 2026<br>London (LHR)<br>Heathrow, Terminal 5</td><td><b>19:35 h</b><br>09 Sep 2026<br>Madrid (MAD)<br>Adolfo Su&aacute;rez Madrid-Barajas, Terminal 4</td><td>Economy<br>Optimal (N)</td><td>Iberia Express</td></tr>\n <tr><td colspan=\"5\" bgcolor=\"#fff8e5\">Connection in Madrid: 4 h 20 min. Change from Terminal 4 to Terminal 4S (allow 30 minutes).</td></tr>\n <tr><td><b>IB6841</b></td><td><b>23:55 h</b><br>09 Sep 2026<br>Madrid (MAD)<br>Adolfo Su&aacute;rez Madrid-Barajas, Terminal 4S</td><td><b>07:35 h</b><br>10 Sep 2026<br>Buenos Aires (EZE)<br>Ministro Pistarini, Terminal A</td><td>Economy<br>Optimal (N)</td><td>Iberia</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:15px;font-weight:bold;\">Passengers</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 18px 22px;\">\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:12px;\" border=\"1\" bordercolor=\"#e1e1e1\">\n <tr bgcolor=\"#f7f7f7\"><th align=\"left\">Passenger</th><th align=\"left\">Ticket no.</th><th align=\"left\">Iberia Plus</th><th align=\"left\">Baggage</th><th align=\"left\">Seats</th></tr>\n <tr><td>TRAVELLER / ALEX MR</td><td>075-2417782209</td><td>IB 61204477</td><td>1 x 23 kg + cabin bag 10 kg</td><td>IB3167: 17C<br>IB6841: 38L</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:15px;font-weight:bold;\">Price breakdown</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 18px 22px;\">\n <table width=\"100%\" cellpadding=\"5\" cellspacing=\"0\" style=\"font-size:12px;\">\n <tr><td>Fare</td><td align=\"right\">412,00 GBP</td></tr>\n <tr><td>Carrier surcharge</td><td align=\"right\">96,00 GBP</td></tr>\n <tr><td>Taxes and airport charges</td><td align=\"right\">137,45 GBP</td></tr>\n <tr><td>Seat reservation</td><td align=\"right\">31,00 GBP</td></tr>\n <tr><td style=\"border-top:1px solid #333333;\"><b>Total</b></td><td align=\"right\" style=\"border-top:1px solid #333333;\"><b>676,45 GBP</b></td></tr>\n <tr><td colspan=\"2\" style=\"color:#777777;\">Payment: MASTERCARD ************4402. You will earn 1.648 Avios with this trip.</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 18px 22px;\"><a href=\"https://example.com/ib/stopover-hola-madrid\"><img src=\"https://example.com/ib/banner-holamadrid.jpg\" width=\"576\" height=\"110\" alt=\"Stopover Hola Madrid: stay up to 9 nights at no extra fare\" border=\"0\"></a></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 22px;background:#333333;color:#cccccc;font-size:10px;line-height:15px;\">Check-in closes 60 minutes before departure for long-haul flights and 45 minutes before for flights within Europe. Boarding closes 20 minutes before departure.<br>IBERIA L&Iacute;NEAS A&Eacute;REAS DE ESPA&Ntilde;A, S.A. Operadora, Sociedad Unipersonal. Calle Mart&iacute;nez Villergas 49, 28027 Madrid. C.I.F. A85850394. Please do not reply to this e-mail.<br><a href=\"https://example.com/ib/manage?code=KW8DR\" style=\"color:#cccccc;\">Manage your booking</a> | <a href=\"https://example.com/ib/conditions\" style=\"color:#cccccc;\">Conditions of carriage</a> | <a href=\"https://example.com/ib/privacy\" style=\"color:#cccccc;\">Privacy</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "IB3167",
+        "from": "LHR",
+        "to": "MAD",
+        "departureDate": "2026-09-09",
+        "departureTime": "16:10",
+        "arrivalDate": "2026-09-09",
+        "arrivalTime": "19:35",
+        "status": "confirmed",
+        "bookingReference": "KW8DR"
+      },
+      {
+        "flightNumber": "IB6841",
+        "from": "MAD",
+        "to": "EZE",
+        "departureDate": "2026-09-09",
+        "departureTime": "23:55",
+        "arrivalDate": "2026-09-10",
+        "arrivalTime": "07:35",
+        "status": "confirmed",
+        "bookingReference": "KW8DR"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "h10-chinaairlines-itr-text",
+  "basedOn": "China Airlines plain-text \"ELECTRONIC TICKET PASSENGER ITINERARY/RECEIPT\" (classic Amadeus ITR: city names only, DDMMM dates without year, HHMM times, IATA codes only in the fare calculation line); layout confidence medium-high",
+  "sender": "China Airlines <eticket@china-airlines.com>",
+  "subject": "CHINA AIRLINES E-TICKET ITINERARY RECEIPT TRAVELLER/ALEX MR 09NOV SIN",
+  "receivedAt": "2026-10-02T04:17:00Z",
+  "content": {
+    "text": "                ELECTRONIC TICKET\n          PASSENGER ITINERARY/RECEIPT\n\nCHINA AIRLINES                        DATE: 02 OCT 2026\nINTERNET SALES SIN                   AGENT: 0001WS\nSINGAPORE                             NAME: TRAVELLER/ALEX MR\nIATA       : 323 9001 4\nTELEPHONE  : 65 6737 2211             FQTV: CI WB4418827\n\nISSUING AIRLINE                 : CHINA AIRLINES\nTICKET NUMBER                   : ETKT 297 2417740912\nBOOKING REF : AMADEUS: 3TNXQL, AIRLINE: CI/3TNXQL\n\nFROM /TO        FLIGHT  CL DATE   DEP      FARE BASIS    NVB    NVA   BAG  ST\n\nSINGAPORE       CI 0754 Q  09NOV  1425     QLX6MSG              09NOV 2PC  OK\nCHANGI\nTERMINAL:3\nTAIPEI TAIWAN                     ARRIVAL TIME: 1915   ARRIVAL DATE: 09NOV\nTAOYUAN INTL\nTERMINAL:1\n\nTAIPEI TAIWAN   CI 0008 Q  09NOV  2335     QLX6MSG              09NOV 2PC  OK\nTAOYUAN INTL\nTERMINAL:2\nLOS ANGELES                       ARRIVAL TIME: 1910   ARRIVAL DATE: 09NOV\nINTL\nTERMINAL:B\n\nAT CHECK-IN, PLEASE SHOW A PICTURE IDENTIFICATION AND THE DOCUMENT YOU GAVE\nFOR REFERENCE AT RESERVATION TIME\n\nENDORSEMENTS  : NONEND/NONRERTE/RFND FEE APPLY\nPAYMENT       : CC VI XXXXXXXXXXXX6093 EXP XXXX\n\nFARE CALCULATION   :SIN CI X/TPE CI LAX Q9.00 512.00NUC521.00END ROE1.343210\n\nAIR FARE           : SGD     700.00\nTAX                : SGD     10.80L7     SGD     46.40SG     SGD      9.00OP\n                     SGD      7.70XA     SGD      9.60XY     SGD      8.30YC\n                     SGD    214.00YQ\nTOTAL              : SGD    1005.80\n\nFLIGHT(S) CALCULATED EMISSIONS IS 1182.44 KG CO2 PER PASSENGER\nSOURCE: ICAO CARBON EMISSIONS CALCULATOR\n\nNOTICE\nCARRIAGE AND OTHER SERVICES PROVIDED BY THE CARRIER ARE SUBJECT TO CONDITIONS\nOF CARRIAGE, WHICH ARE HEREBY INCORPORATED BY REFERENCE. THESE CONDITIONS MAY\nBE OBTAINED FROM THE ISSUING CARRIER.\n\nTHE ITINERARY/RECEIPT CONSTITUTES THE PASSENGER TICKET FOR THE PURPOSES OF\nARTICLE 3 OF THE WARSAW CONVENTION, EXCEPT WHERE THE CARRIER DELIVERS TO THE\nPASSENGER ANOTHER DOCUMENT COMPLYING WITH THE REQUIREMENTS OF ARTICLE 3.\n\nCHECK-IN COUNTERS CLOSE 60 MINUTES BEFORE DEPARTURE. US-BOUND PASSENGERS\nPLEASE COMPLETE ESTA AT LEAST 72 HOURS BEFORE DEPARTURE.\nMANAGE YOUR TRIP: https://example.com/ci/manage?pnr=3TNXQL\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "CI754",
+        "from": "SIN",
+        "to": "TPE",
+        "departureDate": "2026-11-09",
+        "departureTime": "14:25",
+        "arrivalDate": "2026-11-09",
+        "arrivalTime": "19:15",
+        "status": "confirmed",
+        "bookingReference": "3TNXQL"
+      },
+      {
+        "flightNumber": "CI8",
+        "from": "TPE",
+        "to": "LAX",
+        "departureDate": "2026-11-09",
+        "departureTime": "23:35",
+        "arrivalDate": "2026-11-09",
+        "arrivalTime": "19:10",
+        "status": "confirmed",
+        "bookingReference": "3TNXQL"
+      }
+    ]
+  }
+}
