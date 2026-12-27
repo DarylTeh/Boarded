@@ -1,0 +1,26 @@
+{
+  "id": "15-jal-eticket-text",
+  "basedOn": "Japan Airlines international booking \"ご予約・ご購入完了のお知らせ / Reservation and purchase completed\" plain-text bilingual email (Japanese date 2026年9月5日(土), JL036 zero-padded, 発/着 markers); medium-low confidence",
+  "sender": "JAL International <jal_int_ticket@jal.com>",
+  "subject": "【JAL国際線】ご予約・ご購入完了のお知らせ / Reservation and Purchase Completed [ZL6RMK]",
+  "receivedAt": "2026-07-21T04:10:00Z",
+  "content": {
+    "text": "＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝\nJAL国際線　ご予約・ご購入完了のお知らせ\nJAL International Flights - Reservation and Purchase Completed\n＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝\n\nALEX TRAVELLER 様\n\nいつもJALグループをご利用いただきありがとうございます。\n以下の内容でご予約・ご購入を承りました。\nThank you for choosing Japan Airlines. Your reservation and purchase have been completed as follows.\n\n■予約番号 / Reservation number : ZL6RMK\n■購入日 / Date of purchase     : 2026年7月21日\n■航空券番号 / Ticket number     : 131-2456098812\n■JMBお得意様番号 / JMB number  : 302 114 778\n\n■ご旅程 / Itinerary\n──────────────────────────────\n[1] 2026年9月5日(土) / 05SEP(SAT)   JL036 便\n    シンガポール(SIN) チャンギ国際空港 第1ターミナル   21:50発\n    SINGAPORE(SIN) CHANGI T1                              DEP 2150\n    東京(羽田)(HND) 第3ターミナル   05:40着 (翌日 9月6日)\n    TOKYO HANEDA(HND) T3                                  ARR 0540+1 (06SEP)\n    クラス / Class : エコノミー Economy (Q)\n    予約状況 / Status : OK\n    機材 / Aircraft : 787-9\n    座席 / Seat : 45A\n    無料手荷物許容量 / Baggage : 2PC (23kg)\n──────────────────────────────\n\n■お支払い / Payment\n運賃 / Fare                 SGD 455.00\n税金・料金等 / Taxes etc.   SGD 121.30\n合計 / Total                SGD 576.30\nクレジットカード / Credit card : VISA ****4242\n\n■ご注意 / Notes\n・ご出発の60分前までに搭乗手続きをお済ませください。\n  Please complete check-in at least 60 minutes before departure.\n・オンラインチェックインは出発の24時間前から可能です。\n  Online check-in is available from 24 hours before departure.\n・時刻はすべて現地時間です。 All times are local.\n\n【PR】 東京 ⇔ ホノルル 往復 98,000円から (ご搭乗期間 2026年10月1日～12月15日)\n\n日本航空株式会社 / Japan Airlines Co., Ltd.\n〒140-8637 東京都品川区東品川2-4-11 野村不動産天王洲ビル\nこのメールは送信専用です。 This is a send-only e-mail address.\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "JL36",
+        "from": "SIN",
+        "to": "HND",
+        "departureDate": "2026-09-05",
+        "departureTime": "21:50",
+        "arrivalDate": "2026-09-06",
+        "arrivalTime": "05:40",
+        "status": "confirmed",
+        "bookingReference": "ZL6RMK"
+      }
+    ]
+  }
+}

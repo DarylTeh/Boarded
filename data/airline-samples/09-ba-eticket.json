@@ -1,0 +1,26 @@
+{
+  "id": "09-ba-eticket",
+  "basedOn": "British Airways \"Your e-ticket receipt\" email (\"BA0012 | World Traveller | Confirmed\" header rows, Depart/Arrive lines with \"22 Aug 2026 23:15\"); medium-high confidence",
+  "sender": "British Airways e-ticket <BA.e-ticket@email.ba.com>",
+  "subject": "Your e-ticket receipt X9BRT4: 22 Aug 2026 23:15",
+  "receivedAt": "2026-07-04T19:55:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"font-family:Verdana,Arial,sans-serif;font-size:12px;color:#333;\">\n<div style=\"display:none;font-size:1px;\">Thank you for booking with British Airways. Booking reference X9BRT4.</div>\n<table width=\"640\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"padding:10px 0;\"><img src=\"https://example.com/img/ba-logo.png\" width=\"200\" height=\"32\" alt=\"British Airways\"></td><td align=\"right\"><a href=\"https://example.com/ba/mmb?ref=X9BRT4\">Manage My Booking</a></td></tr>\n<tr><td colspan=\"2\" style=\"border-top:3px solid #075aaa;padding-top:14px;\">\n<h1 style=\"font-size:20px;color:#075aaa;font-weight:normal;\">Your e-ticket receipt</h1>\n<p>Booking reference: <b>X9BRT4</b></p>\n<p>Dear Mr Traveller,</p>\n<p>Thank you for booking with British Airways.</p>\n<p><b>Ticket Type: e-ticket</b><br>This is your e-ticket receipt. Your ticket is held in our systems, you will not receive a paper ticket for your booking.</p>\n<h2 style=\"font-size:15px;color:#075aaa;\">Your Itinerary</h2>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border:1px solid #ccc;\">\n<tr bgcolor=\"#e8eef5\"><td colspan=\"2\"><b>BA0012</b> | British Airways | World Traveller | Confirmed</td></tr>\n<tr valign=\"top\"><td width=\"50%\"><b>Depart</b><br>22 Aug 2026 23:15<br>Singapore (Changi) (Singapore)<br>Terminal 1</td>\n<td width=\"50%\"><b>Arrive</b><br>23 Aug 2026 05:55<br>Heathrow (London)<br>Terminal 5</td></tr>\n<tr><td colspan=\"2\" style=\"font-size:11px;\">Baggage allowance: 1 bag at 23kg (51lbs) &nbsp;|&nbsp; Hand baggage: 1 handbag/laptop bag, plus 1 additional cabin bag</td></tr>\n</table>\n<h2 style=\"font-size:15px;color:#075aaa;\">Passenger list</h2>\n<table width=\"100%\" cellpadding=\"4\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#ccc;\"><tr bgcolor=\"#e8eef5\"><td>Passenger</td><td>Ticket Number(s)</td><td>Executive Club</td></tr><tr><td>MR ALEX TRAVELLER</td><td>125-2390118456</td><td>Blue 60412289</td></tr></table>\n<h2 style=\"font-size:15px;color:#075aaa;\">Payment Information</h2>\n<table width=\"100%\" cellpadding=\"3\"><tr><td>Payment Type</td><td>Visa Personal Credit</td></tr><tr><td>Card Number</td><td>************4242</td></tr><tr><td>Payment Date</td><td>4 Jul 2026</td></tr>\n<tr><td>Fare Details</td><td>SGD 498.00</td></tr><tr><td>Government, authority and airport charges</td><td>SGD 71.80</td></tr><tr><td>Carrier imposed charge</td><td>SGD 210.00</td></tr><tr><td><b>Payment Total</b></td><td><b>SGD 779.80</b></td></tr></table>\n<p style=\"font-size:11px;\">Endorsements: Pax carrier restriction apply penalty applies. Fare basis: NLXSG1. Date of issue 04JUL26, issued by British Airways, IATA number 91-2 0123 4.</p>\n<p>Check-in online at ba.com from 24 hours before your flight departs. Holidays from &pound;399pp &ndash; <a href=\"https://example.com/ba/holidays\">book a BA Holiday to New York by 31 Jul 2026</a>.</p>\n</td></tr>\n<tr><td colspan=\"2\" style=\"font-size:10px;color:#777;border-top:1px solid #ccc;padding-top:10px;\">British Airways Plc, registered office: Waterside, PO Box 365, Harmondsworth, UB7 0GB. Registered in England: 1777777. If you require further assistance you may contact us. This is an automated email sent to alex.traveller@example.com.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "BA12",
+        "from": "SIN",
+        "to": "LHR",
+        "departureDate": "2026-08-22",
+        "departureTime": "23:15",
+        "arrivalDate": "2026-08-23",
+        "arrivalTime": "05:55",
+        "status": "confirmed",
+        "bookingReference": "X9BRT4"
+      }
+    ]
+  }
+}

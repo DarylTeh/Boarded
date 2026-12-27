@@ -1,0 +1,26 @@
+{
+  "id": "10-lufthansa-booking",
+  "basedOn": "Lufthansa \"Booking details | Departure ...\" confirmation / passenger receipt email (dd.mm.yyyy dates, \"h\" after times, \"operated by\" line, +1 marker); medium confidence",
+  "sender": "Lufthansa <online@booking-lufthansa.com>",
+  "subject": "Booking details | Departure: 15 August 2026 | SIN-FRA",
+  "receivedAt": "2026-06-18T08:27:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#05164d;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Your Lufthansa booking code P2QVN8 &ndash; Singapore to Frankfurt on 15.08.2026</div>\n<table width=\"640\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#05164d\" style=\"padding:16px 20px;\"><img src=\"https://example.com/img/lh-logo.png\" width=\"160\" height=\"30\" alt=\"Lufthansa\"></td><td bgcolor=\"#05164d\" align=\"right\" style=\"padding:16px 20px;color:#fff;font-size:11px;\">A STAR ALLIANCE MEMBER</td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px;\">\n<h1 style=\"font-size:22px;\">Your booking details</h1>\n<p>Dear Mr Traveller,</p><p>Thank you for your booking. Please find your travel information and passenger receipt below.</p>\n<table width=\"100%\" cellpadding=\"8\" style=\"background:#f5f5f5;\"><tr><td>Booking code:<br><b style=\"font-size:22px;\">P2QVN8</b></td><td>Booking date:<br>18.06.2026</td><td>Ticket number:<br>220-2351987760</td></tr></table>\n<h2 style=\"font-size:16px;margin-top:22px;\">Flight information</h2>\n<table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" style=\"border-top:2px solid #05164d;border-bottom:1px solid #ccc;\">\n<tr><td colspan=\"4\"><b>Sat. 15.08.2026</b> &nbsp; Singapore &ndash; Frankfurt</td></tr>\n<tr valign=\"top\">\n<td width=\"14%\"><b>LH 779</b></td>\n<td width=\"33%\"><b>23:55 h</b><br>Singapore (SIN)<br>Changi Airport, Terminal 2</td>\n<td width=\"33%\"><b>06:45 h <span style=\"color:#d0021b;\">+1</span></b><br>Frankfurt (FRA)<br>Frankfurt Airport, Terminal 1<br><small>Arrival on 16.08.2026</small></td>\n<td width=\"20%\"><small>Economy Classic (K)<br>Status: confirmed<br>Duration 12:50 h<br>Boeing 747-8<br>operated by: Lufthansa</small></td></tr></table>\n<h2 style=\"font-size:16px;\">Passenger information</h2>\n<table width=\"100%\" cellpadding=\"5\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#ccc;font-size:12px;\">\n<tr><th align=\"left\">Passenger</th><th align=\"left\">Miles &amp; More</th><th align=\"left\">Seat</th><th align=\"left\">Baggage</th></tr>\n<tr><td>Traveller / Alex Mr</td><td>9920 0481 2277 316</td><td>38H</td><td>1 x 23 kg, carry-on 1 x 8 kg</td></tr></table>\n<h2 style=\"font-size:16px;\">Price &amp; payment</h2>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:12px;\"><tr><td>Fare</td><td align=\"right\">550,00 SGD</td></tr><tr><td>Taxes, fees &amp; surcharges</td><td align=\"right\">318,45 SGD</td></tr><tr><td><b>Total price for all passengers</b></td><td align=\"right\"><b>868,45 SGD</b></td></tr><tr><td colspan=\"2\">Payment: VISA xxxx xxxx xxxx 4242, 18.06.2026</td></tr></table>\n<p style=\"font-size:12px;\">You can check in online from 30 hours before departure (14.08.2026, 17:55 h local time).</p>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#ffad00\"><tr><td><b>Europe from 899 SGD</b> &ndash; Fly to Munich, Rome or Barcelona. Book by 30.06.2026, travel period 01.09.2026 &ndash; 31.03.2027.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 20px;font-size:10px;color:#666;\">Deutsche Lufthansa AG, Venloer Stra&szlig;e 151-153, 50672 K&ouml;ln, Germany. Registration: Amtsgericht K&ouml;ln HRB 2168. Chairman of the Supervisory Board and Executive Board details at <a href=\"https://example.com/lh/imprint\">Imprint</a>. Please do not reply to this e-mail.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "LH779",
+        "from": "SIN",
+        "to": "FRA",
+        "departureDate": "2026-08-15",
+        "departureTime": "23:55",
+        "arrivalDate": "2026-08-16",
+        "arrivalTime": "06:45",
+        "status": "confirmed",
+        "bookingReference": "P2QVN8"
+      }
+    ]
+  }
+}

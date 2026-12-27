@@ -1,0 +1,26 @@
+{
+  "id": "03-airasia-booking",
+  "basedOn": "AirAsia (airasia MOVE) \"Your booking has been confirmed\" travel itinerary with \"0815 hrs\" style times; medium confidence. Contains a deliberate <script> and onerror attribute.",
+  "sender": "AirAsia <itinerary@airasia.com>",
+  "subject": "Your AirAsia booking has been confirmed (QF6T2B)",
+  "receivedAt": "2026-04-19T14:05:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><title>AirAsia Travel Itinerary</title><script>alert(1)</script></head>\n<body style=\"font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#333;\">\n<div style=\"display:none!important;visibility:hidden;opacity:0;height:0;width:0;\">Now everyone can fly. Your booking number is QF6T2B &ndash; see your itinerary.</div>\n<center>\n<table width=\"620\" cellspacing=\"0\" cellpadding=\"0\" style=\"border:1px solid #e0e0e0;\">\n<tr><td style=\"background:#dc2e2c;padding:12px 18px;\"><img src=\"https://example.com/img/airasia-logo.png\" onerror=\"alert(1)\" width=\"96\" height=\"40\" alt=\"airasia\"></td>\n<td style=\"background:#dc2e2c;color:#fff;padding:12px 18px;\" align=\"right\">Travel Itinerary</td></tr>\n<tr><td colspan=\"2\" style=\"padding:18px;\">\n<p>Dear Alex Traveller,</p>\n<p>Your booking has been confirmed. Thank you for choosing AirAsia!</p>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"background:#f7f7f7;\">\n<tr><td>Booking number:</td><td><b style=\"font-size:20px;color:#dc2e2c;\">QF6T2B</b></td><td>Booking date:</td><td>Sun 19 Apr 2026</td></tr>\n<tr><td>Status:</td><td><b>Confirmed</b></td><td>Payment status:</td><td>Paid in full</td></tr>\n</table>\n<h3 style=\"color:#dc2e2c;\">Flight details</h3>\n<table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#ddd;\">\n<tr style=\"background:#333;color:#fff;\"><th>Flight</th><th>Depart</th><th>Arrive</th></tr>\n<tr valign=\"top\">\n<td align=\"center\"><b>AK 712</b><br><small>Airbus A320<br>Economy &ndash; Value Pack</small></td>\n<td><b>Kuala Lumpur (KUL)</b><br>Kuala Lumpur International Airport Terminal 2 (klia2)<br>Fri 05 Jun 2026, <b>0815 hrs</b> (8:15 AM)</td>\n<td><b>Singapore (SIN)</b><br>Changi Airport Terminal 4<br>Fri 05 Jun 2026, <b>0920 hrs</b> (9:20 AM)</td>\n</tr></table>\n<p><small>Bag drop counters close 60 minutes before the scheduled time of departure. Boarding gate closes 20 minutes before departure.</small></p>\n<h3 style=\"color:#dc2e2c;\">Guest details</h3>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#ddd;\">\n<tr style=\"background:#f0f0f0;\"><th align=\"left\">Guest</th><th align=\"left\">KUL - SIN</th></tr>\n<tr><td>Mr ALEX TRAVELLER<br><small>airasia rewards ID: 6078812345</small></td><td>Seat: 12A (Hot Seat)<br>Checked baggage: 20 kg<br>Carry-on: 7 kg<br>Meal: Pak Nasser's Nasi Lemak</td></tr></table>\n<h3 style=\"color:#dc2e2c;\">Payment details</h3>\n<table width=\"100%\" cellpadding=\"3\" cellspacing=\"0\">\n<tr><td>1 x Adult fare</td><td align=\"right\">129.00 MYR</td></tr>\n<tr><td>Value Pack</td><td align=\"right\">62.00 MYR</td></tr>\n<tr><td>Airport tax (PSC)</td><td align=\"right\">73.00 MYR</td></tr>\n<tr><td>Regulatory service charge</td><td align=\"right\">1.00 MYR</td></tr>\n<tr><td>Processing fee</td><td align=\"right\">8.00 MYR</td></tr>\n<tr><td><b>Total amount</b></td><td align=\"right\"><b>273.00 MYR</b></td></tr></table>\n<p><small>Paid on 19 Apr 2026, 2204 hrs via Visa ************1881.</small></p>\n<table width=\"100%\" cellpadding=\"10\" style=\"background:#fff3f3;\"><tr><td><b>BIG Sale!</b> Kuala Lumpur to Bali from MYR 199, Kuala Lumpur to Bangkok from MYR 149. Booking period 20 &ndash; 26 Apr 2026. <a href=\"https://example.com/airasia/sale\">Book now</a></td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"background:#f0f0f0;padding:12px 18px;font-size:10px;color:#777;\">AirAsia Berhad (Company No. 199301029930), RedQ, Jalan Pekeliling 5, Lapangan Terbang Antarabangsa Kuala Lumpur (klia2), 64000 KLIA, Selangor, Malaysia.<br>Please do not reply to this email. <a href=\"https://example.com/airasia/terms\">Terms and conditions of carriage</a></td></tr>\n</table></center></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "AK712",
+        "from": "KUL",
+        "to": "SIN",
+        "departureDate": "2026-06-05",
+        "departureTime": "08:15",
+        "arrivalDate": "2026-06-05",
+        "arrivalTime": "09:20",
+        "status": "confirmed",
+        "bookingReference": "QF6T2B"
+      }
+    ]
+  }
+}

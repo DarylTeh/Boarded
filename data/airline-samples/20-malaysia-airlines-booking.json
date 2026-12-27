@@ -1,0 +1,26 @@
+{
+  "id": "20-malaysia-airlines-booking",
+  "basedOn": "Malaysia Airlines \"Your booking confirmation\" email (navy header, itinerary row with \"20 Feb 2026, Fri\", Enrich block, codeshare \"marketed as\" clutter); medium confidence",
+  "sender": "Malaysia Airlines <noreply@booking.malaysiaairlines.com>",
+  "subject": "Malaysia Airlines Booking Confirmation - L3ZT8Y",
+  "receivedAt": "2026-01-15T12:41:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Arial,sans-serif;font-size:13px;color:#333;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Your flight to Kuala Lumpur is confirmed. Booking reference: L3ZT8Y</div>\n<table width=\"100%\" bgcolor=\"#eceff3\"><tr><td align=\"center\"><table width=\"620\" bgcolor=\"#fff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"padding:16px 20px;border-bottom:4px solid #c8102e;\"><img src=\"https://example.com/img/mh-logo.png\" width=\"180\" height=\"44\" alt=\"Malaysia Airlines\"></td><td align=\"right\" style=\"padding:16px 20px;border-bottom:4px solid #c8102e;font-size:11px;\">Enrich Blue<br>MH 300 418 229</td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px;\">\n<h1 style=\"font-size:22px;color:#00205b;\">Booking Confirmation</h1>\n<p>Dear Mr Alex Traveller,</p><p>Thank you for choosing Malaysia Airlines. Your booking has been confirmed and ticketed.</p>\n<table width=\"100%\" cellpadding=\"8\" bgcolor=\"#f3f5f8\"><tr><td>Booking Reference<br><b style=\"font-size:22px;color:#00205b;\">L3ZT8Y</b></td><td>Booking Date<br>15 Jan 2026, Thu</td><td>E-Ticket Number<br>232-2410556781</td></tr></table>\n<h2 style=\"font-size:16px;color:#00205b;\">Flight Itinerary</h2>\n<table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border:1px solid #d6dbe2;\">\n<tr bgcolor=\"#00205b\"><td colspan=\"4\" style=\"color:#fff;\">Departure &nbsp;|&nbsp; Singapore to Kuala Lumpur &nbsp;|&nbsp; 20 Feb 2026, Fri</td></tr>\n<tr valign=\"top\"><td width=\"20%\"><b>MH604</b><br><small>Boeing 737-800<br>Economy Basic (O)<br>Also marketed as QR5604, SQ5804</small></td>\n<td width=\"30%\"><b>09:35</b><br>Singapore (SIN)<br>Changi Airport, Terminal 2</td>\n<td width=\"30%\"><b>10:40</b><br>Kuala Lumpur (KUL)<br>Kuala Lumpur International Airport, Terminal 1</td>\n<td width=\"20%\"><small>Duration 1h 05m<br>Status: Confirmed<br>Baggage: 20kg</small></td></tr></table>\n<h2 style=\"font-size:16px;color:#00205b;\">Passenger Details</h2>\n<table width=\"100%\" cellpadding=\"5\" border=\"1\" style=\"border-collapse:collapse;border-color:#d6dbe2;font-size:12px;\"><tr><th align=\"left\">Name</th><th align=\"left\">Type</th><th align=\"left\">Seat</th><th align=\"left\">Meal</th></tr><tr><td>TRAVELLER / ALEX MR</td><td>Adult</td><td>18F</td><td>Light refreshment</td></tr></table>\n<h2 style=\"font-size:16px;color:#00205b;\">Fare Summary</h2>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:12px;\"><tr><td>Base Fare</td><td align=\"right\">SGD 58.00</td></tr><tr><td>Taxes &amp; Surcharges</td><td align=\"right\">SGD 76.50</td></tr><tr><td><b>Total Paid</b></td><td align=\"right\"><b>SGD 134.50</b></td></tr><tr><td colspan=\"2\">Payment received on 15 Jan 2026 20:40 (MYT) via Mastercard ending 5100</td></tr></table>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#00205b\" style=\"margin-top:12px;\"><tr><td style=\"color:#fff;\"><b>Time for a getaway?</b> Kuala Lumpur to Langkawi from MYR 129, Kuala Lumpur to Bali from MYR 499 all-in. Book by 31 Jan 2026.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 20px;font-size:10px;color:#777;\">Malaysia Airlines Berhad (Registration No. 201401040794), Administration Building 1, MAS Complex A, Sultan Abdul Aziz Shah Airport, 47200 Subang, Selangor. This is a computer-generated email. No signature is required.</td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "MH604",
+        "from": "SIN",
+        "to": "KUL",
+        "departureDate": "2026-02-20",
+        "departureTime": "09:35",
+        "arrivalDate": "2026-02-20",
+        "arrivalTime": "10:40",
+        "status": "confirmed",
+        "bookingReference": "L3ZT8Y"
+      }
+    ]
+  }
+}

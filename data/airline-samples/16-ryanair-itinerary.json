@@ -1,0 +1,26 @@
+{
+  "id": "16-ryanair-itinerary",
+  "basedOn": "Ryanair \"Ryanair Travel Itinerary\" email (reservation number, \"Sat, 12 Sep 26\" dates, \"Departure 06:30 hrs\", long boarding rules clutter); medium confidence",
+  "sender": "Ryanair <itinerary@ryanair.com>",
+  "subject": "Ryanair Travel Itinerary QW7L2E",
+  "receivedAt": "2026-08-03T18:36:00Z",
+  "content": {
+    "text": "RYANAIR TRAVEL ITINERARY\n\nYour reservation number is: QW7L2E\nSTATUS: CONFIRMED\nBooked: Mon, 03 Aug 26\n\nGOING OUT\nDublin (DUB) - London Stansted (STN)\nSat, 12 Sep 26\nFlight FR 206\nDeparture  DUB  06:30 hrs\nArrival    STN  07:50 hrs\n\nPASSENGER(S)\n1. Mr Alex Traveller  ADT  Seat 17C  Regular fare\n   1 Small Bag (40x20x25cm), Priority & 2 Cabin Bags\n\nPAYMENT DETAILS\nFare 24.99 EUR | Priority & 2 Cabin Bags 14.00 EUR | Seat 8.00 EUR | Total paid 46.99 EUR\nVisa XXXXXXXXXXXX4242, 03 Aug 26\n\nYOU MUST CHECK IN ONLINE AND HAVE YOUR BOARDING PASS (ON THE RYANAIR APP OR PRINTED) BEFORE ARRIVING AT THE AIRPORT.\nOnline check-in opens 24 hrs before and closes 2 hrs before scheduled departure. Boarding gate closes 30 minutes prior to departure.\n\nRyanair DAC, Airside Business Park, Swords, Co. Dublin, Ireland. Registered in Ireland No. 104547.\n",
+    "html": "<html><body style=\"font-family:Arial,sans-serif;font-size:12px;color:#073590;margin:0;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Your booking is confirmed! Reservation QW7L2E. Don't forget to check in online.</div>\n<table width=\"620\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#073590\" style=\"padding:12px 16px;\"><img src=\"https://example.com/img/ryanair-logo.png\" width=\"140\" height=\"30\" alt=\"RYANAIR\"></td><td bgcolor=\"#073590\" align=\"right\" style=\"padding:12px 16px;color:#f1c933;font-weight:bold;\">TRAVEL ITINERARY</td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px;\">\n<table width=\"100%\" cellpadding=\"8\" bgcolor=\"#f1c933\"><tr><td>YOUR RESERVATION NUMBER IS: <b style=\"font-size:20px;\">QW7L2E</b></td><td align=\"right\">STATUS: <b>CONFIRMED</b><br>Booked: Mon, 03 Aug 26</td></tr></table>\n<p><b>YOU MUST CHECK IN ONLINE AND HAVE YOUR BOARDING PASS BEFORE ARRIVING AT THE AIRPORT.</b> Check-in opens 24 hrs before departure for passengers without a reserved seat, and closes 2 hrs before.</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #073590;\">\n<tr bgcolor=\"#073590\"><td colspan=\"3\" style=\"color:#fff;padding:6px 10px;\"><b>GOING OUT</b> &nbsp; Dublin (DUB) &ndash; London Stansted (STN)</td></tr>\n<tr><td style=\"padding:10px;\" width=\"34%\">Sat, 12 Sep 26<br>Flight <b>FR 206</b></td>\n<td style=\"padding:10px;\" width=\"33%\">Departure<br><b>(DUB) 06:30 hrs</b><br>Dublin T1</td>\n<td style=\"padding:10px;\" width=\"33%\">Arrival<br><b>(STN) 07:50 hrs</b><br>London Stansted</td></tr></table>\n<h3>PASSENGER(S)</h3>\n<table width=\"100%\" cellpadding=\"5\" border=\"1\" style=\"border-collapse:collapse;border-color:#aaa;\"><tr><th align=\"left\">Name</th><th align=\"left\">Type</th><th align=\"left\">Seat</th><th align=\"left\">Products</th></tr>\n<tr><td>Mr Alex Traveller</td><td>ADT</td><td>17C</td><td>Regular fare: 1 Small Bag (40x20x25cm), Priority &amp; 2 Cabin Bags (10kg)</td></tr></table>\n<h3>PAYMENT DETAILS</h3>\n<table width=\"100%\" cellpadding=\"3\"><tr><td>Fare</td><td align=\"right\">24.99 EUR</td></tr><tr><td>Priority &amp; 2 Cabin Bags</td><td align=\"right\">14.00 EUR</td></tr><tr><td>Seat</td><td align=\"right\">8.00 EUR</td></tr><tr><td><b>Total paid</b></td><td align=\"right\"><b>46.99 EUR</b></td></tr><tr><td colspan=\"2\">Visa XXXXXXXXXXXX4242 &ndash; 03 Aug 26 19:35</td></tr></table>\n<table width=\"100%\" cellpadding=\"8\" style=\"margin-top:10px;\"><tr>\n<td width=\"33%\" bgcolor=\"#eef3fb\"><b>Car hire</b> from &euro;9/day</td><td width=\"33%\" bgcolor=\"#eef3fb\"><b>Stansted Express</b> save 25%</td><td width=\"34%\" bgcolor=\"#eef3fb\"><b>Flights to Malaga from &euro;19.99</b><br>Travel Oct &ndash; Dec 26</td></tr></table>\n<p style=\"font-size:10px;\">BOARDING: Boarding gate closes 30 minutes prior to scheduled departure. Passengers must present a valid travel document. Non-EU/EEA citizens must have their travel documents checked and boarding pass stamped at the Visa/Document Check Desk before going through airport security.</p>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:12px 16px;font-size:9px;color:#666;\">Ryanair DAC, Airside Business Park, Swords, Co. Dublin, Ireland. Registered in Ireland No. 104547. All flights are subject to Ryanair's General Terms &amp; Conditions of Carriage. Please do not reply to this email.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "FR206",
+        "from": "DUB",
+        "to": "STN",
+        "departureDate": "2026-09-12",
+        "departureTime": "06:30",
+        "arrivalDate": "2026-09-12",
+        "arrivalTime": "07:50",
+        "status": "confirmed",
+        "bookingReference": "QW7L2E"
+      }
+    ]
+  }
+}

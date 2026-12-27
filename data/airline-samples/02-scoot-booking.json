@@ -1,0 +1,26 @@
+{
+  "id": "02-scoot-booking",
+  "basedOn": "Scoot \"Your Scoot booking confirmation / itinerary\" email (yellow header, flight block with 12-hour times, add-ons and payment tables); medium confidence",
+  "sender": "Scoot <itinerary@flyscoot.com>",
+  "subject": "Your Scoot Itinerary - Booking Ref: W3HK8T",
+  "receivedAt": "2026-06-30T11:48:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body style=\"margin:0;background:#fff;font-family:Arial,sans-serif;font-size:13px;\">\n<span style=\"display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;\">Get ready to Scoot! Here is your itinerary for booking W3HK8T.</span>\n<table align=\"center\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#FFE900\" style=\"padding:14px 20px;\"><img src=\"https://example.com/img/scoot-logo.png\" alt=\"Scoot\" width=\"110\" height=\"40\"></td><td bgcolor=\"#FFE900\" align=\"right\" style=\"padding:14px 20px;font-weight:bold;\">ITINERARY</td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px;\">\n<p>Hi ALEX TRAVELLER,</p><p>Thanks for booking with Scoot! Your booking is <b style=\"color:#0a8a0a;\">CONFIRMED</b>. This is your itinerary; please present it together with your passport at check-in.</p>\n<table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border:2px solid #FFE900;\">\n<tr><td>Booking Reference<br><font size=\"5\"><b>W3HK8T</b></font></td><td>Booking Date<br><b>30 Jun 2026</b></td><td>Booking Status<br><b>Confirmed</b></td></tr></table>\n<br>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td bgcolor=\"#000000\" style=\"color:#FFE900;padding:6px 10px;font-weight:bold;\">DEPARTING FLIGHT &nbsp; Singapore &#9992; Bangkok</td></tr></table>\n<table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" border=\"0\" style=\"border:1px solid #ccc;\">\n<tr valign=\"top\">\n<td width=\"22%\"><b>TR 610</b><br>Scoot<br><font color=\"#777\">Boeing 787-9<br>Fare: Fly (Economy)</font></td>\n<td width=\"39%\"><font color=\"#777\">Departs</font><br><b>Singapore (SIN)</b><br>Changi Airport Terminal 1<br>22 Aug 2026 (Sat)<br><b>07:05 AM</b></td>\n<td width=\"39%\"><font color=\"#777\">Arrives</font><br><b>Bangkok (BKK)</b><br>Suvarnabhumi Airport<br>22 Aug 2026 (Sat)<br><b>08:35 AM</b></td>\n</tr>\n<tr><td colspan=\"3\" style=\"border-top:1px dashed #ccc;font-size:11px;color:#777;\">All times shown are local. Check-in counters close 60 minutes before departure. Flight duration 2h 30m.</td></tr></table>\n<br>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"1\" bordercolor=\"#cccccc\" style=\"border-collapse:collapse;\">\n<tr bgcolor=\"#f2f2f2\"><th align=\"left\">Guest</th><th align=\"left\">Flight</th><th align=\"left\">Seat</th><th align=\"left\">Baggage</th><th align=\"left\">Add-ons</th></tr>\n<tr><td>MR ALEX TRAVELLER<br>KrisFlyer: 8791234560</td><td>TR 610</td><td>14C (Standard)</td><td>Cabin 10kg<br>Checked 20kg</td><td>Hot Meal: Nasi Lemak<br>Wi-Fi 100MB</td></tr></table>\n<br>\n<table width=\"100%\" cellpadding=\"4\" cellspacing=\"0\">\n<tr><td colspan=\"2\" bgcolor=\"#f2f2f2\"><b>Payment Details</b></td></tr>\n<tr><td>Airfare</td><td align=\"right\">SGD 96.00</td></tr>\n<tr><td>Taxes &amp; Fees</td><td align=\"right\">SGD 65.20</td></tr>\n<tr><td>Checked Baggage 20kg</td><td align=\"right\">SGD 28.00</td></tr>\n<tr><td>Payment Processing Fee</td><td align=\"right\">SGD 2.40</td></tr>\n<tr><td><b>Total Amount</b></td><td align=\"right\"><b>SGD 191.60</b></td></tr>\n<tr><td colspan=\"2\"><font size=\"1\" color=\"#777\">Paid by Mastercard XXXX-XXXX-XXXX-5100 on 30 Jun 2026 19:47. Receipt no. 4400917365.</font></td></tr></table>\n<p style=\"background:#fff9bf;padding:10px;\"><b>Online check-in</b> opens 72 hours before departure (19 Aug 2026, 07:05 AM) and closes 1 hour before.</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><a href=\"https://example.com/scoot/deals\"><img src=\"https://example.com/img/scoot-promo.jpg\" width=\"560\" height=\"140\" alt=\"Escape to Bali from SGD 89! Sale ends 5 Jul 2026\"></a></td></tr>\n<tr><td style=\"font-size:11px;\">Escape to Bali (DPS) from SGD 89* &bull; Tokyo (NRT) from SGD 219* &bull; Perth (PER) from SGD 159* &nbsp; *One-way, taxes included. Travel 1 Sep &ndash; 30 Nov 2026.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" bgcolor=\"#222222\" style=\"padding:14px 20px;color:#bbbbbb;font-size:10px;\">Scoot Pte Ltd (Co. Reg. No. 200312665W) &bull; 4 Airline Road, Changi Airport, Singapore 819825<br>This email was sent to alex.traveller@example.com. Carriage is subject to Scoot's <a href=\"https://example.com/scoot/coc\" style=\"color:#FFE900;\">Conditions of Carriage</a>.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "TR610",
+        "from": "SIN",
+        "to": "BKK",
+        "departureDate": "2026-08-22",
+        "departureTime": "07:05",
+        "arrivalDate": "2026-08-22",
+        "arrivalTime": "08:35",
+        "status": "confirmed",
+        "bookingReference": "W3HK8T"
+      }
+    ]
+  }
+}

@@ -222,7 +222,7 @@ describe('user changes', () => {
     const { legs } = await history.ingest(extractMock('m09'));
     expect(legs).toHaveLength(2);
     expect(legs.find((l) => l.id !== leg.id)).toMatchObject({
-      flightNumber: 'SQ011',
+      flightNumber: 'SQ11',
       departureAirport: 'SIN',
       needsReview: true,
       missingFields: ['departureTime', 'arrivalTime'],

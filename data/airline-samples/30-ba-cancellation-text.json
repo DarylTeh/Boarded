@@ -1,0 +1,26 @@
+{
+  "id": "30-ba-cancellation-text",
+  "basedOn": "British Airways \"We're sorry your flight has been cancelled\" disruption email, plain-text alternative only (flight shown as BA0016, no arrival time given, refund/rebook options and EU261/UK261 boilerplate); medium-low confidence",
+  "sender": "British Airways <BA.CustSvcs@email.ba.com>",
+  "subject": "Important: your flight BA0016 on 09 October 2026 has been cancelled - booking S4MVK8",
+  "receivedAt": "2026-10-06T08:40:00Z",
+  "content": {
+    "text": "BRITISH AIRWAYS\n\nBooking reference: S4MVK8\nDate: 06 October 2026\n\nDear Mr Traveller,\n\nWe're sorry that your flight has been cancelled\n\nWe're very sorry to let you know that the following flight in your booking has been cancelled because of operational constraints. We know how disappointing this is and we apologise for the disruption to your travel plans.\n\nCancelled flight\n----------------\nBA0016  British Airways  World Traveller\nFrom:   Sydney (Kingsford Smith), Terminal 1\nTo:     Singapore (Changi), Terminal 1\nDepart: Fri 09 October 2026 at 14:55\nStatus: CANCELLED\n\nPassenger: MR ALEX TRAVELLER\nTicket number: 125-2390664108\n\nWhat you can do next\n--------------------\nWe haven't been able to rebook you automatically. Please choose one of the following in Manage My Booking (https://example.com/ba/mmb):\n\n1. Rebook onto another British Airways flight, or a flight with one of our partner airlines, on the same route within 12 months of your original date of travel.\n2. Claim a full refund to your original form of payment. Refunds are normally processed within 7 working days.\n3. Take a voucher for the value of your booking, valid until 30 September 2027.\n\nYour rights\n-----------\nUnder UK and EU regulations you may be entitled to compensation and to reasonable expenses for meals and accommodation. Please keep your receipts. Details: https://example.com/ba/your-rights\n\nIf you booked through a travel agent, please contact them directly.\n\nOnce again, we apologise for cancelling your flight.\n\nYours sincerely,\nBritish Airways Customer Relations\n\nBritish Airways Plc, registered office: Waterside, PO Box 365, Harmondsworth, UB7 0GB. Registered in England: 1777777.\nThis is an automated email; replies to this address are not monitored.\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "BA16",
+        "from": "SYD",
+        "to": "SIN",
+        "departureDate": "2026-10-09",
+        "departureTime": "14:55",
+        "arrivalDate": null,
+        "arrivalTime": null,
+        "status": "cancelled",
+        "bookingReference": "S4MVK8"
+      }
+    ]
+  }
+}

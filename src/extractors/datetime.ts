@@ -1,10 +1,5 @@
 import type { FlightTime } from '../shared/contracts';
-
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-const MONTH =
-  '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
-
-const monthNumber = (name: string) => MONTHS.indexOf(name.slice(0, 3).toLowerCase()) + 1;
+import { MONTH, monthNumber } from './months';
 
 function isoDate(year: number, month: number, day: number): string | null {
   const date = new Date(Date.UTC(year, month - 1, day));
@@ -12,28 +7,80 @@ function isoDate(year: number, month: number, day: number): string | null {
   return valid && year >= 1950 && year <= 2100 ? date.toISOString().slice(0, 10) : null;
 }
 
+/** Shifts a local date by whole days. */
+export function addDays(date: string, days: number): string {
+  const moved = new Date(`${date}T00:00:00Z`);
+  moved.setUTCDate(moved.getUTCDate() + days);
+  return moved.toISOString().slice(0, 10);
+}
+
+/**
+ * A date written without its year belongs to the first year that does not put it before the mail
+ * was received (a few days of slack cover mail sent just after the flight).
+ */
+function withYear(month: number, day: number, reference: string): string | null {
+  const year = Number(reference.slice(0, 4));
+  const earliest = addDays(reference, -3);
+  for (const candidate of [year, year + 1]) {
+    const date = isoDate(candidate, month, day);
+    if (date && date >= earliest) return date;
+  }
+  return null;
+}
+
+/** "26" is 2026. Only years near the mail's own date are believed. */
+function shortYear(text: string, reference: string | null): number | null {
+  const year = 2000 + Number(text);
+  if (!reference) return year >= 2020 && year <= 2039 ? year : null;
+  const anchor = Number(reference.slice(0, 4));
+  return year >= anchor - 1 && year <= anchor + 2 ? year : null;
+}
+
 interface DateRule {
   pattern: RegExp;
-  /** Receives the captured groups, in order. */
-  read: (a: string, b: string, c: string) => string | null;
+  /** Receives the three captured groups in order, and the date the mail was received if known. */
+  read: (a: string, b: string, c: string, reference: string | null) => string | null;
+  /** Rules that need the mail's date are skipped when it is not known. */
+  needsReference?: boolean;
+  /** A match this rule cannot read is a date nobody can read, so no other rule may claim it. */
+  final?: boolean;
 }
+
+/** Letters, so that a word boundary is not fooled by accented month names. */
+const L = 'A-Za-zÀ-ÿ';
+const DAY = '(\\d{1,2})(?:st|nd|rd|th)?';
+const NOT_A_YEAR = '(?![\\d:.]|\\s*(?:kg|hrs?|hours?|mins?|[ap]\\.?m\\b|h\\b))';
 
 const RULES: DateRule[] = [
   { pattern: /\b(\d{4})-(\d{2})-(\d{2})(?!\d)/, read: (y, m, d) => isoDate(+y, +m, +d) },
   {
+    pattern: /(?<!\d)(\d{4})[/.](\d{1,2})[/.](\d{1,2})(?!\d)/,
+    read: (y, m, d) => isoDate(+y, +m, +d),
+  },
+  {
+    pattern: /(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/,
+    read: (y, m, d) => isoDate(+y, +m, +d),
+  },
+  {
     pattern: new RegExp(
-      `\\b(\\d{1,2})(?:st|nd|rd|th)?[\\s-]*${MONTH}\\.?,?[\\s-]*(\\d{4})\\b`,
+      `(?<![\\d${L}])${DAY}[\\s.-]*${MONTH}(?![${L}])\\.?,?[\\s-]*(\\d{4})\\b`,
       'i',
     ),
     read: (d, m, y) => isoDate(+y, monthNumber(m), +d),
   },
   {
-    pattern: new RegExp(`\\b${MONTH}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`, 'i'),
+    pattern: new RegExp(`(?<![${L}])${MONTH}(?![${L}])\\.?\\s+${DAY},?\\s+(\\d{4})\\b`, 'i'),
     read: (m, d, y) => isoDate(+y, monthNumber(m), +d),
   },
   {
-    // Numeric day/month order is only accepted when one reading is possible.
-    pattern: /\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/,
+    // Dots are the continental form, always day first.
+    pattern: /(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4})\b/,
+    read: (d, m, y) => isoDate(+y, +m, +d),
+  },
+  {
+    // With slashes the day/month order is only accepted when one reading is possible.
+    final: true,
+    pattern: /(?<![\d/])(\d{1,2})\/(\d{1,2})\/(\d{4})\b/,
     read: (first, second, y) => {
       const [a, b, year] = [+first, +second, +y];
       if (a > 12) return isoDate(year, b, a);
@@ -41,28 +88,87 @@ const RULES: DateRule[] = [
       return null;
     },
   },
+  {
+    // "18 Apr 26" and "07MAR26".
+    pattern: new RegExp(
+      `(?<![\\d${L}])${DAY}[\\s.-]*${MONTH}(?![${L}])\\.?,?[\\s-]*(\\d{2})${NOT_A_YEAR}`,
+      'i',
+    ),
+    read: (d, m, y, reference) => {
+      const year = shortYear(y, reference);
+      return year === null ? null : isoDate(year, monthNumber(m), +d);
+    },
+  },
+  {
+    // "14 Mar" and "21JUN": the year comes from when the mail was sent.
+    needsReference: true,
+    pattern: new RegExp(`(?<![\\d${L}])${DAY}[\\s.-]*${MONTH}(?![${L}])`, 'i'),
+    read: (d, m, _, reference) => (reference ? withYear(monthNumber(m), +d, reference) : null),
+  },
+  {
+    // "May 11" and "Nov 7".
+    needsReference: true,
+    pattern: new RegExp(`(?<![${L}])${MONTH}(?![${L}])\\.?\\s+${DAY}(?![\\d:])`, 'i'),
+    read: (m, d, _, reference) => (reference ? withYear(monthNumber(m), +d, reference) : null),
+  },
 ];
 
-export function findDate(text: string): { date: string | null; matched: string } | null {
-  for (const { pattern, read } of RULES) {
+export interface FoundDate {
+  date: string | null;
+  matched: string;
+  index: number;
+}
+
+/**
+ * The first date in the text. Forms without a year are only read when `reference`, the local date
+ * the mail was received, is given.
+ */
+export function findDate(text: string, reference: string | null = null): FoundDate | null {
+  let best: FoundDate | null = null;
+  for (const { pattern, read, needsReference, final } of RULES) {
+    if (needsReference && !reference) continue;
     const match = pattern.exec(text);
-    if (!match) continue;
+    // Fuller forms come first in the list, so a later rule only wins by starting earlier.
+    if (!match || (best && match.index >= best.index)) continue;
     const [matched, a = '', b = '', c = ''] = match;
-    return { date: read(a, b, c), matched };
+    const date = read(a, b, c, reference);
+    // "14NOV 1225" is not the year 1225: a failed reading leaves the text to the later rules.
+    if (date === null && !final) continue;
+    best = { date, matched, index: match.index };
   }
-  return null;
+  return best;
+}
+
+/** Every readable date in the text, in order. */
+export function findDates(text: string, reference: string | null): FoundDate[] {
+  const found: FoundDate[] = [];
+  let offset = 0;
+  for (;;) {
+    const next = findDate(text.slice(offset), reference);
+    if (!next) return found;
+    if (next.date) found.push({ ...next, index: next.index + offset });
+    offset += next.index + next.matched.length;
+  }
 }
 
 const TIME =
   /(?<![\d:+-])([01]?\d|2[0-3])[:h]([0-5]\d)(?::[0-5]\d)?(?:\s*([ap])\.?m\.?(?![a-z]))?/i;
-const MILITARY = /(?<!\d)([01]\d|2[0-3])([0-5]\d)\s*(?:hrs|hours|H)\b/;
+const MILITARY = /(?<!\d)([01]\d|2[0-3])([0-5]\d)\s*(?:hrs?|hours|H)\b/;
 const ZONE =
   /^[\s,(]*((?:UTC|GMT)(?:\s*[+-]\d{1,2}(?::?\d{2})?)?|[+-]\d{2}:?\d{2}|Z(?![a-z])|[A-Z]{2,4}T(?![a-z])|[Ll]ocal(?: [Tt]ime)?)/;
 
-export function findTime(
-  text: string,
-): { time: string; zone: string | null; matched: string } | null {
-  const match = TIME.exec(text) ?? MILITARY.exec(text);
+export interface FoundTime {
+  time: string;
+  zone: string | null;
+  matched: string;
+  index: number;
+}
+
+export function findTime(text: string): FoundTime | null {
+  const clock = TIME.exec(text);
+  const military = MILITARY.exec(text);
+  const first = clock && military && military.index < clock.index ? military : clock;
+  const match = first ?? military;
   if (!match) return null;
   let hour = Number(match[1]);
   const half = match[3]?.toLowerCase();
@@ -75,7 +181,20 @@ export function findTime(
     time: `${String(hour).padStart(2, '0')}:${match[2]}`,
     zone: ZONE.exec(rest)?.[1] ?? null,
     matched: match[0],
+    index: match.index,
   };
+}
+
+/** Every clock time in the text, in order. */
+export function findTimes(text: string): FoundTime[] {
+  const found: FoundTime[] = [];
+  let offset = 0;
+  for (;;) {
+    const next = findTime(text.slice(offset));
+    if (!next) return found;
+    found.push({ ...next, index: next.index + offset });
+    offset += next.index + next.matched.length;
+  }
 }
 
 /** Keeps the written text; utc and timeZone are derived later from the airport zone. */

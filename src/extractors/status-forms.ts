@@ -4,6 +4,7 @@
  * mentions a status is at most a review flag.
  */
 import type { FlightStatus } from '../shared/contracts';
+import { AIRLINE_NAMES } from './airlines';
 import { flightNumbersIn } from './values';
 
 export type NoticeStatus = Extract<FlightStatus, 'confirmed' | 'delayed' | 'cancelled' | 'changed'>;
@@ -27,7 +28,8 @@ const PREFIX =
 
 const WHOLE = '(?<whole>booking|reservation|itinerary|trip|all (?:of )?(?:your )?flights)';
 const SUBJECT =
-  `(?:(?:your|the|this)\\s+)?(?:(?:flight\\s+)?(?<num>${NUMBER})|flight|` +
+  // "your Scoot flight TR898": an airline's own name may sit before the word "flight".
+  `(?:(?:your|the|this)\\s+)?(?:(?:${AIRLINE_NAMES})\\s+)?(?:(?:flight\\s+)?(?<num>${NUMBER})|flight|` +
   `${WHOLE}(?:\\s+(?=[A-Z]*\\d)[A-Z0-9]{6}\\b)?)`;
 /** Route and date qualifiers. "on" must be followed by a date, so "on booking X" does not match. */
 const QUALIFIERS =

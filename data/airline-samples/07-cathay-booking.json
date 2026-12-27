@@ -1,0 +1,26 @@
+{
+  "id": "07-cathay-booking",
+  "basedOn": "Cathay Pacific \"Your booking is confirmed\" email (jade header, itinerary card, Asia Miles/Cathay membership block); medium confidence",
+  "sender": "Cathay Pacific <noreply@booking.cathaypacific.com>",
+  "subject": "Booking confirmed: Singapore to Hong Kong (M5XJ7D)",
+  "receivedAt": "2026-05-20T06:02:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#2d2d2d;\">\n<span style=\"display:none;visibility:hidden;mso-hide:all;font-size:1px;\">You're all set, Alex. Here are the details of your trip to Hong Kong.</span>\n<table width=\"100%\" bgcolor=\"#f1f1ef\"><tr><td align=\"center\"><table width=\"620\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"padding:18px 24px;background:#005d63;\"><img src=\"https://example.com/img/cathay-logo.png\" width=\"190\" height=\"30\" alt=\"Cathay Pacific\"></td></tr>\n<tr><td style=\"padding:24px;\">\n<h1 style=\"font-size:26px;font-weight:normal;color:#005d63;\">Your booking is confirmed</h1>\n<p>Dear Mr Traveller,</p><p>Thank you for booking with Cathay Pacific. Here's a summary of your trip.</p>\n<table width=\"100%\" cellpadding=\"10\" style=\"border:1px solid #c6c2c1;\"><tr><td>Booking reference<br><b style=\"font-size:22px;\">M5XJ7D</b></td><td>Date of booking<br><b>20 May 2026</b></td><td>Cathay membership<br><b>Green &middot; 1740 225 609</b></td></tr></table>\n<h2 style=\"font-size:17px;color:#005d63;\">Singapore to Hong Kong</h2>\n<p style=\"margin:0;color:#666;\">12 Jun 2026 (Fri)</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid #c6c2c1;border-bottom:1px solid #c6c2c1;margin:8px 0;\">\n<tr><td style=\"padding:12px 0;\" width=\"30%\"><span style=\"font-size:28px;\">08:00</span><br><b>SIN</b><br>Singapore<br><small>Changi Airport, Terminal 4</small></td>\n<td align=\"center\" width=\"40%\"><small>4h 05m &middot; Non-stop</small><br><img src=\"https://example.com/img/cx-arrow.png\" width=\"160\" height=\"8\" alt=\"\"><br><b>CX716</b><br><small>Operated by Cathay Pacific<br>Airbus A350-900 &middot; Economy (Essential) &middot; Q</small></td>\n<td style=\"padding:12px 0;\" width=\"30%\" align=\"right\"><span style=\"font-size:28px;\">12:05</span><br><b>HKG</b><br>Hong Kong<br><small>Hong Kong International Airport, Terminal 1</small></td></tr></table>\n<table width=\"100%\" cellpadding=\"5\" style=\"font-size:12px;background:#f7f7f5;\"><tr><td><b>Passenger</b></td><td><b>Ticket number</b></td><td><b>Seat</b></td><td><b>Baggage allowance</b></td></tr>\n<tr><td>MR ALEX TRAVELLER</td><td>160-2378114402</td><td>41A</td><td>1 piece, 23kg</td></tr></table>\n<h2 style=\"font-size:17px;color:#005d63;\">Payment details</h2>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:12px;\"><tr><td>Fare</td><td align=\"right\">SGD 268.00</td></tr><tr><td>Taxes/Fees/Carrier Charges</td><td align=\"right\">SGD 97.40</td></tr><tr><td><b>Grand total</b></td><td align=\"right\"><b>SGD 365.40</b></td></tr><tr><td colspan=\"2\">Charged to Mastercard ending 5100 on 20 May 2026 14:01 (SGT)</td></tr></table>\n<p style=\"font-size:12px;\">You'll earn approximately 1,590 Asia Miles and 5 Status Points for this trip. Online check-in opens 48 hours before departure, at 08:00 on 10 Jun 2026.</p>\n<table width=\"100%\" cellpadding=\"14\" bgcolor=\"#e6efee\"><tr><td><b>Explore more with Cathay</b><br>Hong Kong to Tokyo from HKD 2,480 &middot; Hong Kong to London from HKD 5,990. Book by 31 May 2026.</td></tr></table>\n</td></tr>\n<tr><td style=\"padding:16px 24px;font-size:10px;color:#808285;\">Cathay Pacific Airways Limited, Cathay Pacific City, 8 Scenic Road, Hong Kong International Airport, Lantau, Hong Kong. This is a system-generated message; please do not reply. <a href=\"https://example.com/cx/terms\">General Conditions of Carriage</a></td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "CX716",
+        "from": "SIN",
+        "to": "HKG",
+        "departureDate": "2026-06-12",
+        "departureTime": "08:00",
+        "arrivalDate": "2026-06-12",
+        "arrivalTime": "12:05",
+        "status": "confirmed",
+        "bookingReference": "M5XJ7D"
+      }
+    ]
+  }
+}
