@@ -1,0 +1,26 @@
+{
+  "id": "28-cathay-schedule-change",
+  "basedOn": "Cathay Pacific \"Important: changes to your flight itinerary\" schedule-change notice (previous vs new timings side by side, previous struck through); medium confidence",
+  "sender": "Cathay Pacific <noreply@notification.cathaypacific.com>",
+  "subject": "Important: Your flight CX759 on 03 Aug 2026 has been rescheduled (E7YH3Q)",
+  "receivedAt": "2026-06-24T03:05:00Z",
+  "content": {
+    "text": "CATHAY PACIFIC\n\nImportant: changes to your flight itinerary\nBooking reference: E7YH3Q\n\nDear Mr Traveller,\n\nWe're writing to let you know that the schedule of your flight has changed. We apologise for any inconvenience this may cause.\n\nYOUR NEW FLIGHT DETAILS\nCX759  Hong Kong (HKG) to Singapore (SIN)\n03 Aug 2026 (Mon)\nDeparts HKG 17:20  (previously 16:05)\nArrives SIN 21:15  (previously 20:00)\nCabin: Economy   Status: Confirmed\n\nIf the new timing suits you, no action is needed. Your seat 52C and meal requests have been carried over.\nIf not, you may change your flight free of charge or request a refund before 20 Jul 2026 at https://example.com/cx/manage\n\nCathay Pacific Airways Limited, Cathay Pacific City, 8 Scenic Road, Hong Kong International Airport, Lantau, Hong Kong\n",
+    "html": "<html><body style=\"margin:0;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#2d2d2d;\">\n<span style=\"display:none;visibility:hidden;font-size:1px;\">Your flight CX759 has a new departure time. Please review your updated itinerary.</span>\n<table width=\"100%\" bgcolor=\"#f1f1ef\"><tr><td align=\"center\"><table width=\"620\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"padding:18px 24px;background:#005d63;\"><img src=\"https://example.com/img/cathay-logo.png\" width=\"190\" height=\"30\" alt=\"Cathay Pacific\"></td></tr>\n<tr><td style=\"padding:24px;\">\n<h1 style=\"font-size:24px;font-weight:normal;color:#005d63;\">Changes to your flight itinerary</h1>\n<p>Booking reference: <b>E7YH3Q</b></p>\n<p>Dear Mr Traveller,</p>\n<p>We're writing to let you know that the schedule of your flight has changed. We apologise for any inconvenience this may cause.</p>\n<table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#c6c2c1;\">\n<tr bgcolor=\"#e6efee\"><th align=\"left\">CX759 &middot; Hong Kong (HKG) to Singapore (SIN)</th><th align=\"left\">Previous</th><th align=\"left\">New</th></tr>\n<tr><td>Date</td><td style=\"color:#999;\"><s>03 Aug 2026 (Mon)</s></td><td><b>03 Aug 2026 (Mon)</b></td></tr>\n<tr><td>Departs Hong Kong International Airport, Terminal 1</td><td style=\"color:#999;\"><s>16:05</s></td><td><b style=\"color:#c8102e;\">17:20</b></td></tr>\n<tr><td>Arrives Singapore Changi Airport, Terminal 4</td><td style=\"color:#999;\"><s>20:00</s></td><td><b style=\"color:#c8102e;\">21:15</b></td></tr>\n<tr><td>Cabin / Status</td><td style=\"color:#999;\">Economy / Confirmed</td><td>Economy / Confirmed</td></tr></table>\n<p>If the new timing suits you, no action is needed. Your seat 52C and meal requests have been carried over.</p>\n<p>If not, you may change your flight free of charge or request a refund before <b>20 Jul 2026</b>.</p>\n<p><a href=\"https://example.com/cx/manage?ref=E7YH3Q\" style=\"background:#005d63;color:#fff;padding:10px 22px;text-decoration:none;\">Manage booking</a></p>\n<p style=\"font-size:12px;color:#666;\">Passenger: MR ALEX TRAVELLER &middot; Ticket 160-2378559017 &middot; Originally booked 02 Apr 2026.</p>\n</td></tr>\n<tr><td style=\"padding:16px 24px;font-size:10px;color:#808285;\">Cathay Pacific Airways Limited, Cathay Pacific City, 8 Scenic Road, Hong Kong International Airport, Lantau, Hong Kong. This is a system-generated message; please do not reply.</td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "CX759",
+        "from": "HKG",
+        "to": "SIN",
+        "departureDate": "2026-08-03",
+        "departureTime": "17:20",
+        "arrivalDate": "2026-08-03",
+        "arrivalTime": "21:15",
+        "status": "changed",
+        "bookingReference": "E7YH3Q"
+      }
+    ]
+  }
+}

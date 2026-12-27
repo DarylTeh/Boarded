@@ -1,10 +1,9 @@
 import { useThree } from '@react-three/fiber';
 import { ThreeCanvas } from '@remotion/three';
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useCurrentFrame, useDelayRender } from 'remotion';
+import { useLayoutEffect, useMemo } from 'react';
+import { useCurrentFrame } from 'remotion';
 import { PerspectiveCamera } from 'three';
 import type { RendererInput } from '../shared/contracts';
-import { loadGlobeData, preloadFlags } from './assets';
 import { applyPose, cameraPose } from './camera';
 import { Globe } from './GlobeScene';
 import { ActiveRoute, FlownRoutes, Stops, Vehicle } from './RouteScene';
@@ -43,31 +42,8 @@ function Journey({ input, timeline }: SceneProps) {
   );
 }
 
-/** The WebGL layer, mounted once the local globe data and flags are ready. */
-export function GlobeCanvas({ input, timeline }: SceneProps) {
-  const [data, setData] = useState<GlobeData | null>(null);
-  const { delayRender, continueRender, cancelRender } = useDelayRender();
-  const [handle] = useState(() => delayRender('Loading globe assets'));
-
-  useEffect(() => {
-    let live = true;
-    const codes = input.legs.flatMap((leg) => [leg.from.countryCode, leg.to.countryCode]);
-    Promise.all([loadGlobeData(), preloadFlags(codes)])
-      .then(([loaded]) => {
-        if (live) setData(loaded);
-      })
-      .catch((error: unknown) => cancelRender(error));
-    return () => {
-      live = false;
-    };
-  }, [input, cancelRender]);
-
-  // ThreeCanvas takes its own delayRender handle in a layout effect, before this releases ours.
-  useEffect(() => {
-    if (data) continueRender(handle);
-  }, [data, handle, continueRender]);
-
-  if (!data) return null;
+/** The WebGL layer. The globe data is loaded by the composition before anything is drawn. */
+export function GlobeCanvas({ input, timeline, data }: SceneProps & { data: GlobeData }) {
   return (
     <ThreeCanvas
       width={input.config.width}

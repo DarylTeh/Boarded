@@ -1,0 +1,26 @@
+{
+  "id": "f09-virginaustralia-oneway-text",
+  "basedOn": "Virgin Australia \"e-Ticket Itinerary\" plain-text e-mail for a one-way domestic flight (zero-padded VA0830 flight number, \"Booking Reference\", Velocity line, GST tax invoice block); text only; layout confidence medium-low",
+  "sender": "Virgin Australia <no-reply@virginaustralia.com>",
+  "subject": "Virgin Australia e-Ticket Itinerary - Booking Reference NQ7TLA",
+  "receivedAt": "2026-12-30T03:41:00Z",
+  "content": {
+    "text": "VIRGIN AUSTRALIA\ne-Ticket Itinerary, Receipt and Tax Invoice\n\nBooking Reference:  NQ7TLA\nDate of issue:      30 Dec 2026\n\nHi Alex,\n\nThanks for choosing to fly with us. Your booking is confirmed and your\ne-Ticket itinerary is below. Check in online from 48 hours before your\nflight at https://example.com/virginaustralia/check-in\n\n------------------------------------------------------------------\nGUEST DETAILS\n------------------------------------------------------------------\nGuest name            e-Ticket number     Velocity number\nMR ALEX TRAVELLER     795 2417709456      2104 558 931 (Red)\n\n------------------------------------------------------------------\nFLIGHT DETAILS\n------------------------------------------------------------------\nFlight     VA0830   Virgin Australia\nDate       Fri 22 Jan 2027\nDeparting  Sydney (SYD) Terminal 2             10:00\nArriving   Melbourne (MEL) Terminal 3          11:35\nFare       Economy Choice   Class: Q   Status: Confirmed\nSeat       12F\nBaggage    1 x 23kg checked, 7kg carry-on\nAircraft   Boeing 737-800\n\nAll times shown are local times at the departure/arrival airport.\n\n------------------------------------------------------------------\nPAYMENT DETAILS / TAX INVOICE\n------------------------------------------------------------------\nVirgin Australia Airlines Pty Ltd   ABN 36 090 670 965\nFare                                AUD 149.09\nGST                                 AUD  14.91\nCard payment fee                    AUD   1.63\nTotal (incl. GST)                   AUD 165.63\nPaid by Mastercard ending 9034 on 30 Dec 2026\nVelocity Points to be earned: 745   Status Credits: 15\n\n------------------------------------------------------------------\nIMPORTANT INFORMATION\n------------------------------------------------------------------\n- Bag drop closes 45 minutes before departure for domestic flights.\n- Boarding closes 15 minutes before departure. Photo ID may be required.\n- Economy Choice fares can be changed for a fee plus any fare difference.\n  Cancellations are refunded to a Future Flight Credit.\n- Dangerous goods must not be carried in checked or carry-on baggage.\n\nManage your booking: https://example.com/virginaustralia/manage?ref=NQ7TLA\n\nThis email was sent to alex.traveller@example.com. Please do not reply\nto this email as this address is not monitored.\nVirgin Australia Airlines Pty Ltd, 275 Grey Street, South Brisbane QLD 4101",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "VA830",
+        "from": "SYD",
+        "to": "MEL",
+        "departureDate": "2027-01-22",
+        "departureTime": "10:00",
+        "arrivalDate": "2027-01-22",
+        "arrivalTime": "11:35",
+        "status": "confirmed",
+        "bookingReference": "NQ7TLA"
+      }
+    ]
+  }
+}

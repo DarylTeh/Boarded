@@ -1,0 +1,26 @@
+{
+  "id": "h19-aircanada-cancellation",
+  "basedOn": "Air Canada \"Your flight has been cancelled\" operational notification, plain-text part (bilingual header line, no rebooking yet); layout confidence medium-low",
+  "sender": "Air Canada <notification@notification.aircanada.ca>",
+  "subject": "Flight cancellation / Annulation de vol - AC849 - Booking reference 4KXW2T",
+  "receivedAt": "2026-02-10T19:40:00Z",
+  "content": {
+    "text": "AIR CANADA\nA STAR ALLIANCE MEMBER\n________________________________________________________________\n\nLe francais suit l'anglais. / French follows English.\n\nIMPORTANT INFORMATION ABOUT YOUR FLIGHT\n\nBooking reference: 4KXW2T\nPassenger(s): Alex Traveller\n\nHello Alex,\n\nWe're sorry to let you know that your flight has been cancelled due to\nforecasted weather conditions (snow) at the destination airport. This\nsituation is outside Air Canada's control.\n\nCANCELLED FLIGHT\n----------------------------------------------------------------\nFlight       AC849\nDate         Wednesday, February 11, 2026\nFrom         London, Heathrow (LHR), Terminal 2\nTo           Toronto, Pearson Int. (YYZ), Terminal 1\nWas scheduled to depart at 14:10\nStatus       CANCELLED\n\nWHAT HAPPENS NEXT\nWe are looking for an alternative flight for you and will send your new\nitinerary by email within the next 3 hours. You do not need to call us.\n\nIf you would rather choose your own flight or no longer wish to travel:\n - Rebook at no charge on any Air Canada flight departing within 7 days\n   of February 11:  https://example.com/ac/mybookings?ref=4KXW2T\n - Request a refund to your original form of payment:\n   https://example.com/ac/refund\n\nTicket number: 014 2417 790 554\nAeroplan number: 771 204 418\n\nYOUR RIGHTS\nUnder the Canadian Air Passenger Protection Regulations and UK\nRegulation 261/2004 you may be entitled to certain standards of\ntreatment. As the cancellation was announced less than 14 days before\ndeparture, please see https://example.com/ac/passenger-rights for\ndetails on eligibility. Reference for this notification: 26-0210-88417.\n\nWe apologize for the disruption to your travel plans.\n\nAir Canada\n________________________________________________________________\n\nRENSEIGNEMENTS IMPORTANTS SUR VOTRE VOL\n\nBonjour Alex,\n\nNous sommes desoles de vous informer que votre vol a ete annule en\nraison des conditions meteorologiques prevues (neige) a l'aeroport de\ndestination.\n\nVol annule : AC849, le mercredi 11 fevrier 2026, de Londres, Heathrow\n(LHR) a Toronto, Pearson Int. (YYZ).\n\nNous vous enverrons votre nouvel itineraire par courriel d'ici 3 heures.\n________________________________________________________________\nThis service message was sent to alex.traveller@example.com. Please do\nnot reply to this email as this mailbox is not monitored.\nAir Canada, P.O. Box 64239, RPO Thorncliffe, Calgary, Alberta T2K 6J7\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "AC849",
+        "from": "LHR",
+        "to": "YYZ",
+        "departureDate": "2026-02-11",
+        "departureTime": "14:10",
+        "arrivalDate": null,
+        "arrivalTime": null,
+        "status": "cancelled",
+        "bookingReference": "4KXW2T"
+      }
+    ]
+  }
+}

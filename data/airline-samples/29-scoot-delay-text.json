@@ -1,0 +1,26 @@
+{
+  "id": "29-scoot-delay-text",
+  "basedOn": "Scoot operational \"Flight Retimed/Delay\" plain-text notification (original and revised timings in one sentence, apology and meal-voucher boilerplate); medium-low confidence",
+  "sender": "Scoot <no-reply@notifications.flyscoot.com>",
+  "subject": "Flight Delay Notification: TR898 Singapore to Taipei on 14 Jul 2026",
+  "receivedAt": "2026-07-14T01:12:00Z",
+  "content": {
+    "text": "Dear ALEX TRAVELLER,\n\nBooking Reference: U2GD6F\n\nWe regret to inform you that your Scoot flight TR898 from Singapore (SIN) to Taipei (TPE) on 14 Jul 2026 has been delayed due to the late arrival of the incoming aircraft.\n\nOriginal departure time: 11:20 hrs, 14 Jul 2026 (Tue)\nRevised departure time:  14:35 hrs, 14 Jul 2026 (Tue)\nRevised arrival time:    19:15 hrs, 14 Jul 2026 (Tue)\n\nAll timings are local. Your flight will depart from Changi Airport Terminal 1.\n\nCheck-in counters will open at 11:35 hrs and close at 13:35 hrs. If you have already checked in online, please proceed to the boarding gate by 13:55 hrs.\n\nA meal voucher worth SGD 10 will be available at the Scoot transfer counter for guests who have checked in before 11:20 hrs.\n\nIf you no longer wish to travel, you may opt for one of the following by 13 Aug 2026:\n1. Move to another Scoot flight within 14 days of the original date at no additional charge; or\n2. Receive a 120% refund in Scoot travel vouchers, valid for 12 months; or\n3. Receive a full refund via your original mode of payment (processing time up to 14 weeks).\n\nManage your booking: https://example.com/scoot/manage?ref=U2GD6F\n\nWe sincerely apologise for the inconvenience caused and thank you for your patience and understanding.\n\nYours sincerely,\nScoot Guest Services\n\nThis is a system-generated email. Please do not reply.\nScoot Pte Ltd (Co. Reg. No. 200312665W), 4 Airline Road, Changi Airport, Singapore 819825\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "TR898",
+        "from": "SIN",
+        "to": "TPE",
+        "departureDate": "2026-07-14",
+        "departureTime": "14:35",
+        "arrivalDate": "2026-07-14",
+        "arrivalTime": "19:15",
+        "status": "delayed",
+        "bookingReference": "U2GD6F"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "h09-evaair-return",
+  "basedOn": "EVA Air \"Electronic Ticket Itinerary/Receipt\" e-mail body (GDS-style table, DDMMMYY dates, HHMM times with no colon, zero-padded flight numbers); layout confidence medium",
+  "sender": "EVA Air <eticket@evaair.com>",
+  "subject": "EVA AIR ELECTRONIC TICKET ITINERARY/RECEIPT - TRAVELLER/ALEX MR - 5WKD9H",
+  "receivedAt": "2026-04-12T08:31:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=big5\"><title>EVA AIR E-TICKET</title></head>\n<body>\n<table width=\"720\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\" style=\"font-family:Arial,'PMingLiU',sans-serif;font-size:12px;color:#000000;\">\n<tr><td><img src=\"https://example.com/br/evaair_logo.gif\" width=\"150\" height=\"40\" alt=\"EVA AIR\"></td><td align=\"right\" style=\"font-size:16px;font-weight:bold;color:#00694b;\">ELECTRONIC TICKET ITINERARY / RECEIPT<br><span style=\"font-size:13px;\">&#38651;&#23376;&#27231;&#31080;&#26053;&#23458;&#34892;&#31243;&#34920;/&#25910;&#25818;</span></td></tr>\n<tr><td colspan=\"2\" style=\"padding:10px 0;\">Dear Passenger,<br>Your electronic ticket is stored in our computer reservations system. This itinerary/receipt is your record of your electronic ticket. You may need to show this receipt to enter the airport and/or to prove return or onward travel to customs and immigration officials.</td></tr>\n<tr><td colspan=\"2\">\n<table width=\"100%\" border=\"1\" cellpadding=\"4\" cellspacing=\"0\" bordercolor=\"#00694b\" style=\"border-collapse:collapse;font-size:12px;\">\n<tr><td width=\"20%\" bgcolor=\"#e3f1ec\">NAME / &#22995;&#21517;</td><td width=\"30%\">TRAVELLER/ALEX MR</td><td width=\"20%\" bgcolor=\"#e3f1ec\">TICKET NUMBER / &#27231;&#31080;&#34399;&#30908;</td><td width=\"30%\">695-2417736650</td></tr>\n<tr><td bgcolor=\"#e3f1ec\">BOOKING REF / &#35330;&#20301;&#20195;&#34399;</td><td><b>5WKD9H</b></td><td bgcolor=\"#e3f1ec\">DATE OF ISSUE / &#38283;&#31080;&#26085;&#26399;</td><td>12APR26</td></tr>\n<tr><td bgcolor=\"#e3f1ec\">ISSUING AIRLINE</td><td>EVA AIRWAYS CORPORATION</td><td bgcolor=\"#e3f1ec\">ISSUING OFFICE</td><td>EVA AIR WEB SIN / IATA 32300316</td></tr>\n<tr><td bgcolor=\"#e3f1ec\">FREQUENT FLYER NO.</td><td>BR 1308824471</td><td bgcolor=\"#e3f1ec\">TOUR CODE</td><td>-</td></tr>\n</table></td></tr>\n<tr><td colspan=\"2\" style=\"padding-top:12px;\">\n<table width=\"100%\" border=\"1\" cellpadding=\"4\" cellspacing=\"0\" bordercolor=\"#00694b\" style=\"border-collapse:collapse;font-size:11px;text-align:center;\">\n<tr bgcolor=\"#00694b\" style=\"color:#ffffff;\"><td>FROM / TO<br>&#36215;&#36804;&#22478;&#24066;</td><td>FLIGHT<br>&#29677;&#27425;</td><td>CLASS<br>&#33329;&#31561;</td><td>DATE<br>&#26085;&#26399;</td><td>DEP<br>&#36215;&#39131;</td><td>ARR<br>&#25269;&#36948;</td><td>STATUS</td><td>FARE BASIS</td><td>NVB</td><td>NVA</td><td>BAG</td></tr>\n<tr><td align=\"left\">SINGAPORE (SIN) CHANGI TERMINAL 3<br>TAIPEI (TPE) TAOYUAN TERMINAL 2</td><td>BR 0226</td><td>Q</td><td>05JUN26</td><td>1305</td><td>1750</td><td>OK</td><td>QLX3ZS1</td><td>&nbsp;</td><td>05JUN27</td><td>1PC</td></tr>\n<tr><td align=\"left\">TAIPEI (TPE) TAOYUAN TERMINAL 2<br>SINGAPORE (SIN) CHANGI TERMINAL 3</td><td>BR 0225</td><td>Q</td><td>12JUN26</td><td>0740</td><td>1210</td><td>OK</td><td>QLX3ZS1</td><td>08JUN26</td><td>05JUN27</td><td>1PC</td></tr>\n</table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:6px 0;font-size:11px;\">SEAT: BR 0226 45A / BR 0225 46K &nbsp;&nbsp; OPERATED BY: EVA AIR &nbsp;&nbsp; AIRCRAFT: BOEING 787-10 &nbsp;&nbsp; 1PC = 23KG</td></tr>\n<tr><td colspan=\"2\" style=\"padding-top:8px;\">\n<table width=\"100%\" border=\"1\" cellpadding=\"4\" cellspacing=\"0\" bordercolor=\"#00694b\" style=\"border-collapse:collapse;font-size:11px;\">\n<tr><td width=\"22%\" bgcolor=\"#e3f1ec\">FARE CALCULATION</td><td>SIN BR TPE Q4.47 148.90BR SIN Q4.47 148.90NUC306.74END ROE1.343210</td></tr>\n<tr><td bgcolor=\"#e3f1ec\">FORM OF PAYMENT</td><td>CC VI XXXXXXXXXXXX8842 EXP XX/XX</td></tr>\n<tr><td bgcolor=\"#e3f1ec\">FARE</td><td>SGD 412.00</td></tr>\n<tr><td bgcolor=\"#e3f1ec\">TAX / FEE / CHARGE</td><td>SGD 46.40SG &nbsp; SGD 10.80L7 &nbsp; SGD 9.00OP &nbsp; SGD 21.30TW &nbsp; SGD 96.00YQ</td></tr>\n<tr><td bgcolor=\"#e3f1ec\">TOTAL</td><td><b>SGD 595.50</b></td></tr>\n<tr><td bgcolor=\"#e3f1ec\">ENDORSEMENTS / RESTRICTIONS</td><td>NON-END/RRTE FEE APPLY/RFND FEE SGD150/NO-SHOW FEE SGD100</td></tr>\n</table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:12px 0;font-size:10px;line-height:14px;color:#444444;\">NOTICE: Check-in counters close 60 minutes prior to scheduled departure (1205 for BR 0226 on 05JUN26). Passengers should arrive at the boarding gate at least 30 minutes before departure. Carriage and other services provided by the carrier are subject to conditions of carriage, which are hereby incorporated by reference. If the passenger's journey involves an ultimate destination or stop in a country other than the country of departure the Montreal Convention or the Warsaw Convention may be applicable.<br><br>EVA Airways Corporation, 376 Hsin-Nan Rd., Sec. 1, Luchu, Taoyuan City, Taiwan. <a href=\"https://example.com/br/manage?ref=5WKD9H\">Manage Your Trip</a> | <a href=\"https://example.com/br/checkin\">Online Check-in</a> | <a href=\"https://example.com/br/privacy\">Privacy</a></td></tr>\n</table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "BR226",
+        "from": "SIN",
+        "to": "TPE",
+        "departureDate": "2026-06-05",
+        "departureTime": "13:05",
+        "arrivalDate": "2026-06-05",
+        "arrivalTime": "17:50",
+        "status": "confirmed",
+        "bookingReference": "5WKD9H"
+      },
+      {
+        "flightNumber": "BR225",
+        "from": "TPE",
+        "to": "SIN",
+        "departureDate": "2026-06-12",
+        "departureTime": "07:40",
+        "arrivalDate": "2026-06-12",
+        "arrivalTime": "12:10",
+        "status": "confirmed",
+        "bookingReference": "5WKD9H"
+      }
+    ]
+  }
+}

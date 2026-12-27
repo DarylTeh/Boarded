@@ -1,0 +1,26 @@
+{
+  "id": "19-garuda-eticket",
+  "basedOn": "Garuda Indonesia bilingual (Bahasa Indonesia / English) \"Tiket Elektronik / Electronic Ticket Receipt\" email with Indonesian day and month abbreviations (Kamis, Des); medium-low confidence",
+  "sender": "Garuda Indonesia <noreply@garuda-indonesia.com>",
+  "subject": "Tiket Elektronik Anda / Your Electronic Ticket Receipt - B6NWQ4",
+  "receivedAt": "2026-10-25T05:33:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"font-family:Arial,sans-serif;font-size:12px;color:#222;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Terima kasih telah memilih Garuda Indonesia. Kode booking Anda B6NWQ4.</div>\n<table width=\"660\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #cfd8dc;\">\n<tr><td style=\"padding:14px;background:#002561;\"><img src=\"https://example.com/img/garuda-logo.png\" width=\"170\" height=\"40\" alt=\"Garuda Indonesia\"></td><td align=\"right\" style=\"padding:14px;background:#002561;color:#fff;\">SkyTeam<br><small>GarudaMiles Blue 618 220 457</small></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px;\">\n<p>Yth. Bapak / Dear Mr ALEX TRAVELLER,</p>\n<p>Terima kasih telah memilih Garuda Indonesia. Berikut adalah tiket elektronik Anda.<br><i>Thank you for choosing Garuda Indonesia. Below is your electronic ticket receipt.</i></p>\n<table width=\"100%\" cellpadding=\"6\" bgcolor=\"#eef3f8\">\n<tr><td>Kode Booking / <i>Booking Code</i></td><td><b style=\"font-size:18px;\">B6NWQ4</b></td><td>Tanggal Penerbitan / <i>Date of Issue</i></td><td>25 Okt 2026 / 25 Oct 2026</td></tr>\n<tr><td>Nomor Tiket / <i>Ticket Number</i></td><td>126-2409887123</td><td>Status</td><td><b>Terkonfirmasi / Confirmed</b></td></tr></table>\n<h3 style=\"color:#002561;\">Rincian Penerbangan / <i>Flight Details</i></h3>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#cfd8dc;\">\n<tr bgcolor=\"#002561\" style=\"color:#fff;\"><th>Penerbangan<br><i>Flight</i></th><th>Berangkat<br><i>Departure</i></th><th>Tiba<br><i>Arrival</i></th><th>Kelas<br><i>Class</i></th><th>Bagasi<br><i>Baggage</i></th></tr>\n<tr valign=\"top\"><td align=\"center\"><b>GA 825</b><br><small>Boeing 737-800NG<br>Dioperasikan oleh / Operated by Garuda Indonesia</small></td>\n<td>Singapura / Singapore (SIN)<br>Changi Airport Terminal 3<br>Kamis, 03 Des 2026<br><i>Thu, 03 Dec 2026</i><br><b>11:20</b> LT</td>\n<td>Jakarta (CGK)<br>Soekarno-Hatta Terminal 3<br>Kamis, 03 Des 2026<br><i>Thu, 03 Dec 2026</i><br><b>12:15</b> LT</td>\n<td>Ekonomi / Economy (Q)</td><td>30 KG</td></tr></table>\n<p><small>LT = Waktu setempat / Local Time. Konter check-in ditutup 60 menit sebelum keberangkatan. / <i>Check-in counter closes 60 minutes before departure.</i></small></p>\n<h3 style=\"color:#002561;\">Rincian Pembayaran / <i>Payment Details</i></h3>\n<table width=\"100%\" cellpadding=\"3\"><tr><td>Tarif / Fare</td><td align=\"right\">SGD 148.00</td></tr><tr><td>Pajak &amp; Biaya / Taxes &amp; Fees</td><td align=\"right\">SGD 71.90</td></tr><tr><td><b>Total</b></td><td align=\"right\"><b>SGD 219.90</b></td></tr><tr><td colspan=\"2\">Dibayar / Paid: 25 Okt 2026, Kartu Kredit / Credit Card VISA ****4242</td></tr></table>\n<table width=\"100%\" cellpadding=\"10\" bgcolor=\"#e3f2f1\" style=\"margin-top:10px;\"><tr><td><b>Promo Akhir Tahun!</b> Jakarta &ndash; Bali mulai dari IDR 1.250.000. Periode pemesanan s/d 15 Nov 2026, periode terbang 1 Des 2026 &ndash; 28 Feb 2027.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:12px 16px;font-size:10px;color:#666;\">PT Garuda Indonesia (Persero) Tbk, Gedung Manajemen Garuda, Garuda City, Bandara Internasional Soekarno-Hatta, Tangerang 15111, Indonesia. Call Center 0804 1 807 807. Email ini dikirim secara otomatis, mohon tidak membalas. / This is an automated email, please do not reply.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "GA825",
+        "from": "SIN",
+        "to": "CGK",
+        "departureDate": "2026-12-03",
+        "departureTime": "11:20",
+        "arrivalDate": "2026-12-03",
+        "arrivalTime": "12:15",
+        "status": "confirmed",
+        "bookingReference": "B6NWQ4"
+      }
+    ]
+  }
+}

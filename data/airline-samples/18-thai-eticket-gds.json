@@ -1,0 +1,26 @@
+{
+  "id": "18-thai-eticket-gds",
+  "basedOn": "Thai Airways \"ELECTRONIC TICKET PASSENGER ITINERARY/RECEIPT\" (GDS/Amadeus-style monospace block: \"TG 404 Y 14NOV 1225 1350 OK\", date of issue 02OCT26) pasted into an HTML email; medium confidence",
+  "sender": "Thai Airways <eticket@thaiairways.com>",
+  "subject": "THAI E-TICKET RECEIPT D8VQ2L TRAVELLER/ALEX MR 14NOV SIN BKK",
+  "receivedAt": "2026-10-02T07:50:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"font-family:Tahoma,Arial,sans-serif;font-size:12px;\">\n<div style=\"display:none;\">Your THAI electronic ticket receipt is enclosed.</div>\n<table width=\"700\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #4b2e83;\">\n<tr><td style=\"padding:10px;\"><img src=\"https://example.com/img/thai-logo.png\" width=\"150\" height=\"40\" alt=\"THAI\"></td><td align=\"right\" style=\"padding:10px;color:#4b2e83;\"><b>ELECTRONIC TICKET<br>PASSENGER ITINERARY/RECEIPT</b></td></tr>\n<tr><td colspan=\"2\" style=\"padding:10px;\">\n<p>Dear MR ALEX TRAVELLER,<br>Thank you for flying THAI. Please carry this receipt and your passport throughout your journey.</p>\n<pre style=\"font-family:'Courier New',Courier,monospace;font-size:12px;background:#f8f6fb;padding:10px;\">\nNAME: TRAVELLER/ALEX MR                 ETKT NBR: 217 2401998345\nISSUING AIRLINE: THAI AIRWAYS INTL      DATE OF ISSUE: 02OCT26\nISSUING AGENT: THAI AIRWAYS SINGAPORE   IATA: 32-3 0011 5\nBOOKING REFERENCE: D8VQ2L               FQTV: TG RK48812\n\nFROM/TO        FLIGHT  CL  DATE   DEP   ARR   FARE BASIS   NVB    NVA    BAG  ST\nSINGAPORE SIN  TG 404  Y   14NOV  1225  1350  YLOWSG       14NOV  14NOV  30K  OK\n CHANGI TERMINAL: 1\nBANGKOK BKK                                   ARRIVAL DATE: 14NOV\n SUVARNABHUMI INTL\n OPERATED BY: THAI AIRWAYS INTERNATIONAL   EQP: 359   SEAT: 44H\n\nFARE CALC: SIN TG BKK161.36NUC161.36END ROE1.351480\nFORM OF PAYMENT: CC VI XXXXXXXXXXXX4242 EXP XXXX\nFARE:  SGD 218.00\nTAX:   SGD 65.20SG  SGD 8.00OP  SGD 10.80L7  SGD 46.50YR\nTOTAL: SGD 348.50\n\nAT CHECK-IN, PLEASE SHOW A PICTURE IDENTIFICATION AND THE DOCUMENT YOU\nGAVE FOR REFERENCE AT RESERVATION TIME. CHECK-IN COUNTER CLOSES 60 MINS\nBEFORE DEPARTURE.\n</pre>\n<table width=\"100%\" cellpadding=\"8\" bgcolor=\"#f0ebf7\"><tr><td><b>Royal Orchid Holidays</b> &ndash; Bangkok hotel packages from THB 1,990 per night. Fly Bangkok &ndash; Phuket from THB 1,450 one way, travel until 31MAR27.</td></tr></table>\n<p style=\"font-size:10px;color:#666;\">NOTICE: Carriage and other services provided by the carrier are subject to conditions of carriage, which are hereby incorporated by reference. If the passenger's journey involves an ultimate destination or stop in a country other than the country of departure the Montreal Convention or the Warsaw Convention may be applicable.</p>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:10px;font-size:10px;color:#666;border-top:1px solid #4b2e83;\">Thai Airways International Public Company Limited, 89 Vibhavadi Rangsit Road, Bangkok 10900, Thailand. Auto-generated email, please do not reply.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "TG404",
+        "from": "SIN",
+        "to": "BKK",
+        "departureDate": "2026-11-14",
+        "departureTime": "12:25",
+        "arrivalDate": "2026-11-14",
+        "arrivalTime": "13:50",
+        "status": "confirmed",
+        "bookingReference": "D8VQ2L"
+      }
+    ]
+  }
+}

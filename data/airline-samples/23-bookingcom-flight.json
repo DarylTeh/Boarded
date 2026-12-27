@@ -1,0 +1,26 @@
+{
+  "id": "23-bookingcom-flight",
+  "basedOn": "Booking.com Flights \"Your flight to Amsterdam is confirmed\" email (\"Sat 19 Sep · 23:05\" with no year on the flight lines, customer reference vs airline reference); medium confidence",
+  "sender": "Booking.com Flights <noreply@flights.booking.com>",
+  "subject": "Your flight booking is confirmed - Singapore to Amsterdam",
+  "receivedAt": "2026-07-02T09:26:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#1a1a1a;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Thanks, Alex! Your flight to Amsterdam is confirmed and your tickets are on the way.</div>\n<table width=\"100%\" bgcolor=\"#f5f5f5\"><tr><td align=\"center\"><table width=\"600\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#003b95\" style=\"padding:16px 24px;\"><img src=\"https://example.com/img/booking-logo.png\" width=\"140\" height=\"24\" alt=\"Booking.com\"></td></tr>\n<tr><td style=\"padding:24px;\">\n<h1 style=\"font-size:24px;\">Your flight to Amsterdam is confirmed</h1>\n<p>Thanks, Alex! We've sent your booking to the airline and your e-ticket has been issued.</p>\n<table width=\"100%\" cellpadding=\"10\" bgcolor=\"#f0f6ff\"><tr><td>Customer reference<br><b>4417-203-886</b></td><td>Airline reference<br><b>YH2K9C</b></td><td>PIN code<br><b>7741</b></td></tr></table>\n<p style=\"font-size:12px;color:#595959;\">Booked on 2 July 2026</p>\n<h2 style=\"font-size:18px;\">Flight to Amsterdam</h2>\n<p style=\"color:#595959;margin-top:0;\">Direct &middot; 13h 05m &middot; Economy</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #e7e7e7;border-radius:8px;\">\n<tr valign=\"top\"><td width=\"24\" style=\"padding:14px 0 0 14px;\">&#9675;</td><td style=\"padding:14px;\"><b>Sat 19 Sep &middot; 23:05</b><br>SIN &middot; Singapore Changi Airport<br><small>Terminal 1</small></td></tr>\n<tr><td></td><td style=\"padding:0 14px;color:#595959;font-size:12px;\"><img src=\"https://example.com/img/klm-icon.png\" width=\"16\" height=\"16\" alt=\"\"> KLM &middot; KL836 &middot; Economy &middot; Flight time 13h 05m<br>Operated by KLM Royal Dutch Airlines &middot; Boeing 777-300ER</td></tr>\n<tr valign=\"top\"><td width=\"24\" style=\"padding:14px 0 0 14px;\">&#9679;</td><td style=\"padding:14px;\"><b>Sun 20 Sep &middot; 06:10</b><br>AMS &middot; Amsterdam Schiphol Airport</td></tr></table>\n<h2 style=\"font-size:18px;\">Traveller details</h2>\n<table width=\"100%\" cellpadding=\"6\" style=\"border:1px solid #e7e7e7;font-size:13px;\"><tr><td><b>Alex Traveller</b><br>Adult &middot; Male</td><td>Ticket number<br>074-2389001176</td></tr>\n<tr><td colspan=\"2\">Baggage: 1 personal item &middot; 1 carry-on bag (12 kg) &middot; 1 checked bag (23 kg)</td></tr></table>\n<h2 style=\"font-size:18px;\">Payment</h2>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:13px;\"><tr><td>Flight fare</td><td align=\"right\">S$ 612.00</td></tr><tr><td>Taxes and charges</td><td align=\"right\">S$ 148.35</td></tr><tr><td>Flexible ticket</td><td align=\"right\">S$ 39.00</td></tr><tr><td><b>Total</b></td><td align=\"right\"><b>S$ 799.35</b></td></tr><tr><td colspan=\"2\"><small>Paid with Visa &bull;&bull;&bull;&bull; 4242. Booking.com acts as an intermediary; your contract of carriage is with the airline.</small></td></tr></table>\n<table width=\"100%\" cellpadding=\"14\" bgcolor=\"#fff8e1\" style=\"margin-top:16px;\"><tr><td><b>Genius Level 1: 10% off stays in Amsterdam</b><br>Hotels near Schiphol from S$ 142 per night, 20 Sep &ndash; 27 Sep.</td></tr></table>\n</td></tr>\n<tr><td style=\"padding:16px 24px;font-size:10px;color:#6b6b6b;\">Copyright &copy; 1996&ndash;2026 Booking.com. All rights reserved. This email was sent by Booking.com B.V., Oosterdokskade 163, 1011 DL, Amsterdam, Netherlands. Flights on Booking.com are provided by a third-party partner.</td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "KL836",
+        "from": "SIN",
+        "to": "AMS",
+        "departureDate": "2026-09-19",
+        "departureTime": "23:05",
+        "arrivalDate": "2026-09-20",
+        "arrivalTime": "06:10",
+        "status": "confirmed",
+        "bookingReference": "YH2K9C"
+      }
+    ]
+  }
+}

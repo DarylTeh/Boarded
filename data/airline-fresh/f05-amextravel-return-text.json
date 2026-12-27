@@ -1,0 +1,37 @@
+{
+  "id": "f05-amextravel-return-text",
+  "basedOn": "American Express Travel \"Your Trip Confirmation\" plain-text e-mail for a US domestic round trip on Delta with a red-eye return (12-hour times, US date order, Amex Trip ID plus airline confirmation code; expected reference is the airline confirmation code); layout confidence medium-low",
+  "sender": "American Express Travel <AmericanExpress@travel.americanexpress.com>",
+  "subject": "Your Trip Confirmation - Trip ID 7281-4459-3306",
+  "receivedAt": "2027-02-20T02:36:00Z",
+  "content": {
+    "text": "AMERICAN EXPRESS TRAVEL\n============================================================\nYOUR TRIP IS CONFIRMED\n============================================================\n\nHello Alex Traveller,\n\nThank you for booking with American Express Travel. Your flight is\nconfirmed and ticketed. Please review your itinerary below and keep\nthis email for your records.\n\nAmerican Express Travel Trip ID:      7281-4459-3306\nDelta Air Lines confirmation code:    GH7K2P\n  (use this code to check in and manage seats at the airline)\nBooked on:                            Feb 19, 2027\n\n------------------------------------------------------------\nFLIGHT 1 OF 2 - DEPARTING\nNew York (JFK) to Los Angeles (LAX)\nThu, Apr 15, 2027\n------------------------------------------------------------\nDelta Air Lines 763\nDepart:  8:15 AM   New York, NY (JFK) John F. Kennedy Intl, Terminal 4\nArrive:  11:32 AM  Los Angeles, CA (LAX) Los Angeles Intl, Terminal 3\nDuration: 6h 17m   Nonstop\nCabin: Main Cabin (V)   Aircraft: Boeing 767-300\nSeat: 24C\n\n------------------------------------------------------------\nFLIGHT 2 OF 2 - RETURNING\nLos Angeles (LAX) to New York (JFK)\nThu, Apr 22, 2027\n------------------------------------------------------------\nDelta Air Lines 1262\nDepart:  9:45 PM   Los Angeles, CA (LAX) Los Angeles Intl, Terminal 3\nArrive:  6:10 AM   New York, NY (JFK) John F. Kennedy Intl, Terminal 4\n         ** Arrives next day, Fri, Apr 23 **\nDuration: 5h 25m   Nonstop\nCabin: Main Cabin (V)   Aircraft: Airbus A321neo\nSeat: 27A\n\n------------------------------------------------------------\nTRAVELER INFORMATION\n------------------------------------------------------------\nTraveler 1: Alex Traveller (Adult)\nTicket number: 0062417709402\nFrequent flyer: Delta SkyMiles ******4418\nChecked bags: fees may apply - see the airline's baggage policy\n\n------------------------------------------------------------\nPAYMENT SUMMARY\n------------------------------------------------------------\nBase fare                                   $412.09\nTaxes and fees                               $66.31\nTrip total                                  $478.40\nMembership Rewards(R) points used       12,000 pts  (-$120.00)\nCharged to American Express Card ending 41009  $358.40\n\nYou earned 5X Membership Rewards(R) points on this prepaid flight\nbooking: 1,792 additional points will post to your account within\n8-12 weeks.\n\n------------------------------------------------------------\nNEED TO MAKE A CHANGE?\n------------------------------------------------------------\nView or manage this trip: https://example.com/amextravel/trips/7281-4459-3306\nOr call the number on the back of your Card and reference your Trip ID.\nChanges and cancellations are subject to the airline's fare rules.\n24-hour cancellation: you may cancel without penalty until\nFeb 20, 2027 at 9:36 PM ET.\n\nThis is a post-booking service email for alex.traveller@example.com.\nAmerican Express Travel Related Services Company, Inc. is acting\nsolely as a sales agent for travel suppliers and is not responsible\nfor the actions or inactions of such suppliers. California CST#1022318,\nWashington UBI#600-469-694.\n(c) 2027 American Express. All rights reserved.",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "DL763",
+        "from": "JFK",
+        "to": "LAX",
+        "departureDate": "2027-04-15",
+        "departureTime": "08:15",
+        "arrivalDate": "2027-04-15",
+        "arrivalTime": "11:32",
+        "status": "confirmed",
+        "bookingReference": "GH7K2P"
+      },
+      {
+        "flightNumber": "DL1262",
+        "from": "LAX",
+        "to": "JFK",
+        "departureDate": "2027-04-22",
+        "departureTime": "21:45",
+        "arrivalDate": "2027-04-23",
+        "arrivalTime": "06:10",
+        "status": "confirmed",
+        "bookingReference": "GH7K2P"
+      }
+    ]
+  }
+}

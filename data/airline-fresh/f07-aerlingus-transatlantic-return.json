@@ -1,0 +1,37 @@
+{
+  "id": "f07-aerlingus-transatlantic-return",
+  "basedOn": "Aer Lingus \"Booking Confirmation\" e-mail for a transatlantic return with overnight eastbound arrival (\"Arrives\" date given per flight, EI137/EI136), US preclearance note, AerClub line; HTML only; layout confidence medium",
+  "sender": "Aer Lingus <aerlingus@email.aerlingus.com>",
+  "subject": "Aer Lingus Confirmation - Booking Ref: 2KM9XT",
+  "receivedAt": "2027-05-02T13:18:00Z",
+  "content": {
+    "text": null,
+    "html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><title>Aer Lingus Booking Confirmation</title></head>\n<body style=\"margin:0;padding:0;background:#eaf2f1;font-family:Arial,Helvetica,sans-serif;color:#2d2a26;\">\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"center\">\n<table width=\"640\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#ffffff;\">\n<tr><td style=\"background:#006272;padding:16px 24px;\"><img src=\"https://example.com/aerlingus/logo.png\" width=\"150\" height=\"34\" alt=\"Aer Lingus\"></td><td style=\"background:#006272;padding:16px 24px;color:#ffffff;font-size:13px;\" align=\"right\">Booking Reference<br><span style=\"font-size:22px;font-weight:bold;letter-spacing:2px;\">2KM9XT</span></td></tr>\n<tr><td colspan=\"2\" style=\"padding:22px 24px 8px 24px;font-size:20px;color:#006272;font-weight:bold;\">Thank you for booking with Aer Lingus</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 14px 24px;font-size:13px;line-height:20px;\">Dear Alex,<br>Your booking is confirmed. This e-mail is your itinerary and receipt &ndash; please check that all details are correct. Names must match the passport used for travel.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 6px 24px;font-size:16px;font-weight:bold;\">Your Itinerary</td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:0 24px 12px 24px;\">\n<table width=\"100%\" cellpadding=\"9\" cellspacing=\"0\" border=\"0\" style=\"border:1px solid #c9d6d4;font-size:13px;\">\n<tr style=\"background:#d4e9e6;\"><td colspan=\"4\"><b>Dublin to Boston</b> &nbsp;|&nbsp; Flight <b>EI137</b> &nbsp;|&nbsp; Smart Economy</td></tr>\n<tr><td width=\"15%\" style=\"color:#6b6b6b;\">Departs</td><td width=\"35%\"><b>Wed 04 Aug 2027</b><br><b style=\"font-size:17px;\">11:40</b><br>Dublin (DUB) Terminal 2</td>\n    <td width=\"15%\" style=\"color:#6b6b6b;\">Arrives</td><td width=\"35%\"><b>Wed 04 Aug 2027</b><br><b style=\"font-size:17px;\">13:35</b><br>Boston (BOS) Terminal C</td></tr>\n<tr><td colspan=\"4\" style=\"font-size:11px;color:#6b6b6b;border-top:1px solid #c9d6d4;\">Operated by Aer Lingus &middot; Airbus A330-300 &middot; Flight time 6h 55m &middot; Seat 31H &middot; 1 x 23kg checked bag, 1 x 10kg cabin bag</td></tr>\n</table></td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:0 24px 16px 24px;\">\n<table width=\"100%\" cellpadding=\"9\" cellspacing=\"0\" border=\"0\" style=\"border:1px solid #c9d6d4;font-size:13px;\">\n<tr style=\"background:#d4e9e6;\"><td colspan=\"4\"><b>Boston to Dublin</b> &nbsp;|&nbsp; Flight <b>EI136</b> &nbsp;|&nbsp; Smart Economy</td></tr>\n<tr><td width=\"15%\" style=\"color:#6b6b6b;\">Departs</td><td width=\"35%\"><b>Thu 12 Aug 2027</b><br><b style=\"font-size:17px;\">18:20</b><br>Boston (BOS) Terminal C</td>\n    <td width=\"15%\" style=\"color:#6b6b6b;\">Arrives</td><td width=\"35%\"><b>Fri 13 Aug 2027</b><br><b style=\"font-size:17px;\">05:15</b><br>Dublin (DUB) Terminal 2</td></tr>\n<tr><td colspan=\"4\" style=\"font-size:11px;color:#6b6b6b;border-top:1px solid #c9d6d4;\">Operated by Aer Lingus &middot; Airbus A330-300 &middot; Flight time 5h 55m &middot; Seat 29A &middot; 1 x 23kg checked bag, 1 x 10kg cabin bag</td></tr>\n</table></td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:0 24px 12px 24px;\"><table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"background:#fff7d6;font-size:12px;\"><tr><td><b>US Preclearance at Dublin:</b> you will clear US immigration and customs in Terminal 2 before you board. Please arrive at the airport at least 3 hours before departure and make sure you hold a valid ESTA or visa.</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 6px 24px;font-size:16px;font-weight:bold;\">Passengers</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 14px 24px;\"><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"font-size:13px;border-top:1px solid #c9d6d4;border-bottom:1px solid #c9d6d4;\">\n <tr><td>Mr Alex Traveller</td><td>e-Ticket: 053 2417709433</td><td>AerClub: 3081 2260 0417</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 6px 24px;font-size:16px;font-weight:bold;\">Payment Details</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 18px 24px;\"><table width=\"100%\" cellpadding=\"4\" cellspacing=\"0\" style=\"font-size:13px;\">\n <tr><td>Fares</td><td align=\"right\">&euro;398.00</td></tr>\n <tr><td>Taxes and charges</td><td align=\"right\">&euro;186.47</td></tr>\n <tr><td>Advance seat selection</td><td align=\"right\">&euro;0.00</td></tr>\n <tr><td style=\"border-top:1px solid #2d2a26;\"><b>Total</b></td><td align=\"right\" style=\"border-top:1px solid #2d2a26;\"><b>&euro;584.47</b></td></tr>\n <tr><td colspan=\"2\" style=\"font-size:11px;color:#6b6b6b;\">Paid by Visa Debit ************8842 on 02 May 2027. You will collect 1,194 Avios on this booking.</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 24px 20px 24px;\"><a href=\"https://example.com/aerlingus/manage?ref=2KM9XT\" style=\"background:#84bd00;color:#ffffff;padding:10px 18px;text-decoration:none;font-weight:bold;font-size:13px;\">Manage Trip</a> &nbsp; <a href=\"https://example.com/aerlingus/checkin\" style=\"color:#006272;font-size:12px;\">Check in online from 30 days before departure</a></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 24px;background:#2d2a26;color:#c4c4c4;font-size:10px;line-height:15px;\">Check-in closes 75 minutes before departure for transatlantic flights. Boarding closes 30 minutes before departure.<br>Aer Lingus Limited, Registered Office: Dublin Airport, Co. Dublin, Ireland. Registered in Ireland No. 9215.<br><a href=\"https://example.com/aerlingus/terms\" style=\"color:#c4c4c4;\">Conditions of Carriage</a> | <a href=\"https://example.com/aerlingus/privacy\" style=\"color:#c4c4c4;\">Privacy Statement</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "EI137",
+        "from": "DUB",
+        "to": "BOS",
+        "departureDate": "2027-08-04",
+        "departureTime": "11:40",
+        "arrivalDate": "2027-08-04",
+        "arrivalTime": "13:35",
+        "status": "confirmed",
+        "bookingReference": "2KM9XT"
+      },
+      {
+        "flightNumber": "EI136",
+        "from": "BOS",
+        "to": "DUB",
+        "departureDate": "2027-08-12",
+        "departureTime": "18:20",
+        "arrivalDate": "2027-08-13",
+        "arrivalTime": "05:15",
+        "status": "confirmed",
+        "bookingReference": "2KM9XT"
+      }
+    ]
+  }
+}

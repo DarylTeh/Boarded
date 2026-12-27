@@ -27,22 +27,68 @@ export function loadGlobeData(): Promise<GlobeData> {
   return globe;
 }
 
-export const flagClass = (countryCode: string): string => `fi fi-${countryCode.toLowerCase()}`;
+const flagClass = (countryCode: string): string => `fi fi-${countryCode.toLowerCase()}`;
 
-/** Decodes the bundled flag images before the first captured frame. */
+/** Flags are drawn twice the size they are shown, so they stay sharp. */
+const FLAG = { width: 88, height: 66 } as const;
+
+const flags = new Map<string, string>();
+
+/** A PNG of the country's flag, once preloadFlags has run; null when there is no bundled flag. */
+export const flagImage = (countryCode: string): string | null =>
+  flags.get(countryCode.toLowerCase()) ?? null;
+
+/** Where the bundled flag-icons stylesheet keeps this country's SVG. */
+function flagUrl(countryCode: string): string | null {
+  const probe = document.createElement('span');
+  probe.className = flagClass(countryCode);
+  document.body.appendChild(probe);
+  // Anchored at both ends: an inlined SVG can itself contain "url(...)".
+  const url = /^url\((["']?)(.*)\1\)$/s.exec(getComputedStyle(probe).backgroundImage)?.[2];
+  probe.remove();
+  return url ?? null;
+}
+
+/**
+ * The in-browser exporter can only draw raster images, and browsers disagree about drawing an SVG
+ * that has no size of its own, so each flag is given a size and turned into a PNG once.
+ */
+async function rasterise(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Missing flag image');
+  const svg = (await response.text()).replace(
+    /<svg\b/,
+    `<svg width="${FLAG.width}" height="${FLAG.height}" preserveAspectRatio="xMidYMid slice"`,
+  );
+  const source = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    const image = new Image();
+    image.src = source;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = FLAG.width;
+    canvas.height = FLAG.height;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('No 2D canvas');
+    context.drawImage(image, 0, 0, FLAG.width, FLAG.height);
+    return canvas.toDataURL('image/png');
+  } finally {
+    URL.revokeObjectURL(source);
+  }
+}
+
+/** Prepares the bundled flag images before the first captured frame. */
 export async function preloadFlags(countryCodes: readonly string[]): Promise<void> {
+  const codes = [...new Set(countryCodes.map((code) => code.toLowerCase()))];
   await Promise.all(
-    [...new Set(countryCodes)].map(async (code) => {
-      const probe = document.createElement('span');
-      probe.className = flagClass(code);
-      document.body.appendChild(probe);
-      const url = /url\("?(.*?)"?\)/.exec(getComputedStyle(probe).backgroundImage)?.[1];
-      probe.remove();
+    codes.map(async (code) => {
+      if (flags.has(code)) return;
+      const url = flagUrl(code);
       if (!url) return;
-      const image = new Image();
-      image.src = url;
       // A country without a bundled flag leaves an empty box rather than failing the video.
-      await image.decode().catch(() => undefined);
+      await rasterise(url)
+        .then((png) => flags.set(code, png))
+        .catch(() => undefined);
     }),
   );
 }

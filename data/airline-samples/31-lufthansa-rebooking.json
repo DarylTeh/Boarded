@@ -1,0 +1,37 @@
+{
+  "id": "31-lufthansa-rebooking",
+  "basedOn": "Lufthansa \"Your flight has been cancelled - we have rebooked you\" irregularity email (cancelled flight block followed by new itinerary on a partner airline, dd.mm.yyyy dates, \"+1\" arrival); medium confidence",
+  "sender": "Lufthansa <flightupdate@your.lufthansa-group.com>",
+  "subject": "Important information about your flight LH 778 on 12.10.2026 | Booking code P7DN2V",
+  "receivedAt": "2026-10-11T14:08:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#05164d;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Unfortunately your flight LH 778 has been cancelled. We have rebooked you &ndash; please check your new itinerary.</div>\n<table width=\"640\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#05164d\" style=\"padding:16px 20px;\"><img src=\"https://example.com/img/lh-logo.png\" width=\"160\" height=\"30\" alt=\"Lufthansa\"></td></tr>\n<tr><td style=\"padding:20px;\">\n<h1 style=\"font-size:22px;\">Your flight has been cancelled &ndash; we have rebooked you</h1>\n<p>Booking code: <b>P7DN2V</b> &nbsp;|&nbsp; Passenger: Traveller / Alex Mr &nbsp;|&nbsp; Ticket: 220-2351990042</p>\n<p>Dear Mr Traveller,</p>\n<p>We regret to inform you that due to a strike by ground staff your flight listed below cannot take place. We sincerely apologise for the inconvenience.</p>\n<h2 style=\"font-size:15px;color:#d0021b;\">Cancelled flight</h2>\n<table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" style=\"border:1px solid #d0021b;background:#fdf1f2;\">\n<tr valign=\"top\"><td width=\"16%\"><s><b>LH 778</b></s><br><small style=\"color:#d0021b;\">CANCELLED</small></td>\n<td width=\"28%\"><s>Mon. 12.10.2026</s></td>\n<td width=\"28%\"><s>21:55 h</s><br>Frankfurt (FRA)<br><small>Terminal 1</small></td>\n<td width=\"28%\"><s>16:15 h +1</s><br>Singapore (SIN)<br><small>13.10.2026, Terminal 2</small></td></tr></table>\n<h2 style=\"font-size:15px;color:#007a3d;\">Your new flight</h2>\n<p>We have rebooked you on the following alternative. Your new booking is confirmed; no further action is required.</p>\n<table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" style=\"border:1px solid #007a3d;background:#f1faf5;\">\n<tr valign=\"top\"><td width=\"16%\"><b>SQ 25</b><br><small>operated by: Singapore Airlines<br>Economy (K)<br>Status: confirmed</small></td>\n<td width=\"28%\"><b>Tue. 13.10.2026</b></td>\n<td width=\"28%\"><b>12:10 h</b><br>Frankfurt (FRA)<br><small>Terminal 1</small></td>\n<td width=\"28%\"><b>06:35 h +1</b><br>Singapore (SIN)<br><small>14.10.2026, Terminal 3</small></td></tr></table>\n<p>Please check in for your new flight with Singapore Airlines. Your baggage allowance (1 x 23 kg) remains unchanged. Seat reservations could not be transferred.</p>\n<p>If the new itinerary is not suitable, you can rebook once free of charge or request a refund at <a href=\"https://example.com/lh/rebook\">My bookings</a> until 20.10.2026.</p>\n<p style=\"font-size:11px;\">Information on your passenger rights under Regulation (EC) No 261/2004 is available <a href=\"https://example.com/lh/rights\">here</a>. Hotel accommodation in Frankfurt for the night of 12.10.2026 can be requested at the Lufthansa Service Centre in Terminal 1, Hall B.</p>\n</td></tr>\n<tr><td style=\"padding:14px 20px;font-size:10px;color:#666;\">Deutsche Lufthansa AG, Venloer Stra&szlig;e 151-153, 50672 K&ouml;ln, Germany. Registration: Amtsgericht K&ouml;ln HRB 2168. Please do not reply to this e-mail.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "LH778",
+        "from": "FRA",
+        "to": "SIN",
+        "departureDate": "2026-10-12",
+        "departureTime": "21:55",
+        "arrivalDate": "2026-10-13",
+        "arrivalTime": "16:15",
+        "status": "cancelled",
+        "bookingReference": "P7DN2V"
+      },
+      {
+        "flightNumber": "SQ25",
+        "from": "FRA",
+        "to": "SIN",
+        "departureDate": "2026-10-13",
+        "departureTime": "12:10",
+        "arrivalDate": "2026-10-14",
+        "arrivalTime": "06:35",
+        "status": "confirmed",
+        "bookingReference": "P7DN2V"
+      }
+    ]
+  }
+}

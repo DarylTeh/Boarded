@@ -1,0 +1,26 @@
+{
+  "id": "21-tripcom-flight",
+  "basedOn": "Trip.com \"Flight Booking Confirmed\" email (13-digit Trip.com booking no. AND a separate airline booking reference, \"Sun, Mar 8, 2026\" date); medium confidence",
+  "sender": "Trip.com <flight_noreply@trip.com>",
+  "subject": "Flight Booking Confirmed: Singapore - Ho Chi Minh City (Booking No. 1658800412345)",
+  "receivedAt": "2026-02-03T16:18:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;background:#f5f7fa;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#0f294d;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Your tickets have been issued. Have a pleasant trip!</div>\n<table width=\"600\" align=\"center\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"padding:16px 20px;background:#3264ff;\"><img src=\"https://example.com/img/trip-logo.png\" width=\"110\" height=\"28\" alt=\"Trip.com\"></td><td style=\"padding:16px 20px;background:#3264ff;color:#fff;\" align=\"right\">24/7 Customer Support</td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px;\">\n<h1 style=\"font-size:22px;\">Flight Booking Confirmed</h1>\n<p>Dear Alex Traveller,</p><p>Your tickets have been issued. You can go directly to the airline counter to check in with your travel document.</p>\n<table width=\"100%\" cellpadding=\"8\" style=\"border:1px solid #dadfe6;\"><tr><td>Booking No.<br><b>1658800412345</b></td><td>Booked on<br><b>Feb 4, 2026 00:17</b></td><td>Status<br><b style=\"color:#06aebd;\">Confirmed</b></td></tr></table>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin-top:16px;border:1px solid #dadfe6;\">\n<tr><td colspan=\"3\" style=\"background:#f0f4ff;padding:10px;\"><b>Singapore &rarr; Ho Chi Minh City</b> &nbsp;&middot;&nbsp; Sun, Mar 8, 2026 &nbsp;&middot;&nbsp; Nonstop 2h 10m</td></tr>\n<tr valign=\"top\"><td style=\"padding:10px;\" width=\"35%\"><span style=\"font-size:24px;font-weight:bold;\">13:25</span><br>Mar 8<br><b>SIN</b> Changi Airport T3</td>\n<td style=\"padding:10px;\" width=\"30%\" align=\"center\"><img src=\"https://example.com/img/vn-icon.png\" width=\"20\" height=\"20\" alt=\"\"><br>Vietnam Airlines <b>VN650</b><br><small>Airbus A321 &middot; Economy class</small></td>\n<td style=\"padding:10px;\" width=\"35%\"><span style=\"font-size:24px;font-weight:bold;\">14:35</span><br>Mar 8<br><b>SGN</b> Tan Son Nhat International Airport T2</td></tr>\n<tr><td colspan=\"3\" style=\"padding:10px;border-top:1px dashed #dadfe6;\">Airline Booking Reference: <b>V8KJ3S</b> &nbsp;&nbsp; <small>(use this code to check in or manage your booking with Vietnam Airlines)</small></td></tr></table>\n<table width=\"100%\" cellpadding=\"6\" border=\"1\" style=\"border-collapse:collapse;border-color:#dadfe6;margin-top:16px;font-size:12px;\"><tr bgcolor=\"#f5f7fa\"><th align=\"left\">Passenger</th><th align=\"left\">Ticket Number</th><th align=\"left\">Baggage allowance</th></tr>\n<tr><td>TRAVELLER/ALEX (Adult)</td><td>738-2390114557</td><td>Carry-on 1 pc 10 kg; Checked 1 pc 23 kg</td></tr></table>\n<h2 style=\"font-size:16px;\">Payment Details</h2>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:12px;\"><tr><td>Adult fare x 1</td><td align=\"right\">S$ 92.00</td></tr><tr><td>Taxes &amp; fees</td><td align=\"right\">S$ 78.40</td></tr><tr><td>Trip.com booking fee</td><td align=\"right\">S$ 3.00</td></tr><tr><td>Trip Coins discount</td><td align=\"right\">- S$ 1.50</td></tr><tr><td><b>Total</b></td><td align=\"right\"><b>S$ 171.90</b></td></tr></table>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#fff7e6\" style=\"margin-top:14px;\"><tr><td><b>Hotels in Ho Chi Minh City from S$ 28</b> &ndash; flyer exclusive, up to 25% off. Check-in Mar 8, check-out Mar 11.</td><td><img src=\"https://example.com/img/trip-hotel.jpg\" width=\"120\" height=\"80\" alt=\"\"></td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 20px;font-size:10px;color:#8592a6;\">Trip.com Travel Singapore Pte. Ltd. (Travel Agent Licence No. 02943), 1 Harbourfront Avenue, #16-01 Keppel Bay Tower, Singapore 098632. Copyright &copy; 1999-2026 Trip.com. All rights reserved. You received this service email because you made a booking on Trip.com.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "VN650",
+        "from": "SIN",
+        "to": "SGN",
+        "departureDate": "2026-03-08",
+        "departureTime": "13:25",
+        "arrivalDate": "2026-03-08",
+        "arrivalTime": "14:35",
+        "status": "confirmed",
+        "bookingReference": "V8KJ3S"
+      }
+    ]
+  }
+}

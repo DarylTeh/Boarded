@@ -49,7 +49,7 @@ describe('confirmations', () => {
   });
 
   it('separates the legs of one itinerary', () => {
-    expect(extractMock('m12').map((f) => f.flightNumber)).toEqual(['EK353', 'EK003']);
+    expect(extractMock('m12').map((f) => f.flightNumber)).toEqual(['EK353', 'EK3']);
   });
 });
 

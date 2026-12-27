@@ -1,0 +1,37 @@
+{
+  "id": "f03-tap-connection",
+  "basedOn": "TAP Air Portugal \"Booking confirmation\" e-mail with a connection in Lisbon, per-segment cards, \"Reservation code\", Miles&Go line, fare breakdown; HTML only; layout confidence medium-low",
+  "sender": "TAP Air Portugal <no-reply@flytap.com>",
+  "subject": "Booking confirmation | Reservation code: R8VM3D",
+  "receivedAt": "2027-03-30T08:47:00Z",
+  "content": {
+    "text": null,
+    "html": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>TAP Air Portugal - Booking confirmation</title></head>\n<body style=\"margin:0;padding:0;background-color:#f4f4f4;font-family:Verdana,Arial,sans-serif;color:#33373a;\">\n<span style=\"display:none;visibility:hidden;opacity:0;height:0;width:0;\">Your booking is confirmed. London - Funchal, 21 May 2027.</span>\n<table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\"><tr><td align=\"center\">\n<table width=\"640\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#ffffff;\">\n<tr><td style=\"padding:18px 22px;border-bottom:4px solid #6cc24a;\"><img src=\"https://example.com/tap/tap-logo.png\" width=\"160\" height=\"40\" alt=\"TAP AIR PORTUGAL\"></td><td align=\"right\" style=\"padding:18px 22px;border-bottom:4px solid #6cc24a;font-size:10px;color:#77787b;\">A STAR ALLIANCE MEMBER</td></tr>\n<tr><td colspan=\"2\" style=\"padding:24px 22px 8px 22px;font-size:22px;color:#d4002a;\">Your booking is confirmed</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 16px 22px;font-size:13px;line-height:20px;\">Dear Mr. Alex Traveller,<br>Thank you for choosing TAP Air Portugal. Below you will find the details of your booking and your electronic ticket receipt. Please keep this e-mail with you during your trip.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 16px 22px;\"><table width=\"100%\" cellpadding=\"12\" cellspacing=\"0\" style=\"background:#eef7ea;font-size:12px;\"><tr>\n <td>Reservation code<br><b style=\"font-size:22px;color:#33373a;\">R8VM3D</b></td><td>Issue date<br><b>30 Mar 2027</b></td><td>Fare<br><b>Economy Classic</b></td></tr></table></td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:6px 22px;font-size:15px;font-weight:bold;\">London &rarr; Funchal &nbsp;<span style=\"font-weight:normal;font-size:12px;color:#77787b;\">Fri, 21 May 2027 &middot; 1 stop &middot; 6h 10m</span></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;\"><table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"border:1px solid #d8d8d8;font-size:12px;\">\n <tr><td width=\"18%\" valign=\"top\"><b>TP1363</b><br><span style=\"color:#77787b;\">Airbus A320neo<br>Class: K</span></td>\n <td width=\"31%\" valign=\"top\"><b style=\"font-size:18px;\">10:55</b><br><b>LHR</b> London Heathrow<br>Terminal 2<br>21 May 2027</td>\n <td width=\"10%\" align=\"center\" style=\"color:#77787b;\">2h 45m</td>\n <td width=\"31%\" valign=\"top\"><b style=\"font-size:18px;\">13:40</b><br><b>LIS</b> Lisbon Humberto Delgado<br>Terminal 1<br>21 May 2027</td>\n <td width=\"10%\" valign=\"top\">Seat<br><b>22D</b></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;\"><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"background:#fff8e5;font-size:11px;\"><tr><td>Connection in Lisbon &middot; 1h 40m &middot; Baggage checked through to final destination</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 18px 22px;\"><table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"border:1px solid #d8d8d8;font-size:12px;\">\n <tr><td width=\"18%\" valign=\"top\"><b>TP1687</b><br><span style=\"color:#77787b;\">Airbus A321<br>Class: K</span></td>\n <td width=\"31%\" valign=\"top\"><b style=\"font-size:18px;\">15:20</b><br><b>LIS</b> Lisbon Humberto Delgado<br>Terminal 1<br>21 May 2027</td>\n <td width=\"10%\" align=\"center\" style=\"color:#77787b;\">1h 45m</td>\n <td width=\"31%\" valign=\"top\"><b style=\"font-size:18px;\">17:05</b><br><b>FNC</b> Funchal Cristiano Ronaldo<br>21 May 2027</td>\n <td width=\"10%\" valign=\"top\">Seat<br><b>18A</b></td></tr></table></td></tr>\n\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:15px;font-weight:bold;\">Passengers</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 16px 22px;\"><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"font-size:12px;border-top:1px solid #d8d8d8;border-bottom:1px solid #d8d8d8;\">\n <tr style=\"color:#77787b;\"><td>Name</td><td>E-ticket number</td><td>Frequent flyer</td><td>Baggage</td></tr>\n <tr><td>TRAVELLER / ALEX MR</td><td>047-2417709351</td><td>TAP Miles&amp;Go 605 118 422</td><td>1 x 8 kg hand baggage<br>1 x 23 kg hold baggage</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:15px;font-weight:bold;\">Payment details</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 18px 22px;\"><table width=\"100%\" cellpadding=\"4\" cellspacing=\"0\" style=\"font-size:12px;\">\n <tr><td>Air fare</td><td align=\"right\">GBP 96.00</td></tr>\n <tr><td>Taxes, fees and carrier charges (GB 13.00, UB 26.90, YQ 21.00, PT 9.84, YP 14.30)</td><td align=\"right\">GBP 85.04</td></tr>\n <tr><td>Seat selection</td><td align=\"right\">GBP 14.00</td></tr>\n <tr><td style=\"border-top:1px solid #33373a;\"><b>Total paid</b></td><td align=\"right\" style=\"border-top:1px solid #33373a;\"><b>GBP 195.04</b></td></tr>\n <tr><td colspan=\"2\" style=\"color:#77787b;font-size:11px;\">VISA XXXX-XXXX-XXXX-2290 &middot; You will earn 1,180 Miles&amp;Go miles after you fly.</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 20px 22px;\"><a href=\"https://example.com/tap/manage?code=R8VM3D\" style=\"background:#6cc24a;color:#ffffff;padding:11px 20px;text-decoration:none;font-size:13px;font-weight:bold;\">Manage booking</a> &nbsp; <a href=\"https://example.com/tap/stopover\" style=\"color:#d4002a;font-size:12px;\">Add a Portugal Stopover for free</a></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 22px;background:#33373a;color:#bdbdbd;font-size:10px;line-height:15px;\">Online check-in is available from 36 hours up to 90 minutes before departure. Check-in at the airport closes 60 minutes before departure at London Heathrow.<br>Transportes A&eacute;reos Portugueses, S.A. &middot; Edif&iacute;cio 25, Aeroporto de Lisboa, 1700-008 Lisboa, Portugal &middot; NIPC 500 278 725<br>Notice: carriage is subject to the Montreal Convention or the Warsaw Convention, which may limit the carrier's liability. <a href=\"https://example.com/tap/conditions\" style=\"color:#bdbdbd;\">Conditions of carriage</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "TP1363",
+        "from": "LHR",
+        "to": "LIS",
+        "departureDate": "2027-05-21",
+        "departureTime": "10:55",
+        "arrivalDate": "2027-05-21",
+        "arrivalTime": "13:40",
+        "status": "confirmed",
+        "bookingReference": "R8VM3D"
+      },
+      {
+        "flightNumber": "TP1687",
+        "from": "LIS",
+        "to": "FNC",
+        "departureDate": "2027-05-21",
+        "departureTime": "15:20",
+        "arrivalDate": "2027-05-21",
+        "arrivalTime": "17:05",
+        "status": "confirmed",
+        "bookingReference": "R8VM3D"
+      }
+    ]
+  }
+}

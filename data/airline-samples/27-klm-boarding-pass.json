@@ -1,0 +1,26 @@
+{
+  "id": "27-klm-boarding-pass",
+  "basedOn": "KLM \"Your boarding pass(es)\" email after online check-in (boarding time and gate-closing time alongside departure time, no arrival time, upper-case \"16MAY\" date, sequence/zone numbers); medium confidence",
+  "sender": "KLM Royal Dutch Airlines <boardingpass@klm.com>",
+  "subject": "Your boarding pass for flight KL1001 to London",
+  "receivedAt": "2026-05-15T06:22:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Verdana,Arial,sans-serif;font-size:13px;color:#003145;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">You are checked in. Your boarding pass for KL1001 is attached and shown below.</div>\n<table width=\"600\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#00a1de\" style=\"padding:14px 18px;\"><img src=\"https://example.com/img/klm-logo.png\" width=\"90\" height=\"40\" alt=\"KLM\"></td><td bgcolor=\"#00a1de\" align=\"right\" style=\"padding:14px 18px;color:#fff;\">Boarding pass</td></tr>\n<tr><td colspan=\"2\" style=\"padding:18px;\">\n<p>Dear Mr Traveller,</p><p>Thank you for checking in. Please find your boarding pass below and attached as a PDF. You can also add it to your wallet.</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:2px solid #003145;border-radius:8px;\">\n<tr><td colspan=\"4\" style=\"padding:10px 14px;background:#003145;color:#fff;\"><b>TRAVELLER / ALEX MR</b> &nbsp;&nbsp; ECONOMY CLASS &nbsp;&nbsp; SEQ 042</td></tr>\n<tr valign=\"top\">\n<td style=\"padding:12px 14px;\" width=\"30%\"><small>From</small><br><span style=\"font-size:26px;font-weight:bold;\">AMS</span><br>Amsterdam Schiphol</td>\n<td style=\"padding:12px 14px;\" width=\"30%\"><small>To</small><br><span style=\"font-size:26px;font-weight:bold;\">LHR</span><br>London Heathrow</td>\n<td style=\"padding:12px 14px;\" width=\"20%\"><small>Flight</small><br><span style=\"font-size:20px;font-weight:bold;\">KL 1001</span></td>\n<td style=\"padding:12px 14px;\" width=\"20%\"><small>Date</small><br><span style=\"font-size:20px;font-weight:bold;\">16MAY</span></td></tr>\n<tr valign=\"top\">\n<td style=\"padding:12px 14px;border-top:1px dashed #003145;\"><small>Boarding</small><br><span style=\"font-size:20px;font-weight:bold;\">06:35</span></td>\n<td style=\"padding:12px 14px;border-top:1px dashed #003145;\"><small>Departure</small><br><span style=\"font-size:20px;font-weight:bold;\">07:10</span></td>\n<td style=\"padding:12px 14px;border-top:1px dashed #003145;\"><small>Gate</small><br><span style=\"font-size:20px;font-weight:bold;\">D07</span></td>\n<td style=\"padding:12px 14px;border-top:1px dashed #003145;\"><small>Seat</small><br><span style=\"font-size:20px;font-weight:bold;\">23A</span></td></tr>\n<tr><td colspan=\"2\" align=\"center\" style=\"padding:14px;\"><img src=\"https://example.com/img/barcode-aztec.png\" width=\"150\" height=\"150\" alt=\"Boarding pass barcode\"></td>\n<td colspan=\"2\" style=\"padding:14px;font-size:11px;\">Zone 4<br>Gate closes 06:55<br>Booking code: <b>T9XM4E</b><br>E-ticket: 074 2390771245<br>Flying Blue: Explorer 2104887312<br>SkyPriority: No<br>Baggage: 1PC</td></tr></table>\n<p style=\"font-size:11px;\">Travel date: Saturday 16 May 2026. Gate and boarding time may change &ndash; please check the airport screens. Checked in on 15 May 2026 at 08:21. Security at Schiphol may take up to 45 minutes; hand baggage drop-off closes at 06:30.</p>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#e5f5fb\"><tr><td><b>Upgrade to Economy Comfort</b> from EUR 20.</td><td><b>Flying Blue:</b> earn 250 Miles on this flight.</td><td><b>London Heathrow Express</b> 15% off.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 18px;font-size:10px;color:#666;\">Koninklijke Luchtvaart Maatschappij N.V. (KLM Royal Dutch Airlines), Amsterdamseweg 55, 1182 GP Amstelveen, The Netherlands. Trade register Amsterdam 33014286. This is an automatically generated e-mail.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "KL1001",
+        "from": "AMS",
+        "to": "LHR",
+        "departureDate": "2026-05-16",
+        "departureTime": "07:10",
+        "arrivalDate": null,
+        "arrivalTime": null,
+        "status": "confirmed",
+        "bookingReference": "T9XM4E"
+      }
+    ]
+  }
+}

@@ -5,8 +5,11 @@ import type {
   MessageRef,
 } from '../shared/contracts';
 import { buildFlight, evidence, type MessageFacts } from './build';
+import { carrierOfSender } from './airlines';
+import { findTime, slashOrder } from './datetime';
 import { htmlToText } from './html';
 import { prepare } from './prepare';
+import { scanItinerary } from './scan';
 import { senderRule } from './senders';
 import { parseLabelled, parseLoose, type Parsed, type Replaced, type Segment } from './segments';
 import { PRECEDENCE, readNotices, scopeNotices, type StatusNotice } from './status';
@@ -32,6 +35,39 @@ function parseSegments(lines: string[], trusted: boolean): Parsed {
   if (usable.length) return { ...labelled, segments: usable };
   const loose = parseLoose(lines);
   return { ...loose, segments: loose.segments.filter((s) => evidence(s) >= 2) };
+}
+
+/** How much of an itinerary a reading recovered: whole flights first, then filled fields. */
+function worth(segments: Segment[]): [number, number] {
+  const whole = segments.filter((s) => evidence(s) === 4).length;
+  const fields = segments.reduce(
+    (sum, s) => sum + evidence(s) + (findTime(s.departure ?? '') ? 1 : 0) + (s.arrival ? 1 : 0),
+    0,
+  );
+  return [whole, fields];
+}
+
+/**
+ * Most airlines lay a flight out as a block of text with no labels. That reading replaces the
+ * labelled one only when it recovers more of the itinerary.
+ */
+function preferScan(parsed: Parsed, lines: string[], ref: MessageRef): Parsed {
+  const context = { reference: ref.receivedAt.slice(0, 10), slash: slashOrder(lines.join('\n')) };
+  const scanned = scanItinerary(lines, context, carrierOfSender(ref.sender));
+  if (!scanned.length) return parsed;
+  const [whole, fields] = worth(scanned);
+  const [heldWhole, heldFields] = worth(parsed.segments);
+  // The labelled reading lists a flight twice, as it was and as it is; the block reading knows which.
+  const numbers = (segments: Segment[]) => segments.map((s) => parseFlightNumber(s.flight ?? ''));
+  const twice = (list: (string | null)[]) => list.some((n, i) => n && list.indexOf(n) !== i);
+  const untangled =
+    twice(numbers(parsed.segments)) && !twice(numbers(scanned)) && whole === scanned.length;
+  const better =
+    untangled || whole > heldWhole || (whole === heldWhole && fields > heldFields && whole > 0);
+  // "Original flight / New flight" sections are read as one flight replacing another.
+  const settled = parsed.replaced !== null && heldWhole > 0;
+  if ((!better || settled) && parsed.segments.length) return parsed;
+  return { segments: scanned, replaced: parsed.replaced, labelled: false, scanned: true };
 }
 
 /** A partial row for each flight a status sentence names that the message does not itemise. */
@@ -90,7 +126,7 @@ function extractBody(ref: MessageRef, body: string): ExtractedFlight[] {
   const sender = senderRule(ref.sender) ?? senderRule(originalSender ?? '');
   if (!bookingReference && !sender && !CONTEXT.test(everything)) return [];
 
-  const parsed = parseSegments(lines, !!(bookingReference || sender));
+  const parsed = preferScan(parseSegments(lines, !!(bookingReference || sender)), lines, ref);
   // "Book now" also appears in footers, so it only rejects mail that lays out no itinerary.
   const departureLine = lines.some((l) => /^(departure|departs|departing)\b[^:]{0,20}:/i.test(l));
   const itinerary =
@@ -105,7 +141,7 @@ function extractBody(ref: MessageRef, body: string): ExtractedFlight[] {
     bookingReference,
     notices,
     forwarded,
-    ruleId: `${sender ?? 'generic'}.${parsed.labelled ? 'labelled' : 'loose'}`,
+    ruleId: `${sender ?? 'generic'}.${parsed.scanned ? 'block' : parsed.labelled ? 'labelled' : 'loose'}`,
   };
   const replacing = replacementFor(parsed.segments, parsed.replaced);
   const segments = [...parsed.segments, ...namedNotices(notices, parsed)];

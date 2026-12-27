@@ -1,0 +1,37 @@
+{
+  "id": "05-emirates-connecting",
+  "basedOn": "Emirates \"Booking confirmation / Your e-ticket receipt\" email body with itinerary rows and a connection line; medium confidence",
+  "sender": "Emirates <do-not-reply@emirates.email>",
+  "subject": "Booking confirmation - GT4N9X - Singapore to London",
+  "receivedAt": "2026-02-21T09:40:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;background:#f2f2f2;font-family:Helvetica,Arial,sans-serif;font-size:13px;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Thank you for booking with Emirates. Your booking reference is GT4N9X.</div>\n<table width=\"640\" align=\"center\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"padding:14px 22px;border-bottom:4px solid #d71a21;\"><img src=\"https://example.com/img/emirates-logo.png\" width=\"70\" height=\"90\" alt=\"Emirates\"></td>\n<td align=\"right\" style=\"padding:14px 22px;border-bottom:4px solid #d71a21;\">Emirates Skywards<br>Blue &nbsp;EK 612 884 201<br>12,450 Skywards Miles</td></tr>\n<tr><td colspan=\"2\" style=\"padding:22px;\">\n<h1 style=\"font-weight:normal;font-size:24px;\">Thank you for booking with us</h1>\n<p>Dear Mr Traveller,</p><p>Your booking is confirmed and your ticket has been issued. Your e-ticket receipt is attached to this email as a PDF.</p>\n<table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" bgcolor=\"#f7f7f7\"><tr>\n<td>Booking reference<br><b style=\"font-size:20px;\">GT4N9X</b></td><td>Date of issue<br><b>21 Feb 26</b></td><td>Ticket number<br><b>176 2309456781</b></td></tr></table>\n<h2 style=\"font-weight:normal;font-size:18px;margin-top:26px;\">Singapore to London Heathrow<br><small style=\"font-size:12px;color:#666;\">1 connection &middot; Total duration 17 hrs 45 mins</small></h2>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n\n<tr><td colspan=\"4\" style=\"padding:10px 0 4px;font-size:12px;color:#666;\"><img src=\"https://example.com/img/ek-icon.png\" width=\"16\" height=\"16\" alt=\"\"> EK 355 &nbsp;&middot;&nbsp; Economy Saver &nbsp;&middot;&nbsp; Airbus A380-800 &nbsp;&middot;&nbsp; Confirmed</td></tr>\n<tr valign=\"top\">\n<td width=\"18%\" style=\"font-size:22px;\">01:40</td><td width=\"32%\"><b>Singapore (SIN)</b><br>Sat 18 Apr 26<br>Changi Airport Terminal 1</td>\n<td width=\"18%\" style=\"font-size:22px;\">04:55</td><td width=\"32%\"><b>Dubai (DXB)</b><br>Sat 18 Apr 26<br>Dubai International Airport Terminal 3</td></tr>\n<tr><td colspan=\"4\" style=\"font-size:11px;color:#666;padding-bottom:10px;border-bottom:1px solid #ddd;\">Duration 7 hrs 15 mins &nbsp;|&nbsp; Baggage 30kg &nbsp;|&nbsp; Non-stop</td></tr>\n<tr><td colspan=\"4\" align=\"center\" style=\"padding:8px;background:#fff8e1;font-size:12px;\">Connection in Dubai (DXB) &ndash; 2 hrs 50 mins. Your bags are checked through to London.</td></tr>\n\n<tr><td colspan=\"4\" style=\"padding:10px 0 4px;font-size:12px;color:#666;\"><img src=\"https://example.com/img/ek-icon.png\" width=\"16\" height=\"16\" alt=\"\"> EK 1 &nbsp;&middot;&nbsp; Economy Saver &nbsp;&middot;&nbsp; Airbus A380-800 &nbsp;&middot;&nbsp; Confirmed</td></tr>\n<tr valign=\"top\">\n<td width=\"18%\" style=\"font-size:22px;\">07:45</td><td width=\"32%\"><b>Dubai (DXB)</b><br>Sat 18 Apr 26<br>Dubai International Airport Terminal 3</td>\n<td width=\"18%\" style=\"font-size:22px;\">12:25</td><td width=\"32%\"><b>London (LHR)</b><br>Sat 18 Apr 26<br>London Heathrow Airport Terminal 3</td></tr>\n<tr><td colspan=\"4\" style=\"font-size:11px;color:#666;padding-bottom:10px;border-bottom:1px solid #ddd;\">Duration 7 hrs 40 mins &nbsp;|&nbsp; Baggage 30kg &nbsp;|&nbsp; Non-stop</td></tr>\n</table>\n<h2 style=\"font-weight:normal;font-size:18px;\">Passenger</h2>\n<table width=\"100%\" cellpadding=\"5\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#ddd;font-size:12px;\">\n<tr bgcolor=\"#f7f7f7\"><td>Name</td><td>Ticket number</td><td>Seats</td><td>Meal</td></tr>\n<tr><td>MR ALEX TRAVELLER</td><td>176 2309456781</td><td>EK 355 &ndash; 68A<br>EK 1 &ndash; 71K</td><td>Standard</td></tr></table>\n<h2 style=\"font-weight:normal;font-size:18px;\">Payment receipt</h2>\n<table width=\"100%\" cellpadding=\"3\" cellspacing=\"0\" style=\"font-size:12px;\">\n<tr><td>Fare</td><td align=\"right\">SGD 705.00</td></tr><tr><td>Carrier-imposed charges (YQ)</td><td align=\"right\">SGD 198.00</td></tr>\n<tr><td>Taxes, fees and charges</td><td align=\"right\">SGD 101.90</td></tr><tr><td><b>Total</b></td><td align=\"right\"><b>SGD 1,004.90</b></td></tr>\n<tr><td colspan=\"2\">Paid by American Express ending 0005 on 21 Feb 26.</td></tr></table>\n<p style=\"font-size:12px;\">Online check-in opens 48 hours before your first flight. Please be at the boarding gate no later than 20 minutes before departure.</p>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#1a1a1a\"><tr><td style=\"color:#fff;\"><b>Dubai Stopover from SGD 85 per night</b><br><span style=\"font-size:11px;\">Add a hotel to your trip. Offer valid for travel until 30 Sep 26.</span></td><td><img src=\"https://example.com/img/ek-dubai.jpg\" width=\"160\" height=\"80\" alt=\"Dubai\"></td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 22px;font-size:10px;color:#777;\">&copy; 2026 The Emirates Group. All rights reserved. Emirates, P.O. Box 686, Dubai, United Arab Emirates. This is a service email relating to your booking. <a href=\"https://example.com/ek/privacy\">Privacy Policy</a></td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "EK355",
+        "from": "SIN",
+        "to": "DXB",
+        "departureDate": "2026-04-18",
+        "departureTime": "01:40",
+        "arrivalDate": "2026-04-18",
+        "arrivalTime": "04:55",
+        "status": "confirmed",
+        "bookingReference": "GT4N9X"
+      },
+      {
+        "flightNumber": "EK1",
+        "from": "DXB",
+        "to": "LHR",
+        "departureDate": "2026-04-18",
+        "departureTime": "07:45",
+        "arrivalDate": "2026-04-18",
+        "arrivalTime": "12:25",
+        "status": "confirmed",
+        "bookingReference": "GT4N9X"
+      }
+    ]
+  }
+}

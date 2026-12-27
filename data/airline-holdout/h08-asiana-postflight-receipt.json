@@ -1,0 +1,26 @@
+{
+  "id": "h08-asiana-postflight-receipt",
+  "basedOn": "Asiana Airlines post-travel \"e-Ticket receipt / boarding record\" e-mail sent after the flight was flown (coupon status FLOWN); layout confidence low",
+  "sender": "Asiana Airlines <noreply@flyasiana.com>",
+  "subject": "[Asiana Airlines] Your e-Ticket receipt for travel on 20AUG (SIN-ICN)",
+  "receivedAt": "2026-08-22T02:14:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta charset=\"utf-8\"><title>Asiana Airlines e-Ticket Receipt</title></head>\n<body style=\"margin:0;background:#ffffff;\">\n<div style=\"display:none;\">Thank you for flying Asiana Airlines. Your receipt and mileage details are enclosed.</div>\n<table width=\"680\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-family:Tahoma,Arial,sans-serif;font-size:12px;color:#3c3c3c;\">\n<tr><td style=\"padding:14px 0;border-bottom:3px solid #6d6e71;\"><img src=\"https://example.com/oz/asiana_ci.gif\" width=\"190\" height=\"34\" alt=\"ASIANA AIRLINES\"> <span style=\"float:right;font-size:11px;color:#888;\">A STAR ALLIANCE MEMBER</span></td></tr>\n<tr><td style=\"padding:18px 0 6px 0;font-size:18px;color:#c8102e;font-weight:bold;\">e-Ticket Itinerary &amp; Receipt</td></tr>\n<tr><td style=\"padding:0 0 14px 0;line-height:18px;\">Dear MR ALEX TRAVELLER,<br>Thank you for flying with Asiana Airlines. We hope you enjoyed your journey. This receipt confirms the travel completed on your ticket and may be used for expense claims.</td></tr>\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;\" border=\"1\" bordercolor=\"#d0d0d0\">\n <tr><td bgcolor=\"#f1f1f1\" width=\"25%\">Passenger Name</td><td width=\"25%\">TRAVELLER/ALEX MR</td><td bgcolor=\"#f1f1f1\" width=\"25%\">Reservation Number</td><td width=\"25%\"><b>Z8FQ2A</b></td></tr>\n <tr><td bgcolor=\"#f1f1f1\">e-Ticket Number</td><td>988 2417 663 208</td><td bgcolor=\"#f1f1f1\">Asiana Club No.</td><td>OZ 771 204 558</td></tr>\n <tr><td bgcolor=\"#f1f1f1\">Issue Date / Place</td><td>02JUN2026 / FLYASIANA.COM SIN</td><td bgcolor=\"#f1f1f1\">Receipt Date</td><td>22AUG2026</td></tr></table></td></tr>\n<tr><td style=\"padding:16px 0 6px 0;font-weight:bold;font-size:13px;\">Flight Coupons</td></tr>\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;text-align:center;\" border=\"1\" bordercolor=\"#d0d0d0\">\n <tr bgcolor=\"#6d6e71\" style=\"color:#ffffff;\"><td>Flight</td><td>From</td><td>To</td><td>Class</td><td>Seat</td><td>Baggage</td><td>Coupon Status</td></tr>\n <tr><td><b>OZ752</b><br>A350-900</td><td>SIN Singapore<br>Changi T3<br><b>20AUG2026 (Thu) 23:10</b></td><td>ICN Seoul/Incheon<br>T2<br><b>21AUG2026 (Fri) 06:25</b></td><td>S<br>Economy</td><td>38H</td><td>23K x 1<br>(checked 1 pc / 19.4 kg)</td><td><b>FLOWN</b></td></tr></table></td></tr>\n<tr><td style=\"padding:16px 0 6px 0;font-weight:bold;font-size:13px;\">Receipt</td></tr>\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;\" border=\"1\" bordercolor=\"#d0d0d0\">\n <tr><td bgcolor=\"#f1f1f1\" width=\"30%\">Fare</td><td>SGD 318.00</td></tr>\n <tr><td bgcolor=\"#f1f1f1\">Fuel Surcharge (YR)</td><td>SGD 92.00</td></tr>\n <tr><td bgcolor=\"#f1f1f1\">Taxes &amp; Fees</td><td>SGD 46.40 (SG) + SGD 10.80 (L7) + SGD 9.00 (OP)</td></tr>\n <tr><td bgcolor=\"#f1f1f1\">Total</td><td><b>SGD 476.20</b></td></tr>\n <tr><td bgcolor=\"#f1f1f1\">Payment</td><td>Credit Card MASTER ************7714, approved 02JUN2026</td></tr>\n <tr><td bgcolor=\"#f1f1f1\">Mileage accrued</td><td>2,883 miles credited to Asiana Club on 21AUG2026</td></tr></table></td></tr>\n<tr><td style=\"padding:16px 0;\"><table width=\"100%\" cellpadding=\"10\" bgcolor=\"#faf3f4\"><tr><td>How was your flight OZ752? <a href=\"https://example.com/oz/voc\">Tell us about your experience</a> and receive a 5% discount coupon for your next booking before 31DEC2026.</td></tr></table></td></tr>\n<tr><td style=\"padding:10px 0 20px 0;border-top:1px solid #d0d0d0;font-size:10px;color:#8a8a8a;line-height:15px;\">This document is issued for reference only and cannot be used for boarding. Carriage and other services provided by the carrier are subject to the Conditions of Carriage.<br>Asiana Airlines Inc., 443-83 Ojeong-ro, Gangseo-gu, Seoul 07505, Korea. Send-only e-mail. <a href=\"https://example.com/oz/privacy\">Privacy</a></td></tr>\n</table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "OZ752",
+        "from": "SIN",
+        "to": "ICN",
+        "departureDate": "2026-08-20",
+        "departureTime": "23:10",
+        "arrivalDate": "2026-08-21",
+        "arrivalTime": "06:25",
+        "status": "confirmed",
+        "bookingReference": "Z8FQ2A"
+      }
+    ]
+  }
+}

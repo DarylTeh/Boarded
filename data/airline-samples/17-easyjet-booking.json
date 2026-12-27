@@ -1,0 +1,26 @@
+{
+  "id": "17-easyjet-booking",
+  "basedOn": "easyJet \"Your booking K7XR2MP: thanks for booking\" confirmation (orange header, \"Departs/Arrives\" with \"Sat 10 Oct 2026 07:05\", flight shown as EZY8321, 7-character booking reference as easyJet really uses); medium-high confidence Expected flight number uses the two-letter IATA form U2 for the printed EZY8321.",
+  "sender": "easyJet <confirmation@easyJet.com>",
+  "subject": "Your booking K7XR2MP: Thank you for booking with easyJet",
+  "receivedAt": "2026-08-29T10:14:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Arial,sans-serif;font-size:14px;color:#585858;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Thanks for booking with us, Alex. Your booking reference is K7XR2MP</div>\n<table width=\"100%\" bgcolor=\"#f0f0f0\"><tr><td align=\"center\"><table width=\"600\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#ff6600\" style=\"padding:16px 20px;\"><img src=\"https://example.com/img/easyjet-logo.png\" width=\"120\" height=\"30\" alt=\"easyJet\"></td><td bgcolor=\"#ff6600\" align=\"right\" style=\"padding:16px 20px;color:#fff;\">Booking reference: <b>K7XR2MP</b></td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px;\">\n<h1 style=\"color:#ff6600;font-size:24px;\">Thank you for your booking</h1>\n<p>Dear ALEX TRAVELLER,</p><p>Your booking <b>K7XR2MP</b> is confirmed. Don't forget, you can check in online from 30 days before your flight and print or download your boarding pass.</p>\n<h2 style=\"font-size:17px;color:#333;border-bottom:2px solid #ff6600;\">YOUR FLIGHT</h2>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\">\n<tr><td colspan=\"2\"><b>London Gatwick (LGW) North Terminal to Barcelona (BCN) Terminal 2C</b></td></tr>\n<tr><td width=\"30%\">Flight</td><td><b>EZY8321</b></td></tr>\n<tr><td>Departs</td><td><b>Sat 10 Oct 2026 07:05</b></td></tr>\n<tr><td>Arrives</td><td><b>Sat 10 Oct 2026 10:15</b></td></tr>\n<tr><td>Bag drop opens / closes</td><td>05:05 / 06:25</td></tr>\n<tr><td>Gate closes</td><td>06:35</td></tr>\n</table>\n<h2 style=\"font-size:17px;color:#333;border-bottom:2px solid #ff6600;\">PASSENGERS</h2>\n<table width=\"100%\" cellpadding=\"6\" border=\"1\" style=\"border-collapse:collapse;border-color:#ddd;font-size:12px;\"><tr><th align=\"left\">Name</th><th align=\"left\">Seat</th><th align=\"left\">Bags</th><th align=\"left\">Fare</th></tr>\n<tr><td>MR ALEX TRAVELLER</td><td>9D (Up Front)</td><td>1 x small under seat cabin bag (45x36x20cm)<br>1 x large cabin bag<br>1 x 23kg hold bag</td><td>Standard Plus</td></tr></table>\n<h2 style=\"font-size:17px;color:#333;border-bottom:2px solid #ff6600;\">PAYMENT</h2>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:12px;\"><tr><td>1 x Adult @ &pound;54.99</td><td align=\"right\">&pound;54.99</td></tr><tr><td>Standard Plus bundle</td><td align=\"right\">&pound;31.00</td></tr><tr><td>Government taxes (APD)</td><td align=\"right\">&pound;13.00</td></tr><tr><td><b>Total paid</b></td><td align=\"right\"><b>&pound;98.99</b></td></tr><tr><td colspan=\"2\">Paid 29/08/2026 by Visa Debit ending 4242. Booked at 11:13.</td></tr></table>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#fff3ea\" style=\"margin-top:12px;\"><tr><td><b>easyJet holidays</b> &ndash; Barcelona city breaks from &pound;199pp including flights and hotel. <a href=\"https://example.com/easyjet/holidays\">See deals</a></td><td><b>Car rental</b> from &pound;11 per day</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 20px;font-size:10px;color:#999;\">easyJet Airline Company Limited. Registered office: Hangar 89, London Luton Airport, Luton, Bedfordshire LU2 9PF. Registered in England No. 3034606. This flight may be operated by easyJet Europe Airline GmbH or easyJet UK Limited. Sent to alex.traveller@example.com.</td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "U28321",
+        "from": "LGW",
+        "to": "BCN",
+        "departureDate": "2026-10-10",
+        "departureTime": "07:05",
+        "arrivalDate": "2026-10-10",
+        "arrivalTime": "10:15",
+        "status": "confirmed",
+        "bookingReference": "K7XR2MP"
+      }
+    ]
+  }
+}

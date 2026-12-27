@@ -1,0 +1,37 @@
+{
+  "id": "h05-airindia-return",
+  "basedOn": "Air India \"E-Ticket Itinerary & Receipt\" e-mail from the post-2023 airindia.com booking engine (return international); layout confidence medium",
+  "sender": "Air India <no-reply@airindia.com>",
+  "subject": "Air India Booking Confirmation - 6ZMR4X",
+  "receivedAt": "2026-01-22T06:48:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta charset=\"UTF-8\"><title>Air India e-Ticket</title></head>\n<body style=\"margin:0;padding:0;background-color:#f4f1ee;\">\n<div style=\"display:none;font-size:0;line-height:0;\">Namaste Alex, your booking 6ZMR4X is confirmed. Web check-in opens 48 hrs before departure.</div>\n<center>\n<table width=\"650\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#2d2d2d;font-size:13px;\">\n<tr><td style=\"padding:16px 20px;\"><img src=\"https://example.com/ai/airindia-logo.png\" alt=\"AIR INDIA\" width=\"150\" height=\"36\"></td><td align=\"right\" style=\"padding:16px 20px;font-size:11px;color:#6b6b6b;\">A STAR ALLIANCE MEMBER<br>GSTIN: 07AACCN6194P2ZQ</td></tr>\n<tr><td colspan=\"2\" style=\"background:#da0e29;color:#ffffff;padding:12px 20px;font-size:18px;\">E-Ticket Itinerary &amp; Receipt</td></tr>\n<tr><td colspan=\"2\" style=\"padding:18px 20px 6px 20px;\">Namaste Alex Traveller,<br><br>Your booking is confirmed. Please carry a printout or soft copy of this itinerary along with a valid photo ID / passport.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:10px 20px;\">\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border:1px solid #d8d2cb;font-size:12px;\">\n <tr><td width=\"33%\">Booking Reference (PNR)<br><b style=\"font-size:18px;color:#da0e29;\">6ZMR4X</b></td><td width=\"33%\">Date of Issue<br><b>Thu, 22 Jan 2026</b></td><td width=\"34%\">Booking Status<br><b style=\"color:#1b7d3c;\">CONFIRMED</b></td></tr>\n <tr><td>Issued by<br><b>AIR INDIA WEB SG</b></td><td>IATA Number<br><b>32399993</b></td><td>Place of Issue<br><b>SINGAPORE</b></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:12px 20px 4px 20px;font-size:15px;font-weight:bold;\">Itinerary Details</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px;\">\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:12px;\">\n <tr style=\"background:#3b2a25;color:#ffffff;\"><td>Flight</td><td>Departing</td><td>Arriving</td><td>Cabin / Fare</td><td>Status</td></tr>\n <tr style=\"border-bottom:1px solid #d8d2cb;\"><td valign=\"top\"><b>AI 2381</b><br>Airbus A350-900<br><span style=\"color:#6b6b6b;\">Operated by Air India</span></td>\n  <td valign=\"top\"><b>Singapore (SIN)</b><br>Changi Airport, Terminal 3<br>Wed, 18 Feb 2026<br><b>16:00 Hrs</b></td>\n  <td valign=\"top\"><b>Delhi (DEL)</b><br>Indira Gandhi Intl, Terminal 3<br>Wed, 18 Feb 2026<br><b>19:35 Hrs</b></td>\n  <td valign=\"top\">Economy<br>ECO VALUE (T)<br>Non-stop, 06h 05m</td><td valign=\"top\">Confirmed</td></tr>\n <tr style=\"border-bottom:1px solid #d8d2cb;\"><td valign=\"top\"><b>AI 2380</b><br>Airbus A350-900<br><span style=\"color:#6b6b6b;\">Operated by Air India</span></td>\n  <td valign=\"top\"><b>Delhi (DEL)</b><br>Indira Gandhi Intl, Terminal 3<br>Wed, 25 Feb 2026<br><b>23:15 Hrs</b></td>\n  <td valign=\"top\"><b>Singapore (SIN)</b><br>Changi Airport, Terminal 3<br>Thu, 26 Feb 2026<br><b>07:30 Hrs</b></td>\n  <td valign=\"top\">Economy<br>ECO VALUE (T)<br>Non-stop, 05h 45m</td><td valign=\"top\">Confirmed</td></tr>\n </table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 20px 4px 20px;font-size:15px;font-weight:bold;\">Passenger Details</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px;\">\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:12px;\">\n <tr style=\"background:#f4f1ee;\"><td>Passenger Name</td><td>E-Ticket Number</td><td>Frequent Flyer</td><td>Seat</td><td>Baggage</td><td>Meal</td></tr>\n <tr><td>MR ALEX TRAVELLER (ADT)</td><td>098-2417705519</td><td>Maharaja Club AI 241 778 903</td><td>SIN-DEL 31C<br>DEL-SIN 29D</td><td>Check-in: 25 Kg<br>Cabin: 7 Kg</td><td>AVML</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 20px 4px 20px;font-size:15px;font-weight:bold;\">Payment Details</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px 14px 20px;\">\n <table width=\"60%\" cellpadding=\"5\" cellspacing=\"0\" style=\"font-size:12px;\">\n <tr><td>Base Fare</td><td align=\"right\">SGD 388.00</td></tr>\n <tr><td>Carrier Imposed Surcharge (YR)</td><td align=\"right\">SGD 96.00</td></tr>\n <tr><td>Passenger Service Fee (SG) / UDF (IN)</td><td align=\"right\">SGD 71.30</td></tr>\n <tr><td>GST (K3)</td><td align=\"right\">SGD 24.20</td></tr>\n <tr><td>Convenience Fee</td><td align=\"right\">SGD 8.00</td></tr>\n <tr><td><b>Total Amount</b></td><td align=\"right\"><b>SGD 587.50</b></td></tr>\n <tr><td colspan=\"2\" style=\"color:#6b6b6b;\">Form of payment: VISA XXXXXXXXXXXX2206 on 22-01-2026 14:46 SGT</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px 14px 20px;\"><table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"background:#fbf3e2;font-size:12px;\"><tr><td><b>Important information</b><ul style=\"margin:6px 0 0 16px;padding:0;\"><li>Check-in counters close 60 minutes prior to departure for international flights.</li><li>Reporting time: 3 hours before departure. Boarding gate closes 25 minutes before departure.</li><li>Date change permitted up to 2 hrs before departure against a fee of SGD 95 plus fare difference.</li><li>Indian nationals arriving from Singapore must complete the e-Arrival card within 72 hours before arrival.</li></ul></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px 16px 20px;\"><a href=\"https://example.com/ai/upgrade\"><img src=\"https://example.com/ai/banner-upgrade.png\" width=\"610\" height=\"90\" alt=\"Upgrade to Premium Economy from SGD 149\" border=\"0\"></a></td></tr>\n<tr><td colspan=\"2\" style=\"background:#3b2a25;color:#cfc7c1;padding:14px 20px;font-size:10px;line-height:15px;\">Air India Limited, Block 5, Vatika One on One, Sector 16, Gurugram, Haryana 122007. CIN: U62200DL2007GOI161431. Contact centre 24x7: +91 116 932 9333.<br>This is a system generated e-mail, please do not reply. <a href=\"https://example.com/ai/coc\" style=\"color:#cfc7c1;\">Conditions of Carriage</a> | <a href=\"https://example.com/ai/privacy\" style=\"color:#cfc7c1;\">Privacy Policy</a></td></tr>\n</table></center></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "AI2381",
+        "from": "SIN",
+        "to": "DEL",
+        "departureDate": "2026-02-18",
+        "departureTime": "16:00",
+        "arrivalDate": "2026-02-18",
+        "arrivalTime": "19:35",
+        "status": "confirmed",
+        "bookingReference": "6ZMR4X"
+      },
+      {
+        "flightNumber": "AI2380",
+        "from": "DEL",
+        "to": "SIN",
+        "departureDate": "2026-02-25",
+        "departureTime": "23:15",
+        "arrivalDate": "2026-02-26",
+        "arrivalTime": "07:30",
+        "status": "confirmed",
+        "bookingReference": "6ZMR4X"
+      }
+    ]
+  }
+}

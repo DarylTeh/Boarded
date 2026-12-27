@@ -1,0 +1,26 @@
+{
+  "id": "12-delta-receipt",
+  "basedOn": "Delta \"Your Flight Receipt\" email (\"Sun, 21JUN\" day headers with no year, DEPART/ARRIVE columns, upper-case CITY NAMES WITHOUT airport codes, \"*\" next-day footnote); medium-high confidence",
+  "sender": "Delta Air Lines <DeltaAirLines@t.delta.com>",
+  "subject": "Your Flight Receipt - ALEX TRAVELLER 21JUN26",
+  "receivedAt": "2026-03-07T21:44:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"font-family:Arial,sans-serif;font-size:13px;margin:0;color:#11172b;\">\n<div style=\"display:none;font-size:0;max-height:0;\">Thanks for choosing Delta. Here is your flight receipt and itinerary.</div>\n<table width=\"600\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#003366\" style=\"padding:14px;\"><img src=\"https://example.com/img/delta-logo.png\" width=\"130\" height=\"24\" alt=\"DELTA\"></td><td bgcolor=\"#003366\" align=\"right\" style=\"padding:14px;color:#fff;font-size:11px;\">SkyMiles&reg; Member #9203318845<br>ALEX TRAVELLER</td></tr>\n<tr><td colspan=\"2\" style=\"padding:18px;\">\n<h1 style=\"font-size:22px;font-weight:normal;\">Your Flight Receipt</h1>\n<table width=\"100%\" cellpadding=\"6\" style=\"border-top:1px solid #ccc;border-bottom:1px solid #ccc;\"><tr>\n<td><small>PASSENGER</small><br><b>ALEX TRAVELLER</b></td><td><small>CONFIRMATION #</small><br><b style=\"color:#c01933;font-size:18px;\">HXQWZ7</b></td><td><small>TICKET #</small><br><b>0062345678901</b></td></tr></table>\n<h2 style=\"font-size:15px;margin-top:20px;\">Flight Receipt for Seattle to Seoul-Incheon</h2>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border:1px solid #ccc;\">\n<tr bgcolor=\"#e6e9ee\"><td width=\"34%\"><b>SUN, 21JUN</b></td><td width=\"33%\"><b>DEPART</b></td><td width=\"33%\"><b>ARRIVE</b></td></tr>\n<tr valign=\"top\"><td><b>DELTA 197</b><br>Main Cabin (K)<br><small>Seat 34A</small></td><td>SEATTLE<br><b>10:55AM</b></td><td>SEOUL-INCHEON<br><b>2:20PM *</b></td></tr>\n<tr><td colspan=\"3\" style=\"font-size:11px;\">* Arrives Mon 22JUN</td></tr>\n</table>\n<h2 style=\"font-size:15px;\">Ticket Receipt</h2>\n<table width=\"100%\" cellpadding=\"3\">\n<tr><td>Passenger</td><td align=\"right\">ALEX TRAVELLER</td></tr>\n<tr><td>Ticket Issue Date</td><td align=\"right\">07MAR26</td></tr>\n<tr><td>Ticket Expiration Date</td><td align=\"right\">07MAR27</td></tr>\n<tr><td>Method of Payment</td><td align=\"right\">VI************4242</td></tr>\n<tr><td>Base Fare</td><td align=\"right\">$745.00 USD</td></tr>\n<tr><td>Taxes, Fees and Charges</td><td align=\"right\">$43.71 USD</td></tr>\n<tr><td><b>TICKET AMOUNT</b></td><td align=\"right\"><b>$788.71 USD</b></td></tr></table>\n<p style=\"font-size:11px;\">Fare Details: SEA DL SEL745.00KLX07UE8/USD745.00END ZP SEA XF SEA4.5. NONREF/PENALTY APPLIES. Checked bag allowance: 2 bags at 50 lbs each, complimentary.</p>\n<table width=\"100%\" cellpadding=\"10\" bgcolor=\"#f1f3f6\"><tr><td><b>Upgrade to Delta Comfort+&reg;</b> from $89 or 8,900 miles.</td><td><b>Earn 50,000 bonus miles</b> with the Delta SkyMiles&reg; Gold Card.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px;font-size:10px;color:#666;\">Check-in requirement: you must be checked in and at the gate at least 45 minutes before your scheduled departure time on international flights. This is a post-only email. &copy; 2026 Delta Air Lines, Inc. All rights reserved. Delta Air Lines, Dept. 654, P.O. Box 20706, Atlanta, GA 30320-6001.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "DL197",
+        "from": "SEA",
+        "to": "ICN",
+        "departureDate": "2026-06-21",
+        "departureTime": "10:55",
+        "arrivalDate": "2026-06-22",
+        "arrivalTime": "14:20",
+        "status": "confirmed",
+        "bookingReference": "HXQWZ7"
+      }
+    ]
+  }
+}

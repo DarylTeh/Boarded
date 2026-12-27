@@ -14,6 +14,8 @@ export interface Parsed {
   replaced: Replaced | null;
   /** True when the segments came from "Label: value" lines. */
   labelled: boolean;
+  /** True when the segments came from unlabelled blocks around each flight number. */
+  scanned?: boolean;
 }
 
 const OLD_HEADER = /^(original|previous|old|cancelled)( flight| itinerary| details)?\s*:?$/i;
