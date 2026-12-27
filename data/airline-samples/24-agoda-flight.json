@@ -1,0 +1,26 @@
+{
+  "id": "24-agoda-flight",
+  "basedOn": "Agoda \"Your flight booking is confirmed - Booking ID ...\" email (10-digit Agoda booking ID plus airline PNR, hotel cross-sell with check-in/check-out dates); medium-low confidence",
+  "sender": "Agoda Flights <no-reply@agoda.com>",
+  "subject": "Your flight booking is confirmed! Booking ID: 1583920471",
+  "receivedAt": "2026-03-12T13:57:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Arial,sans-serif;font-size:13px;color:#2a2a2e;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Pack your bags! Your flight to Ho Chi Minh City is confirmed.</div>\n<table width=\"600\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #dddfe2;\">\n<tr><td style=\"padding:14px 18px;\"><img src=\"https://example.com/img/agoda-logo.png\" width=\"90\" height=\"36\" alt=\"agoda\"></td><td align=\"right\" style=\"padding:14px 18px;font-size:11px;\">AgodaVIP Silver<br>Agoda Cash balance: S$ 4.12</td></tr>\n<tr><td colspan=\"2\" bgcolor=\"#5392f9\" style=\"padding:14px 18px;color:#fff;font-size:20px;\">Your flight booking is confirmed!</td></tr>\n<tr><td colspan=\"2\" style=\"padding:18px;\">\n<p>Hi Alex,</p><p>Your e-ticket has been issued. Please use the airline reference below when checking in with VietJet Air.</p>\n<table width=\"100%\" cellpadding=\"6\" bgcolor=\"#f8f7f9\">\n<tr><td width=\"40%\">Agoda Booking ID:</td><td><b>1583920471</b></td></tr>\n<tr><td>Airline reference (PNR):</td><td><b style=\"font-size:16px;\">N4WQ7H</b></td></tr>\n<tr><td>Booking date:</td><td>March 12, 2026</td></tr>\n<tr><td>Trip type:</td><td>One-way, 1 Adult, Economy</td></tr></table>\n<h3>Flight details</h3>\n<table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" style=\"border:1px solid #dddfe2;\">\n<tr><td colspan=\"3\" bgcolor=\"#f8f7f9\"><b>Singapore (SIN) to Ho Chi Minh City (SGN)</b> &nbsp; Sat, 25 Apr 2026</td></tr>\n<tr valign=\"top\"><td width=\"25%\"><img src=\"https://example.com/img/vj-icon.png\" width=\"24\" height=\"24\" alt=\"\"><br>VietJet Air<br><b>VJ812</b><br><small>Airbus A321 &middot; Eco</small></td>\n<td width=\"37%\"><small>Depart</small><br><b style=\"font-size:18px;\">10:20</b><br>Sat, 25 Apr<br>Singapore Changi Airport (SIN)<br><small>Terminal 4</small></td>\n<td width=\"38%\"><small>Arrive</small><br><b style=\"font-size:18px;\">11:25</b><br>Sat, 25 Apr<br>Tan Son Nhat International Airport (SGN)<br><small>Terminal 2</small></td></tr>\n<tr><td colspan=\"3\" style=\"font-size:11px;color:#737373;\">Duration 2h 05m &middot; Direct &middot; Baggage: 7 kg cabin, 20 kg checked (purchased)</td></tr></table>\n<h3>Passenger</h3>\n<table width=\"100%\" cellpadding=\"5\" border=\"1\" style=\"border-collapse:collapse;border-color:#dddfe2;\"><tr><td>Mr. Alex Traveller</td><td>Adult</td><td>E-ticket: N4WQ7H-01</td></tr></table>\n<h3>Price breakdown</h3>\n<table width=\"100%\" cellpadding=\"3\"><tr><td>Base fare</td><td align=\"right\">SGD 61.00</td></tr><tr><td>Taxes and fees</td><td align=\"right\">SGD 70.15</td></tr><tr><td>Checked baggage 20 kg</td><td align=\"right\">SGD 24.00</td></tr><tr><td><b>Total charged</b></td><td align=\"right\"><b>SGD 155.15</b></td></tr></table>\n<table width=\"100%\" cellpadding=\"12\" style=\"margin-top:14px;border:2px dashed #5392f9;\"><tr><td><b>Need a place to stay?</b> Hotels in District 1 from SGD 31. Check-in 25 Apr 2026 &middot; Check-out 28 Apr 2026 &middot; 3 nights. Flyers save up to 20% extra.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:12px 18px;font-size:10px;color:#737373;\" bgcolor=\"#f8f7f9\">This email was sent by Agoda Company Pte. Ltd., 30 Cecil Street, Prudential Tower #19-08, Singapore 049712. Agoda acts as a booking agent; the airline's conditions of carriage apply. Please do not reply to this email.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "VJ812",
+        "from": "SIN",
+        "to": "SGN",
+        "departureDate": "2026-04-25",
+        "departureTime": "10:20",
+        "arrivalDate": "2026-04-25",
+        "arrivalTime": "11:25",
+        "status": "confirmed",
+        "bookingReference": "N4WQ7H"
+      }
+    ]
+  }
+}

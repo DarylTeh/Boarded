@@ -54,6 +54,17 @@ function tableText(table: Element, depth: number): string {
     .join('\n');
 }
 
+/** Preformatted text keeps its own line breaks: printed tickets are laid out with them. */
+function rawText(node: Node, depth: number): string {
+  if (depth > MAX_DEPTH) return '';
+  if (node.nodeName === '#text') return (node as DefaultTreeAdapterTypes.TextNode).value;
+  if (isElement(node) && SKIPPED.has(node.tagName)) return '';
+  const inner = childrenOf(node)
+    .map((c) => rawText(c, depth + 1))
+    .join('');
+  return isElement(node) && node.tagName === 'br' ? '\n' : inner;
+}
+
 function textOf(node: Node, depth: number): string {
   if (depth > MAX_DEPTH) return '';
   if (node.nodeName === '#text') {
@@ -62,6 +73,7 @@ function textOf(node: Node, depth: number): string {
   if (isElement(node)) {
     if (SKIPPED.has(node.tagName)) return '';
     if (node.tagName === 'table') return `\n${tableText(node, depth)}\n`;
+    if (node.tagName === 'pre') return `\n${rawText(node, depth)}\n`;
   }
   const inner = childrenOf(node)
     .map((c) => textOf(c, depth + 1))

@@ -1,0 +1,59 @@
+{
+  "id": "06-qatar-return-via-doh",
+  "basedOn": "Qatar Airways \"Booking confirmation\" email (burgundy header, outbound/inbound sections each with a transit note in Doha); medium confidence",
+  "sender": "Qatar Airways <booking@qr.qatarairways.com>",
+  "subject": "Your Qatar Airways booking confirmation - R8PLW2",
+  "receivedAt": "2026-03-01T17:22:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"font-family:Arial,sans-serif;font-size:13px;color:#333;margin:0;\">\n<div style=\"display:none;font-size:0;line-height:0;\">Your trip to London is confirmed. Booking reference R8PLW2. Manage your booking online.</div>\n<table width=\"650\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#5c0632\" style=\"padding:18px;\"><img src=\"https://example.com/img/qatar-logo.png\" width=\"170\" height=\"48\" alt=\"Qatar Airways\"></td><td bgcolor=\"#5c0632\" align=\"right\" style=\"padding:18px;color:#fff;font-size:11px;\">oneworld<br>Privilege Club: Burgundy 512 990 114</td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px;\">\n<p>Dear Mr. Alex Traveller,</p>\n<p>Thank you for choosing Qatar Airways. Your booking is confirmed. Please find your itinerary below; your e-ticket receipt will follow in a separate email.</p>\n<table width=\"100%\" cellpadding=\"8\" bgcolor=\"#f5f0f2\"><tr><td>Booking reference (PNR)<br><b style=\"font-size:22px;color:#5c0632;\">R8PLW2</b></td><td>Booking date<br>Sun, 01 Mar 2026</td><td>Status<br><b>Confirmed</b></td></tr></table>\n<h3 style=\"color:#5c0632;border-bottom:1px solid #5c0632;\">Outbound: Singapore (SIN) to London (LHR) &ndash; 1 stop</h3>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:6px 0;border-left:3px solid #5c0632;\">\n<tr><td style=\"padding:6px 10px;font-size:12px;\" colspan=\"3\"><b>QR 947</b> | Operated by Qatar Airways | Boeing 777-300ER | Economy (Classic) | Class N</td></tr>\n<tr valign=\"top\"><td style=\"padding:6px 10px;\" width=\"42%\">Departure<br><b>Sat, 09 May 2026</b><br><span style=\"font-size:20px;\">02:10</span><br>Singapore (SIN)<br><small>Changi Airport, Terminal 1</small></td>\n<td width=\"16%\" align=\"center\"><small>7h 50m</small><br>&#8594;</td>\n<td style=\"padding:6px 10px;\" width=\"42%\">Arrival<br><b>Sat, 09 May 2026</b><br><span style=\"font-size:20px;\">05:00</span><br>Doha (DOH)<br><small>Hamad International Airport</small></td></tr></table>\n<p style=\"background:#faf5e6;padding:6px 10px;font-size:12px;\">Transit in Doha (DOH): 2h 55m &mdash; change of aircraft</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:6px 0;border-left:3px solid #5c0632;\">\n<tr><td style=\"padding:6px 10px;font-size:12px;\" colspan=\"3\"><b>QR 3</b> | Operated by Qatar Airways | Airbus A380-800 | Economy (Classic) | Class N</td></tr>\n<tr valign=\"top\"><td style=\"padding:6px 10px;\" width=\"42%\">Departure<br><b>Sat, 09 May 2026</b><br><span style=\"font-size:20px;\">07:55</span><br>Doha (DOH)<br><small>Hamad International Airport</small></td>\n<td width=\"16%\" align=\"center\"><small>7h 25m</small><br>&#8594;</td>\n<td style=\"padding:6px 10px;\" width=\"42%\">Arrival<br><b>Sat, 09 May 2026</b><br><span style=\"font-size:20px;\">13:20</span><br>London (LHR)<br><small>Heathrow Airport, Terminal 4</small></td></tr></table>\n<h3 style=\"color:#5c0632;border-bottom:1px solid #5c0632;\">Inbound: London (LHR) to Singapore (SIN) &ndash; 1 stop</h3>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:6px 0;border-left:3px solid #5c0632;\">\n<tr><td style=\"padding:6px 10px;font-size:12px;\" colspan=\"3\"><b>QR 4</b> | Operated by Qatar Airways | Airbus A380-800 | Economy (Classic) | Class N</td></tr>\n<tr valign=\"top\"><td style=\"padding:6px 10px;\" width=\"42%\">Departure<br><b>Sat, 23 May 2026</b><br><span style=\"font-size:20px;\">15:05</span><br>London (LHR)<br><small>Heathrow Airport, Terminal 4</small></td>\n<td width=\"16%\" align=\"center\"><small>6h 50m</small><br>&#8594;</td>\n<td style=\"padding:6px 10px;\" width=\"42%\">Arrival<br><b>Sat, 23 May 2026</b><br><span style=\"font-size:20px;\">23:55</span><br>Doha (DOH)<br><small>Hamad International Airport</small></td></tr></table>\n<p style=\"background:#faf5e6;padding:6px 10px;font-size:12px;\">Transit in Doha (DOH): 2h 20m &mdash; change of aircraft. Your onward flight departs on Sun, 24 May 2026.</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:6px 0;border-left:3px solid #5c0632;\">\n<tr><td style=\"padding:6px 10px;font-size:12px;\" colspan=\"3\"><b>QR 942</b> | Operated by Qatar Airways | Airbus A350-1000 | Economy (Classic) | Class N</td></tr>\n<tr valign=\"top\"><td style=\"padding:6px 10px;\" width=\"42%\">Departure<br><b>Sun, 24 May 2026</b><br><span style=\"font-size:20px;\">02:15</span><br>Doha (DOH)<br><small>Hamad International Airport</small></td>\n<td width=\"16%\" align=\"center\"><small>7h 55m</small><br>&#8594;</td>\n<td style=\"padding:6px 10px;\" width=\"42%\">Arrival<br><b>Sun, 24 May 2026</b><br><span style=\"font-size:20px;\">15:10</span><br>Singapore (SIN)<br><small>Changi Airport, Terminal 1</small></td></tr></table>\n<h3 style=\"color:#5c0632;\">Passenger details</h3>\n<table width=\"100%\" cellpadding=\"5\" border=\"1\" style=\"border-collapse:collapse;border-color:#ccc;font-size:12px;\">\n<tr><th align=\"left\">Passenger</th><th align=\"left\">E-ticket number</th><th align=\"left\">Baggage</th><th align=\"left\">Seats</th></tr>\n<tr><td>Mr. Alex Traveller (Adult)</td><td>157-2145673390</td><td>25 kg checked / 7 kg hand</td><td>32A, 45C, 44K, 31H</td></tr></table>\n<h3 style=\"color:#5c0632;\">Payment summary</h3>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:12px;\"><tr><td>Base fare</td><td align=\"right\">SGD 890.00</td></tr><tr><td>Taxes and carrier-imposed fees</td><td align=\"right\">SGD 512.30</td></tr><tr><td><b>Total price</b></td><td align=\"right\"><b>SGD 1,402.30</b></td></tr><tr><td colspan=\"2\">Paid on 01 Mar 2026 with Visa **** 4242</td></tr></table>\n<table width=\"100%\" cellpadding=\"10\" style=\"margin-top:14px;border:1px solid #ccc;\"><tr><td><img src=\"https://example.com/img/qr-stopover.jpg\" width=\"150\" height=\"90\" alt=\"\"></td><td><b>Discover Qatar stopover packages from USD 14</b><br>Turn one holiday into two. Valid for stays until 31 Dec 2026.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 20px;font-size:10px;color:#888;\" bgcolor=\"#f2f2f2\">Qatar Airways Group Q.C.S.C., Qatar Airways Tower 1, P.O. Box 22550, Doha, State of Qatar. Please do not reply to this email. All times are local to the airport concerned.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "QR947",
+        "from": "SIN",
+        "to": "DOH",
+        "departureDate": "2026-05-09",
+        "departureTime": "02:10",
+        "arrivalDate": "2026-05-09",
+        "arrivalTime": "05:00",
+        "status": "confirmed",
+        "bookingReference": "R8PLW2"
+      },
+      {
+        "flightNumber": "QR3",
+        "from": "DOH",
+        "to": "LHR",
+        "departureDate": "2026-05-09",
+        "departureTime": "07:55",
+        "arrivalDate": "2026-05-09",
+        "arrivalTime": "13:20",
+        "status": "confirmed",
+        "bookingReference": "R8PLW2"
+      },
+      {
+        "flightNumber": "QR4",
+        "from": "LHR",
+        "to": "DOH",
+        "departureDate": "2026-05-23",
+        "departureTime": "15:05",
+        "arrivalDate": "2026-05-23",
+        "arrivalTime": "23:55",
+        "status": "confirmed",
+        "bookingReference": "R8PLW2"
+      },
+      {
+        "flightNumber": "QR942",
+        "from": "DOH",
+        "to": "SIN",
+        "departureDate": "2026-05-24",
+        "departureTime": "02:15",
+        "arrivalDate": "2026-05-24",
+        "arrivalTime": "15:10",
+        "status": "confirmed",
+        "bookingReference": "R8PLW2"
+      }
+    ]
+  }
+}

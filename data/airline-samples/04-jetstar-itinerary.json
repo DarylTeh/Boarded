@@ -1,0 +1,26 @@
+{
+  "id": "04-jetstar-itinerary",
+  "basedOn": "Jetstar \"Your Jetstar Flight Itinerary\" email (orange header, Departing/Arriving blocks with long dates and 12-hour times); medium confidence",
+  "sender": "Jetstar <no-reply@jetstar.com>",
+  "subject": "Jetstar Flight Itinerary for Alex Traveller - H6YQ3N",
+  "receivedAt": "2026-05-02T00:31:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Arial,sans-serif;font-size:14px;\">\n<div style=\"display:none;overflow:hidden;max-height:0;\">Thanks for booking with Jetstar. Your booking reference is H6YQ3N. Check in online from 48 hours before you fly.</div>\n<table width=\"100%\" bgcolor=\"#eeeeee\"><tr><td align=\"center\">\n<table width=\"600\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#FF5115\" style=\"padding:16px;\"><img src=\"https://example.com/img/jetstar-logo.png\" width=\"130\" height=\"34\" alt=\"Jetstar\"></td></tr>\n<tr><td style=\"padding:20px;\">\n<h1 style=\"font-size:22px;\">Your flight itinerary</h1>\n<p>Hi Alex,</p><p>Your booking is confirmed. Please read this itinerary carefully and bring it with you, together with valid photo identification.</p>\n<table width=\"100%\" cellpadding=\"10\" style=\"border:2px solid #FF5115;\"><tr>\n<td>Booking reference<br><span style=\"font-size:28px;font-weight:bold;\">H6YQ3N</span></td>\n<td>Booking date<br>Saturday 02 May 2026</td></tr></table>\n<h2 style=\"font-size:16px;color:#FF5115;margin-top:24px;\">Melbourne (Tullamarine) to Denpasar (Bali)</h2>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #ccc;\">\n<tr><td style=\"padding:10px;background:#f6f6f6;\" colspan=\"2\"><b>Flight JQ 35</b> &nbsp;|&nbsp; Boeing 787-8 Dreamliner &nbsp;|&nbsp; Starter Plus</td></tr>\n<tr valign=\"top\"><td width=\"50%\" style=\"padding:10px;\"><b>Departing</b><br>Friday 03 July 2026<br><span style=\"font-size:20px;\">6:15pm</span><br>Melbourne (Tullamarine) - T2 International</td>\n<td width=\"50%\" style=\"padding:10px;\"><b>Arriving</b><br>Friday 03 July 2026<br><span style=\"font-size:20px;\">10:05pm</span><br>Denpasar (Bali) - Ngurah Rai International</td></tr>\n<tr><td colspan=\"2\" style=\"padding:10px;font-size:11px;color:#666;\">Flight duration: 5hr 50min. Check-in opens 3 hours and closes 60 minutes before departure. Airport codes: MEL &rarr; DPS.</td></tr>\n</table>\n<h2 style=\"font-size:16px;color:#FF5115;\">Passengers and extras</h2>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#ccc;font-size:12px;\">\n<tr><th align=\"left\">Passenger</th><th align=\"left\">Seat</th><th align=\"left\">Baggage</th><th align=\"left\">Meal</th><th align=\"left\">Qantas Frequent Flyer</th></tr>\n<tr><td>Mr Alex Traveller</td><td>23F (Upfront)</td><td>7kg carry-on<br>20kg checked</td><td>Hot meal + drink</td><td>QF 1934 5527</td></tr></table>\n<h2 style=\"font-size:16px;color:#FF5115;\">Payment</h2>\n<table width=\"100%\" cellpadding=\"3\" style=\"font-size:12px;\">\n<tr><td>Starter fare</td><td align=\"right\">$329.00</td></tr><tr><td>Plus bundle</td><td align=\"right\">$75.00</td></tr>\n<tr><td>Booking and service fee</td><td align=\"right\">$11.80</td></tr>\n<tr><td><b>Total (AUD, incl. GST where applicable)</b></td><td align=\"right\"><b>$415.80</b></td></tr>\n<tr><td colspan=\"2\">Paid 02/05/2026 by Visa ending 4242. Tax invoice number 8100457721.</td></tr></table>\n<p style=\"background:#fff0e8;padding:12px;\"><b>Club Jetstar member sale</b> &ndash; Sydney to Gold Coast from $39, Melbourne to Phuket from $229. Ends midnight Monday 04 May 2026.</p>\n</td></tr>\n<tr><td style=\"padding:16px;font-size:10px;color:#777;\" bgcolor=\"#f6f6f6\">Jetstar Airways Pty Ltd ABN 33 069 720 243. 222 Bourke Street, Melbourne VIC 3000, Australia. This is an automated email, please don't reply. <a href=\"https://example.com/jetstar/conditions\">Conditions of Carriage</a> | <a href=\"https://example.com/jetstar/privacy\">Privacy</a></td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "JQ35",
+        "from": "MEL",
+        "to": "DPS",
+        "departureDate": "2026-07-03",
+        "departureTime": "18:15",
+        "arrivalDate": "2026-07-03",
+        "arrivalTime": "22:05",
+        "status": "confirmed",
+        "bookingReference": "H6YQ3N"
+      }
+    ]
+  }
+}

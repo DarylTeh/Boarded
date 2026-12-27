@@ -1,0 +1,26 @@
+{
+  "id": "14-ana-eticket-text",
+  "basedOn": "ANA international \"[From ANA] Purchase Completion / e-Ticket Itinerary Receipt\" plain-text email (bracketed section headers, yyyy/mm/dd dates); medium confidence",
+  "sender": "ANA <ana-ticket@121.ana.co.jp>",
+  "subject": "[From ANA] Notice of Purchase Completion (Reservation Number: T8QJ5C)",
+  "receivedAt": "2026-06-09T02:30:00Z",
+  "content": {
+    "text": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n ANA  Notice of Purchase Completion / e-Ticket Itinerary\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nDear MR ALEX TRAVELLER,\n\nThank you for choosing ANA.\nYour ticket purchase has been completed as detailed below.\n* This e-mail is sent from a send-only address. Please do not reply.\n\n[Reservation Number]  T8QJ5C\n[Date of Purchase]    2026/06/09\n[Ticket Number]       2052398114756\n[ANA Mileage Club]    4018 223 771\n\n--------------------------------------------------\n[Itinerary]\n--------------------------------------------------\n[1] 2026/08/01(Sat)  NH842\n    Singapore(SIN)  22:15\n      Changi Airport Terminal 2\n    Tokyo(Haneda)(HND)  06:15 +1  (2026/08/02)\n      Haneda Airport Terminal 3\n    Class: Economy (S)   Status: OK\n    Aircraft: 787-9   Operated by: ALL NIPPON AIRWAYS\n    Seat: 32K   Free Baggage Allowance: 2PC\n\n--------------------------------------------------\n[Passenger]\n--------------------------------------------------\nTRAVELLER/ALEX MR   (Adult)\n\n--------------------------------------------------\n[Fare / Payment]\n--------------------------------------------------\nFare                     SGD   410.00\nTaxes/Fees/Charges       SGD   118.90\nTotal                    SGD   528.90\nForm of Payment          Credit Card (VISA ************4242)\nFare Basis               SLX4SGE\nTicket valid until       2027/06/09\n\n--------------------------------------------------\n[Notes]\n--------------------------------------------------\n- Online Check-in is available from 24 hours before departure.\n- Please complete check-in procedures at least 60 minutes before departure.\n- All times are local times at each airport.\n- Reservation changes: https://example.com/ana/manage\n\n【Campaign】 Tokyo - Honolulu from JPY 98,000. Purchase by 2026/06/30, travel 2026/09/01 - 2026/12/10.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nALL NIPPON AIRWAYS CO., LTD.\nShiodome City Center, 1-5-2 Higashi-Shimbashi, Minato-ku, Tokyo 105-7140, Japan\nCopyright (C) ANA\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "NH842",
+        "from": "SIN",
+        "to": "HND",
+        "departureDate": "2026-08-01",
+        "departureTime": "22:15",
+        "arrivalDate": "2026-08-02",
+        "arrivalTime": "06:15",
+        "status": "confirmed",
+        "bookingReference": "T8QJ5C"
+      }
+    ]
+  }
+}

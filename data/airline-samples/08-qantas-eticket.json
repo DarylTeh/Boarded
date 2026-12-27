@@ -1,0 +1,26 @@
+{
+  "id": "08-qantas-eticket",
+  "basedOn": "Qantas \"Your e-ticket itinerary and receipt\" email (tabular itinerary: Date / Flight Number / Departing / Arriving / Status, short \"30 Sep 26\" dates); medium confidence",
+  "sender": "Qantas Airways <no-reply@qantas.com.au>",
+  "subject": "Qantas E-Ticket Itinerary and Receipt for booking 4KT9WZ",
+  "receivedAt": "2026-08-11T23:15:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"font-family:Arial,sans-serif;font-size:12px;\">\n<div style=\"display:none;\">Your Qantas e-ticket itinerary and receipt. Booking reference 4KT9WZ.</div>\n<table width=\"680\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #ccc;\">\n<tr><td style=\"padding:14px;\"><img src=\"https://example.com/img/qantas-logo.png\" width=\"150\" height=\"42\" alt=\"Qantas\"></td><td align=\"right\" style=\"padding:14px;\"><b>E-Ticket Itinerary &amp; Receipt</b><br>Spirit of Australia</td></tr>\n<tr><td colspan=\"2\" bgcolor=\"#e40000\" height=\"4\"></td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px;\">\n<table width=\"100%\" cellpadding=\"4\"><tr><td width=\"33%\">Booking Reference<br><b style=\"font-size:18px;\">4KT9WZ</b></td><td width=\"33%\">Ticket Number<br><b>081-2409871123</b></td><td>Date of Issue<br><b>12 Aug 26</b></td></tr>\n<tr><td>Passenger<br><b>Mr Alex Traveller</b></td><td>Qantas Frequent Flyer<br><b>1934 5527 (Bronze)</b></td><td>Issuing office<br>Qantas Airways, Sydney</td></tr></table>\n<h3 style=\"background:#323232;color:#fff;padding:6px;\">Your Itinerary</h3>\n<table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"1\" style=\"border-collapse:collapse;border-color:#ccc;\">\n<tr bgcolor=\"#eeeeee\"><th align=\"left\">Date</th><th align=\"left\">Flight Number</th><th align=\"left\">Departing</th><th align=\"left\">Arriving</th><th align=\"left\">Status</th><th align=\"left\">Flight Information</th></tr>\n<tr valign=\"top\"><td>30 Sep 26</td><td><b>QF82</b><br><small>Operated by Qantas Airways</small></td>\n<td>Singapore (SIN)<br>Changi Airport<br><b>2025hr / 8:25pm</b><br>Wed 30 Sep 26<br>Terminal 1</td>\n<td>Sydney (SYD)<br>Kingsford Smith<br><b>0555hr / 5:55am</b><br>Thu 01 Oct 26 (+1)<br>Terminal 1 (International)</td>\n<td>Confirmed</td><td>Economy Saver (S)<br>Aircraft: Airbus A330-300<br>Est. journey time 07:30<br>Non-stop<br>Meal: Dinner, Breakfast</td></tr></table>\n<p><small>Baggage allowance: 30kg checked, 1 x 7kg carry-on. Check-in closes 60 minutes prior to departure for international flights.</small></p>\n<h3 style=\"background:#323232;color:#fff;padding:6px;\">Receipt Details</h3>\n<table width=\"100%\" cellpadding=\"3\"><tr><td>Fare</td><td align=\"right\">SGD 540.00</td></tr><tr><td>Taxes/Carrier charges (incl. YQ, SG, L7, OP)</td><td align=\"right\">SGD 164.70</td></tr><tr><td>Card payment fee</td><td align=\"right\">SGD 7.00</td></tr><tr><td><b>Total amount paid</b></td><td align=\"right\"><b>SGD 711.70</b></td></tr>\n<tr><td colspan=\"2\">Form of payment: VI XXXXXXXXXXXX4242 &nbsp; Payment date: 12 Aug 26</td></tr>\n<tr><td colspan=\"2\">Fare calculation: SIN QF SYD 398.21NUC398.21END ROE1.35602</td></tr></table>\n<table width=\"100%\" cellpadding=\"10\" bgcolor=\"#f4f4f4\" style=\"margin-top:10px;\"><tr><td><b>Red Tail Sale</b> &ndash; Sydney to Melbourne from $119 one way. Sydney to Singapore from $689 return. Sale ends 17 Aug 26, unless sold out prior.</td></tr></table>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:12px;font-size:10px;color:#666;\">Qantas Airways Limited ABN 16 009 661 901, 10 Bourke Road, Mascot NSW 2020 Australia. If you are travelling on a codeshare flight operated by another airline, that airline's conditions apply. Please do not reply to this email as the mailbox is not monitored.</td></tr>\n</table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "QF82",
+        "from": "SIN",
+        "to": "SYD",
+        "departureDate": "2026-09-30",
+        "departureTime": "20:25",
+        "arrivalDate": "2026-10-01",
+        "arrivalTime": "05:55",
+        "status": "confirmed",
+        "bookingReference": "4KT9WZ"
+      }
+    ]
+  }
+}

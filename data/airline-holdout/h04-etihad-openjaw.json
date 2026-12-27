@@ -1,0 +1,59 @@
+{
+  "id": "h04-etihad-openjaw",
+  "basedOn": "Etihad Airways \"Your booking is confirmed\" itinerary e-mail, open-jaw (into Rome, out of Paris) via Abu Dhabi with flight cards; layout confidence medium",
+  "sender": "Etihad Airways <booking@etihad.com>",
+  "subject": "Your Etihad Airways booking confirmation HWQ2ZD",
+  "receivedAt": "2026-03-30T11:27:00Z",
+  "content": {
+    "text": null,
+    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><title>Booking confirmation</title>\n<style>.card{border:1px solid #e0d9cf;border-radius:6px}.code{font-size:24px;font-weight:700;color:#4e4c4a}.city{font-size:12px;color:#77726c}.lbl{font-size:11px;color:#77726c;text-transform:uppercase;letter-spacing:1px}</style></head>\n<body style=\"margin:0;background:#f7f4ef;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4e4c4a;\">\n<div style=\"display:none;opacity:0;height:0;width:0;overflow:hidden;\">You're all set, Alex. Booking reference HWQ2ZD - Singapore to Rome, returning from Paris.</div>\n<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\"><tr><td align=\"center\" style=\"padding:12px;\">\n<table role=\"presentation\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#ffffff;\">\n<tr><td style=\"padding:20px 28px;border-bottom:1px solid #e0d9cf;\"><img src=\"https://example.com/ey/etihad-logo.png\" width=\"120\" height=\"44\" alt=\"Etihad Airways\"></td></tr>\n<tr><td style=\"padding:26px 28px 6px 28px;font-size:24px;color:#bd8b13;\">Your booking is confirmed</td></tr>\n<tr><td style=\"padding:0 28px 18px 28px;font-size:14px;line-height:21px;\">Hello Alex,<br>Thank you for booking with Etihad Airways. Your e-ticket has been issued and a copy is attached to this email.</td></tr>\n<tr><td style=\"padding:0 28px 22px 28px;\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"12\" style=\"background:#f7f4ef;\"><tr>\n <td><div class=\"lbl\">Booking reference</div><div style=\"font-size:22px;font-weight:700;letter-spacing:2px;\">HWQ2ZD</div></td>\n <td><div class=\"lbl\">Booked on</div><div style=\"font-size:14px;\">30 Mar 2026</div></td>\n <td><div class=\"lbl\">Trip type</div><div style=\"font-size:14px;\">Multi-city</div></td></tr></table></td></tr>\n\n<tr><td style=\"padding:0 28px 8px 28px;font-size:16px;font-weight:700;\">Flight 1 of 2 &nbsp;&middot;&nbsp; Singapore to Rome</td></tr>\n<tr><td style=\"padding:0 28px 10px 28px;\"><table role=\"presentation\" class=\"card\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\">\n <tr><td colspan=\"3\" style=\"padding:10px 14px;background:#f7f4ef;font-size:12px;\">Tue, 09 Jun 2026 &nbsp;|&nbsp; EY471 &nbsp;|&nbsp; Economy Value (V) &nbsp;|&nbsp; Boeing 787-9</td></tr>\n <tr><td width=\"38%\" style=\"padding:14px;\"><div class=\"code\">SIN</div><div class=\"city\">Singapore Changi<br>Terminal 2</div><div style=\"font-size:18px;padding-top:4px;\">19:55</div></td>\n <td width=\"24%\" align=\"center\" style=\"font-size:11px;color:#77726c;\">7h 30m<br><img src=\"https://example.com/ey/line-plane.png\" width=\"110\" height=\"10\" alt=\"\"><br>Non-stop</td>\n <td width=\"38%\" align=\"right\" style=\"padding:14px;\"><div class=\"code\">AUH</div><div class=\"city\">Abu Dhabi Zayed International<br>Terminal A</div><div style=\"font-size:18px;padding-top:4px;\">23:25</div></td></tr></table></td></tr>\n<tr><td style=\"padding:0 28px 10px 28px;font-size:12px;color:#77726c;\" align=\"center\">&#9719; Layover in Abu Dhabi: 3h 15m</td></tr>\n<tr><td style=\"padding:0 28px 22px 28px;\"><table role=\"presentation\" class=\"card\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\">\n <tr><td colspan=\"3\" style=\"padding:10px 14px;background:#f7f4ef;font-size:12px;\">Wed, 10 Jun 2026 &nbsp;|&nbsp; EY85 &nbsp;|&nbsp; Economy Value (V) &nbsp;|&nbsp; Airbus A350-1000</td></tr>\n <tr><td width=\"38%\" style=\"padding:14px;\"><div class=\"code\">AUH</div><div class=\"city\">Abu Dhabi Zayed International<br>Terminal A</div><div style=\"font-size:18px;padding-top:4px;\">02:40</div></td>\n <td width=\"24%\" align=\"center\" style=\"font-size:11px;color:#77726c;\">6h 15m<br><img src=\"https://example.com/ey/line-plane.png\" width=\"110\" height=\"10\" alt=\"\"><br>Non-stop</td>\n <td width=\"38%\" align=\"right\" style=\"padding:14px;\"><div class=\"code\">FCO</div><div class=\"city\">Rome Fiumicino<br>Terminal 3</div><div style=\"font-size:18px;padding-top:4px;\">06:55</div></td></tr></table></td></tr>\n\n<tr><td style=\"padding:0 28px 8px 28px;font-size:16px;font-weight:700;\">Flight 2 of 2 &nbsp;&middot;&nbsp; Paris to Singapore</td></tr>\n<tr><td style=\"padding:0 28px 10px 28px;\"><table role=\"presentation\" class=\"card\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\">\n <tr><td colspan=\"3\" style=\"padding:10px 14px;background:#f7f4ef;font-size:12px;\">Tue, 23 Jun 2026 &nbsp;|&nbsp; EY32 &nbsp;|&nbsp; Economy Value (V) &nbsp;|&nbsp; Airbus A380-800</td></tr>\n <tr><td width=\"38%\" style=\"padding:14px;\"><div class=\"code\">CDG</div><div class=\"city\">Paris Charles de Gaulle<br>Terminal 2C</div><div style=\"font-size:18px;padding-top:4px;\">10:55</div></td>\n <td width=\"24%\" align=\"center\" style=\"font-size:11px;color:#77726c;\">6h 45m<br><img src=\"https://example.com/ey/line-plane.png\" width=\"110\" height=\"10\" alt=\"\"><br>Non-stop</td>\n <td width=\"38%\" align=\"right\" style=\"padding:14px;\"><div class=\"code\">AUH</div><div class=\"city\">Abu Dhabi Zayed International<br>Terminal A</div><div style=\"font-size:18px;padding-top:4px;\">19:40</div></td></tr></table></td></tr>\n<tr><td style=\"padding:0 28px 10px 28px;font-size:12px;color:#77726c;\" align=\"center\">&#9719; Layover in Abu Dhabi: 2h 30m</td></tr>\n<tr><td style=\"padding:0 28px 22px 28px;\"><table role=\"presentation\" class=\"card\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\">\n <tr><td colspan=\"3\" style=\"padding:10px 14px;background:#f7f4ef;font-size:12px;\">Tue, 23 Jun 2026 &nbsp;|&nbsp; EY472 &nbsp;|&nbsp; Economy Value (V) &nbsp;|&nbsp; Boeing 787-9</td></tr>\n <tr><td width=\"38%\" style=\"padding:14px;\"><div class=\"code\">AUH</div><div class=\"city\">Abu Dhabi Zayed International<br>Terminal A</div><div style=\"font-size:18px;padding-top:4px;\">22:10</div></td>\n <td width=\"24%\" align=\"center\" style=\"font-size:11px;color:#77726c;\">7h 45m<br><img src=\"https://example.com/ey/line-plane.png\" width=\"110\" height=\"10\" alt=\"\"><br>Non-stop</td>\n <td width=\"38%\" align=\"right\" style=\"padding:14px;\"><div class=\"code\">SIN</div><div class=\"city\">Singapore Changi<br>Terminal 2</div><div style=\"font-size:18px;padding-top:4px;\">09:55 <span style=\"font-size:11px;color:#bd8b13;\">+1</span></div><div class=\"city\">Wed, 24 Jun 2026</div></td></tr></table></td></tr>\n\n<tr><td style=\"padding:0 28px 8px 28px;font-size:16px;font-weight:700;\">Guest details</td></tr>\n<tr><td style=\"padding:0 28px 20px 28px;\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"6\" style=\"font-size:13px;border-top:1px solid #e0d9cf;\">\n <tr><td class=\"lbl\">Guest</td><td class=\"lbl\">E-ticket number</td><td class=\"lbl\">Etihad Guest</td><td class=\"lbl\">Baggage</td></tr>\n <tr><td>Mr Alex Traveller</td><td>607 2419 883 015</td><td>Bronze 105 882 7741</td><td>Checked 30kg<br>Cabin 7kg</td></tr></table></td></tr>\n<tr><td style=\"padding:0 28px 8px 28px;font-size:16px;font-weight:700;\">Payment summary</td></tr>\n<tr><td style=\"padding:0 28px 22px 28px;\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"5\" style=\"font-size:13px;\">\n <tr><td>Base fare</td><td align=\"right\">SGD 705.00</td></tr><tr><td>Taxes, fees and carrier charges</td><td align=\"right\">SGD 498.70</td></tr>\n <tr><td style=\"border-top:1px solid #4e4c4a;font-weight:700;\">Total paid</td><td align=\"right\" style=\"border-top:1px solid #4e4c4a;font-weight:700;\">SGD 1,203.70</td></tr>\n <tr><td colspan=\"2\" style=\"font-size:11px;color:#77726c;\">American Express ending 1009 &middot; 30 Mar 2026 15:26 GST</td></tr></table></td></tr>\n<tr><td style=\"padding:0 28px 22px 28px;\"><a href=\"https://example.com/ey/upgrade\"><img src=\"https://example.com/ey/banner-upgrade.jpg\" width=\"544\" height=\"140\" alt=\"Bid for an upgrade to Business from SGD 380\" border=\"0\"></a></td></tr>\n<tr><td style=\"padding:18px 28px;background:#4e4c4a;color:#d9d4cd;font-size:10px;line-height:15px;\">Check-in closes 60 minutes before departure. Abu Dhabi Zayed International Airport, Terminal A: please allow at least 3 hours.<br>Etihad Airways PJSC, P.O. Box 35566, Khalifa City, Abu Dhabi, United Arab Emirates. This is a service email relating to your booking; you will receive it even if you have unsubscribed from marketing.<br><a href=\"https://example.com/ey/terms\" style=\"color:#d9d4cd;\">Conditions of carriage</a> &middot; <a href=\"https://example.com/ey/privacy\" style=\"color:#d9d4cd;\">Privacy</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "EY471",
+        "from": "SIN",
+        "to": "AUH",
+        "departureDate": "2026-06-09",
+        "departureTime": "19:55",
+        "arrivalDate": "2026-06-09",
+        "arrivalTime": "23:25",
+        "status": "confirmed",
+        "bookingReference": "HWQ2ZD"
+      },
+      {
+        "flightNumber": "EY85",
+        "from": "AUH",
+        "to": "FCO",
+        "departureDate": "2026-06-10",
+        "departureTime": "02:40",
+        "arrivalDate": "2026-06-10",
+        "arrivalTime": "06:55",
+        "status": "confirmed",
+        "bookingReference": "HWQ2ZD"
+      },
+      {
+        "flightNumber": "EY32",
+        "from": "CDG",
+        "to": "AUH",
+        "departureDate": "2026-06-23",
+        "departureTime": "10:55",
+        "arrivalDate": "2026-06-23",
+        "arrivalTime": "19:40",
+        "status": "confirmed",
+        "bookingReference": "HWQ2ZD"
+      },
+      {
+        "flightNumber": "EY472",
+        "from": "AUH",
+        "to": "SIN",
+        "departureDate": "2026-06-23",
+        "departureTime": "22:10",
+        "arrivalDate": "2026-06-24",
+        "arrivalTime": "09:55",
+        "status": "confirmed",
+        "bookingReference": "HWQ2ZD"
+      }
+    ]
+  }
+}

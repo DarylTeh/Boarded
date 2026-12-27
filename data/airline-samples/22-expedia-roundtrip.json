@@ -1,0 +1,37 @@
+{
+  "id": "22-expedia-roundtrip",
+  "basedOn": "Expedia \"Expedia travel confirmation - [date] - (Itinerary # ...)\" flight email (14-digit itinerary number plus airline confirmation code; flights written \"American Airlines 1\" with no AA prefix; \"8:00am - 11:19am\"); medium confidence",
+  "sender": "Expedia <expedia@eg.expedia.com>",
+  "subject": "Expedia travel confirmation - Mon, May 11 - (Itinerary # 72845519034221)",
+  "receivedAt": "2026-04-06T22:03:00Z",
+  "content": {
+    "text": "Expedia\n\nYour flight is booked. No need to call us to reconfirm this reservation.\n\nLos Angeles\nMay 11, 2026 - May 15, 2026\nItinerary # 72845519034221\n\nConfirmation\nAmerican Airlines: RTPVXH\nTicket # 0017845002319 (Alex Traveller)\n\nDEPARTURE - Mon, May 11\nAmerican Airlines 1\nNew York (JFK) -> Los Angeles (LAX)\n8:00am - 11:19am  (6h 19m, nonstop)\nEconomy / Coach (N) | Seat 22A | Terminal 8\n\nRETURN - Fri, May 15\nAmerican Airlines 2\nLos Angeles (LAX) -> New York (JFK)\n7:00am - 3:29pm  (5h 29m, nonstop)\nEconomy / Coach (N) | Seat 24F | Terminal 4\n\nTraveler: Alex Traveller, Adult, AAdvantage 4XK82W6\n\nPrice summary\nFlight $318.00 + Taxes & fees $61.20 = Total $379.20 (charged to Visa 4242 on Apr 6, 2026)\n\nExpedia, Inc. 1111 Expedia Group Way W, Seattle, WA 98119\n",
+    "html": "<html><body style=\"margin:0;font-family:Arial,sans-serif;font-size:14px;color:#191e3b;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">You're going to Los Angeles! Your flight is booked. Itinerary # 72845519034221</div>\n<table width=\"100%\" bgcolor=\"#eff3f7\"><tr><td align=\"center\"><table width=\"600\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td bgcolor=\"#191e3b\" style=\"padding:16px 20px;\"><img src=\"https://example.com/img/expedia-logo.png\" width=\"120\" height=\"28\" alt=\"Expedia\"></td><td bgcolor=\"#191e3b\" align=\"right\" style=\"padding:16px 20px;color:#fddb32;font-size:12px;\">One Key&trade; Blue member &middot; $7.58 OneKeyCash earned</td></tr>\n<tr><td colspan=\"2\"><img src=\"https://example.com/img/expedia-la.jpg\" width=\"600\" height=\"160\" alt=\"Los Angeles\"></td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px;\">\n<h1 style=\"font-size:24px;\">Your flight is booked</h1>\n<p>No need to call us to reconfirm this reservation.</p>\n<table width=\"100%\" cellpadding=\"8\" style=\"border:1px solid #dfe0e4;\"><tr><td><b>Los Angeles</b><br>May 11, 2026 - May 15, 2026</td><td align=\"right\">Itinerary #<br><b>72845519034221</b></td></tr>\n<tr><td colspan=\"2\" style=\"border-top:1px solid #dfe0e4;\">Confirmation<br>American Airlines: <b>RTPVXH</b><br><small>Ticket # 0017845002319 (Alex Traveller)</small></td></tr></table>\n\n<h2 style=\"font-size:17px;margin-top:22px;\">Departure <span style=\"font-weight:normal;\">&middot; Mon, May 11</span></h2>\n<table width=\"100%\" cellpadding=\"8\" style=\"border:1px solid #dfe0e4;\"><tr valign=\"top\"><td width=\"40\"><img src=\"https://example.com/img/aa-icon.png\" width=\"32\" height=\"32\" alt=\"\"></td>\n<td><b>New York (JFK) &rarr; Los Angeles (LAX)</b><br><span style=\"font-size:18px;\">8:00am - 11:19am</span> (6h 19m, nonstop)<br>American Airlines 1<br><small>Economy / Coach (N) &middot; Airbus A321 &middot; Seat 22A &middot; Terminal 8</small></td></tr></table>\n<h2 style=\"font-size:17px;\">Return <span style=\"font-weight:normal;\">&middot; Fri, May 15</span></h2>\n<table width=\"100%\" cellpadding=\"8\" style=\"border:1px solid #dfe0e4;\"><tr valign=\"top\"><td width=\"40\"><img src=\"https://example.com/img/aa-icon.png\" width=\"32\" height=\"32\" alt=\"\"></td>\n<td><b>Los Angeles (LAX) &rarr; New York (JFK)</b><br><span style=\"font-size:18px;\">7:00am - 3:29pm</span> (5h 29m, nonstop)<br>American Airlines 2<br><small>Economy / Coach (N) &middot; Airbus A321 &middot; Seat 24F &middot; Terminal 4</small></td></tr></table>\n\n<h2 style=\"font-size:17px;\">Traveler(s)</h2><p>Alex Traveller, Adult &middot; Frequent flyer: AAdvantage 4XK82W6</p>\n<h2 style=\"font-size:17px;\">Price summary</h2>\n<table width=\"100%\" cellpadding=\"3\"><tr><td>Traveler 1: Adult</td><td align=\"right\">$379.20</td></tr><tr><td>&nbsp;&nbsp;Flight</td><td align=\"right\">$318.00</td></tr><tr><td>&nbsp;&nbsp;Taxes &amp; fees</td><td align=\"right\">$61.20</td></tr><tr><td><b>Total</b></td><td align=\"right\"><b>$379.20</b></td></tr><tr><td colspan=\"2\"><small>All prices quoted in US dollars. Charged to Visa ending 4242 on Apr 6, 2026.</small></td></tr></table>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#fddb32\" style=\"margin-top:14px;\"><tr><td><b>Add a hotel and save up to $583.</b> Stays in Los Angeles from $129/night for May 11 - May 15. Free cancellation on most hotels.</td></tr></table>\n<p style=\"font-size:11px;\">Additional flight services: the airline may charge additional fees for checked baggage or other optional services. Tickets are nonrefundable 24 hours after booking.</p>\n</td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 20px;font-size:10px;color:#676a7d;\">&copy; 2026 Expedia, Inc., an Expedia Group company. All rights reserved. Expedia, Inc. 1111 Expedia Group Way W, Seattle, WA 98119. CST# 2029030-50. This email was sent to alex.traveller@example.com.</td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "AA1",
+        "from": "JFK",
+        "to": "LAX",
+        "departureDate": "2026-05-11",
+        "departureTime": "08:00",
+        "arrivalDate": "2026-05-11",
+        "arrivalTime": "11:19",
+        "status": "confirmed",
+        "bookingReference": "RTPVXH"
+      },
+      {
+        "flightNumber": "AA2",
+        "from": "LAX",
+        "to": "JFK",
+        "departureDate": "2026-05-15",
+        "departureTime": "07:00",
+        "arrivalDate": "2026-05-15",
+        "arrivalTime": "15:29",
+        "status": "confirmed",
+        "bookingReference": "RTPVXH"
+      }
+    ]
+  }
+}

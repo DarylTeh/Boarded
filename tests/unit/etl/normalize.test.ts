@@ -13,7 +13,7 @@ describe('flight number normalization', () => {
   it.each([
     ['SQ 638', 'SQ638'],
     ['sq-638', 'SQ638'],
-    ['EK 003', 'EK003'],
+    ['EK 003', 'EK3'],
     ['3K 512', '3K512'],
     ['nonsense', null],
   ])('%s', (input, expected) => expect(normalizeFlightNumber(input)).toBe(expected));

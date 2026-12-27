@@ -1,0 +1,26 @@
+{
+  "id": "25-kayak-booking-handoff",
+  "basedOn": "KAYAK \"Your booking on KAYAK\" hand-off email sent when a booking is completed with a partner (compact \"11:30 pm – 5:25 am +1\" time range, no airline booking reference yet); low-medium confidence",
+  "sender": "KAYAK <bookings@kayak.com>",
+  "subject": "Your trip to Istanbul is booked: Sat, Nov 7",
+  "receivedAt": "2026-09-14T20:45:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#192024;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Nice one, Alex. Your flight from Singapore to Istanbul has been booked with Turkish Airlines.</div>\n<table width=\"100%\" bgcolor=\"#f0f3f5\"><tr><td align=\"center\"><table width=\"580\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"padding:18px 22px;\"><img src=\"https://example.com/img/kayak-logo.png\" width=\"120\" height=\"24\" alt=\"KAYAK\"></td></tr>\n<tr><td style=\"padding:0 22px 22px;\">\n<h1 style=\"font-size:24px;\">Your booking is confirmed</h1>\n<p>Hi Alex, your flight was booked on KAYAK and ticketed by <b>Turkish Airlines</b>. Turkish Airlines will email your e-ticket and reservation code separately &ndash; contact them directly for changes.</p>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #d9e2e8;border-radius:6px;\">\n<tr><td style=\"padding:14px;\" colspan=\"3\"><b>Singapore to Istanbul</b><br><span style=\"color:#5a6872;\">Sat, Nov 7, 2026 &middot; One-way &middot; 1 traveler &middot; Economy</span></td></tr>\n<tr valign=\"middle\"><td style=\"padding:14px;\" width=\"52\"><img src=\"https://example.com/img/tk-icon.png\" width=\"36\" height=\"36\" alt=\"Turkish Airlines\"></td>\n<td style=\"padding:14px;\"><span style=\"font-size:20px;font-weight:bold;\">11:30 pm &ndash; 5:25 am</span> <sup style=\"color:#d9002b;\">+1</sup><br>SIN &ndash; IST &middot; nonstop &middot; 10h 55m<br><span style=\"color:#5a6872;\">Turkish Airlines 55 &middot; Airbus A350-900</span></td>\n<td style=\"padding:14px;\" align=\"right\"><b>$642</b><br><small>total</small></td></tr>\n<tr><td colspan=\"3\" style=\"padding:10px 14px;border-top:1px solid #d9e2e8;font-size:12px;color:#5a6872;\">Departs Singapore Changi (SIN) Sat, Nov 7 at 11:30 pm &middot; Arrives Istanbul Airport (IST) Sun, Nov 8 at 5:25 am<br>Flight TK 55 &middot; Fare class: EcoFly &middot; 1 carry-on, 1 checked bag (30 kg)</td></tr></table>\n<p style=\"font-size:12px;\">Traveler: Alex Traveller &middot; alex.traveller@example.com<br>Payment: Visa ending 4242 charged $642.18 by Turkish Airlines on Sep 14, 2026.<br>Airline confirmation code: <i>pending &ndash; will be sent by Turkish Airlines</i></p>\n<a href=\"https://example.com/kayak/trips\" style=\"display:inline-block;background:#ff690f;color:#fff;padding:12px 20px;text-decoration:none;border-radius:4px;\">View in Trips</a>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#f0f3f5\" style=\"margin-top:18px;\"><tr><td><b>Price Alert:</b> Hotels in Istanbul dropped 18%. Stays from $64/night, Nov 8 &ndash; Nov 14.</td><td><b>Cars</b> from $21/day at IST.</td></tr></table>\n</td></tr>\n<tr><td style=\"padding:16px 22px;font-size:10px;color:#5a6872;\">KAYAK is not the seller of record for this booking. &copy; 2026 KAYAK Software Corporation, 7 Market Street, Stamford, CT 06902. <a href=\"https://example.com/kayak/privacy\">Privacy</a> &middot; <a href=\"https://example.com/kayak/terms\">Terms</a></td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "TK55",
+        "from": "SIN",
+        "to": "IST",
+        "departureDate": "2026-11-07",
+        "departureTime": "23:30",
+        "arrivalDate": "2026-11-08",
+        "arrivalTime": "05:25",
+        "status": "confirmed",
+        "bookingReference": null
+      }
+    ]
+  }
+}

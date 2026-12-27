@@ -1,0 +1,37 @@
+{
+  "id": "f10-hawaiian-return-redeye",
+  "basedOn": "Hawaiian Airlines \"Your itinerary / e-ticket receipt\" e-mail for a US mainland round trip with a red-eye return (12-hour times, \"Confirmation Code\", next-day arrival shown as a separate date line, HawaiianMiles); HTML only; layout confidence medium-low",
+  "sender": "Hawaiian Airlines <HawaiianAirlines@mail.hawaiianairlines.com>",
+  "subject": "Your Hawaiian Airlines Itinerary - Confirmation Code: MXQRTB",
+  "receivedAt": "2027-01-17T05:12:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"><title>Hawaiian Airlines Itinerary</title></head>\n<body style=\"margin:0;padding:0;background:#f3f0f6;font-family:Arial,Helvetica,sans-serif;color:#2b2b2b;\">\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"center\">\n<table width=\"650\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#ffffff;\">\n<tr><td style=\"background:#413691;padding:16px 22px;\"><img src=\"https://example.com/hawaiian/pualani-logo.png\" width=\"170\" height=\"44\" alt=\"Hawaiian Airlines\"></td><td style=\"background:#413691;padding:16px 22px;color:#ffffff;font-size:20px;\" align=\"right\">Mahalo, Alex.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:20px 22px 10px 22px;font-size:13px;line-height:20px;\">Your reservation is confirmed and your tickets have been issued. Please review your itinerary and keep this email as your receipt.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 14px 22px;\"><table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"border:2px solid #d0006f;font-size:13px;\"><tr>\n <td>Confirmation Code:<br><span style=\"font-size:24px;font-weight:bold;color:#d0006f;letter-spacing:2px;\">MXQRTB</span></td>\n <td>Date of Issue:<br><b>January 16, 2027</b></td>\n <td align=\"right\"><a href=\"https://example.com/hawaiian/my-trips?code=MXQRTB\" style=\"background:#413691;color:#ffffff;padding:9px 14px;text-decoration:none;font-size:12px;\">View / Manage Trip</a></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:16px;font-weight:bold;color:#413691;\">Flight Information</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 14px 22px;\">\n<table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" border=\"1\" bordercolor=\"#d6d1df\" style=\"border-collapse:collapse;font-size:12px;\">\n<tr bgcolor=\"#ece9f3\"><th align=\"left\">Flight</th><th align=\"left\">Departs</th><th align=\"left\">Arrives</th><th align=\"left\">Cabin</th><th align=\"left\">Seats</th></tr>\n<tr><td valign=\"top\"><b>HA 3</b><br>Airbus A330-200<br><span style=\"color:#777777;\">Nonstop &middot; 6h 05m</span></td>\n <td valign=\"top\">Los Angeles (LAX)<br><b>10:05 AM</b><br>Sat, Apr 3, 2027</td>\n <td valign=\"top\">Honolulu, O&#699;ahu (HNL)<br><b>1:10 PM</b><br>Sat, Apr 3, 2027</td>\n <td valign=\"top\">Main Cabin<br>Fare class: K</td><td valign=\"top\">34H</td></tr>\n<tr><td valign=\"top\"><b>HA 10</b><br>Airbus A330-200<br><span style=\"color:#777777;\">Nonstop &middot; 5h 15m</span></td>\n <td valign=\"top\">Honolulu, O&#699;ahu (HNL)<br><b>10:00 PM</b><br>Sat, Apr 10, 2027</td>\n <td valign=\"top\">Los Angeles (LAX)<br><b>6:15 AM</b><br>Sun, Apr 11, 2027<br><span style=\"color:#d0006f;\">Next day arrival</span></td>\n <td valign=\"top\">Main Cabin<br>Fare class: K</td><td valign=\"top\">27A</td></tr>\n</table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:16px;font-weight:bold;color:#413691;\">Guest Information</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 14px 22px;\">\n<table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" border=\"1\" bordercolor=\"#d6d1df\" style=\"border-collapse:collapse;font-size:12px;\">\n<tr bgcolor=\"#ece9f3\"><th align=\"left\">Guest Name</th><th align=\"left\">Ticket Number</th><th align=\"left\">HawaiianMiles</th><th align=\"left\">Known Traveler No.</th></tr>\n<tr><td>TRAVELLER/ALEX</td><td>1732417709461</td><td>*****7204</td><td>On file</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 6px 22px;font-size:16px;font-weight:bold;color:#413691;\">Receipt</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 16px 22px;\"><table width=\"100%\" cellpadding=\"4\" cellspacing=\"0\" style=\"font-size:12px;\">\n <tr><td>Base Fare</td><td align=\"right\">$438.14</td></tr>\n <tr><td>U.S. Transportation Tax</td><td align=\"right\">$32.86</td></tr>\n <tr><td>U.S. Flight Segment Tax</td><td align=\"right\">$10.40</td></tr>\n <tr><td>September 11th Security Fee</td><td align=\"right\">$11.20</td></tr>\n <tr><td>Passenger Facility Charge</td><td align=\"right\">$9.00</td></tr>\n <tr><td style=\"border-top:1px solid #2b2b2b;\"><b>Total</b></td><td align=\"right\" style=\"border-top:1px solid #2b2b2b;\"><b>$501.60 USD</b></td></tr>\n <tr><td colspan=\"2\" style=\"color:#777777;font-size:11px;\">Form of payment: MasterCard ending in 2218. Miles earned are estimated at 5,112 HawaiianMiles.</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 22px 14px 22px;\"><table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" style=\"background:#fbeef5;font-size:12px;\"><tr><td><b>Baggage:</b> First checked bag $40, second checked bag $45 for travel between Hawai&#699;i and North America. One carry-on and one personal item are included. <a href=\"https://example.com/hawaiian/baggage\">Baggage policy</a></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:14px 22px;background:#2b2b2b;color:#bbbbbb;font-size:10px;line-height:15px;\">Check-in opens 24 hours before departure. Bags must be checked at least 45 minutes before departure from Honolulu and 60 minutes before departure from Los Angeles. All travel is subject to Hawaiian Airlines' Contract of Carriage.<br>Hawaiian Airlines, Inc., 3375 Koapaka Street, Suite G350, Honolulu, HI 96819. This is an automated email; replies are not monitored. <a href=\"https://example.com/hawaiian/privacy\" style=\"color:#bbbbbb;\">Privacy Policy</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "HA3",
+        "from": "LAX",
+        "to": "HNL",
+        "departureDate": "2027-04-03",
+        "departureTime": "10:05",
+        "arrivalDate": "2027-04-03",
+        "arrivalTime": "13:10",
+        "status": "confirmed",
+        "bookingReference": "MXQRTB"
+      },
+      {
+        "flightNumber": "HA10",
+        "from": "HNL",
+        "to": "LAX",
+        "departureDate": "2027-04-10",
+        "departureTime": "22:00",
+        "arrivalDate": "2027-04-11",
+        "arrivalTime": "06:15",
+        "status": "confirmed",
+        "bookingReference": "MXQRTB"
+      }
+    ]
+  }
+}

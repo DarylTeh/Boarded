@@ -8,10 +8,11 @@ import type {
 } from '../shared/contracts';
 import { deriveUtc } from './timezone';
 
-/** "sq-638" and "SQ 638" become "SQ638". Leading zeros are significant and kept. */
+/** "sq-638" and "SQ 638" become "SQ638"; "BA0012" and "BA12" are one flight, so padding goes. */
 export function normalizeFlightNumber(value: string | null): string | null {
   const compact = value?.toUpperCase().replace(/[\s-]/g, '') ?? '';
-  return /^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(compact) ? compact : null;
+  if (!/^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(compact)) return null;
+  return compact.slice(0, 2) + compact.slice(2).replace(/^0+(?=\d)/, '');
 }
 
 const zoneOf = (code: string | null, airports: AirportDirectory) =>

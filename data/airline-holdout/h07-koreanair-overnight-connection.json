@@ -1,0 +1,59 @@
+{
+  "id": "h07-koreanair-overnight-connection",
+  "basedOn": "Korean Air \"e-Ticket Itinerary & Receipt\" e-mail (DDMMMYY(DOW) dates, numeric reservation number plus alphanumeric reference), return trip with an overnight connection in Incheon; layout confidence medium",
+  "sender": "Korean Air <no-reply@koreanair.com>",
+  "subject": "[Korean Air] e-Ticket Itinerary & Receipt (TRAVELLER/ALEX MR)",
+  "receivedAt": "2026-07-15T05:22:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"><title>e-Ticket Itinerary &amp; Receipt</title></head>\n<body style=\"margin:0;padding:0;font-family:'Malgun Gothic',Arial,sans-serif;font-size:12px;color:#333333;\">\n<span style=\"display:none;max-height:0;overflow:hidden;\">Your Korean Air e-ticket has been issued. Please check your itinerary below.</span>\n<table width=\"700\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n<tr><td style=\"padding:18px 0 12px 0;border-bottom:2px solid #0064de;\"><table width=\"100%\"><tr><td><img src=\"https://example.com/ke/ci_koreanair.png\" width=\"160\" height=\"30\" alt=\"KOREAN AIR\"></td><td align=\"right\"><img src=\"https://example.com/ke/skyteam.png\" width=\"60\" height=\"30\" alt=\"SkyTeam\"></td></tr></table></td></tr>\n<tr><td style=\"padding:16px 0 4px 0;font-size:20px;font-weight:bold;color:#00256c;\">e-Ticket Itinerary &amp; Receipt</td></tr>\n<tr><td style=\"padding:0 0 12px 0;color:#666666;\">Thank you for choosing Korean Air. Please carry this itinerary/receipt with you throughout your journey and present it at immigration and customs if requested.</td></tr>\n<tr><td>\n <table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" border=\"0\" style=\"border-top:1px solid #00256c;border-bottom:1px solid #cccccc;\">\n <tr><td width=\"22%\" bgcolor=\"#f3f6fa\"><b>Passenger Name</b></td><td width=\"28%\">TRAVELLER/ALEX MR</td><td width=\"22%\" bgcolor=\"#f3f6fa\"><b>Booking Reference</b></td><td width=\"28%\">68294713 (MLJT5Q)</td></tr>\n <tr><td bgcolor=\"#f3f6fa\"><b>Ticket Number</b></td><td>1802417765503</td><td bgcolor=\"#f3f6fa\"><b>SKYPASS Number</b></td><td>113884207765</td></tr>\n <tr><td bgcolor=\"#f3f6fa\"><b>Date of Issue</b></td><td>15JUL26</td><td bgcolor=\"#f3f6fa\"><b>Place of Issue</b></td><td>KOREAN AIR INTERNET SIN / 32391445</td></tr></table></td></tr>\n<tr><td style=\"padding:18px 0 6px 0;font-size:14px;font-weight:bold;color:#00256c;\">Itinerary</td></tr>\n\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"0\" style=\"border:1px solid #cccccc;margin-bottom:8px;\">\n <tr bgcolor=\"#00256c\"><td colspan=\"4\" style=\"color:#ffffff;\"><b>Flight KE644</b> &nbsp; Operated by KE (KOREAN AIR)</td></tr>\n <tr><td width=\"14%\" bgcolor=\"#f3f6fa\">Departure</td><td width=\"40%\"><b>Singapore (SIN/Changi)</b></td><td width=\"26%\">24SEP26(THU) 11:10 <span style=\"color:#888888;\">Local Time</span></td><td width=\"20%\">Terminal No : 4</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Arrival</td><td><b>Seoul (ICN/Incheon)</b></td><td>24SEP26(THU) 18:40 <span style=\"color:#888888;\">Local Time</span></td><td>Terminal No : 2</td></tr>\n <tr><td colspan=\"4\" style=\"color:#666666;border-top:1px dotted #cccccc;\">Flight Time 06H 30M &nbsp;|&nbsp; Booking Class M (Economy) &nbsp;|&nbsp; Status OK (Confirmed) &nbsp;|&nbsp; Fare Basis MLE0ZRSG &nbsp;|&nbsp; Not Valid Before - &nbsp;|&nbsp; Not Valid After 24SEP27 &nbsp;|&nbsp; Baggage 1 Piece &nbsp;|&nbsp; Aircraft Type A330-300</td></tr></table></td></tr>\n<tr><td style=\"padding:2px 6px 8px 6px;color:#b25a00;\">&#9888; Overnight connection in Seoul/Incheon: 15H 20M. Baggage must be collected and re-checked.</td></tr>\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"0\" style=\"border:1px solid #cccccc;margin-bottom:8px;\">\n <tr bgcolor=\"#00256c\"><td colspan=\"4\" style=\"color:#ffffff;\"><b>Flight KE081</b> &nbsp; Operated by KE (KOREAN AIR)</td></tr>\n <tr><td width=\"14%\" bgcolor=\"#f3f6fa\">Departure</td><td width=\"40%\"><b>Seoul (ICN/Incheon)</b></td><td width=\"26%\">25SEP26(FRI) 10:00 <span style=\"color:#888888;\">Local Time</span></td><td width=\"20%\">Terminal No : 2</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Arrival</td><td><b>New York (JFK/John F. Kennedy)</b></td><td>25SEP26(FRI) 11:20 <span style=\"color:#888888;\">Local Time</span></td><td>Terminal No : 1</td></tr>\n <tr><td colspan=\"4\" style=\"color:#666666;border-top:1px dotted #cccccc;\">Flight Time 14H 20M &nbsp;|&nbsp; Booking Class M (Economy) &nbsp;|&nbsp; Status OK (Confirmed) &nbsp;|&nbsp; Fare Basis MLE0ZRSG &nbsp;|&nbsp; Not Valid Before - &nbsp;|&nbsp; Not Valid After 24SEP27 &nbsp;|&nbsp; Baggage 2 Pieces &nbsp;|&nbsp; Aircraft Type A380-800</td></tr></table></td></tr>\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"0\" style=\"border:1px solid #cccccc;margin-bottom:8px;\">\n <tr bgcolor=\"#00256c\"><td colspan=\"4\" style=\"color:#ffffff;\"><b>Flight KE082</b> &nbsp; Operated by KE (KOREAN AIR)</td></tr>\n <tr><td width=\"14%\" bgcolor=\"#f3f6fa\">Departure</td><td width=\"40%\"><b>New York (JFK/John F. Kennedy)</b></td><td width=\"26%\">03OCT26(SAT) 13:00 <span style=\"color:#888888;\">Local Time</span></td><td width=\"20%\">Terminal No : 1</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Arrival</td><td><b>Seoul (ICN/Incheon)</b></td><td>04OCT26(SUN) 17:20 <span style=\"color:#888888;\">Local Time</span></td><td>Terminal No : 2</td></tr>\n <tr><td colspan=\"4\" style=\"color:#666666;border-top:1px dotted #cccccc;\">Flight Time 15H 20M &nbsp;|&nbsp; Booking Class M (Economy) &nbsp;|&nbsp; Status OK (Confirmed) &nbsp;|&nbsp; Fare Basis MLE0ZRSG &nbsp;|&nbsp; Not Valid Before 27SEP26 &nbsp;|&nbsp; Not Valid After 24SEP27 &nbsp;|&nbsp; Baggage 2 Pieces &nbsp;|&nbsp; Aircraft Type A380-800</td></tr></table></td></tr>\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"0\" style=\"border:1px solid #cccccc;margin-bottom:8px;\">\n <tr bgcolor=\"#00256c\"><td colspan=\"4\" style=\"color:#ffffff;\"><b>Flight KE645</b> &nbsp; Operated by KE (KOREAN AIR)</td></tr>\n <tr><td width=\"14%\" bgcolor=\"#f3f6fa\">Departure</td><td width=\"40%\"><b>Seoul (ICN/Incheon)</b></td><td width=\"26%\">04OCT26(SUN) 19:05 <span style=\"color:#888888;\">Local Time</span></td><td width=\"20%\">Terminal No : 2</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Arrival</td><td><b>Singapore (SIN/Changi)</b></td><td>05OCT26(MON) 00:25 <span style=\"color:#888888;\">Local Time</span></td><td>Terminal No : 4</td></tr>\n <tr><td colspan=\"4\" style=\"color:#666666;border-top:1px dotted #cccccc;\">Flight Time 06H 20M &nbsp;|&nbsp; Booking Class M (Economy) &nbsp;|&nbsp; Status OK (Confirmed) &nbsp;|&nbsp; Fare Basis MLE0ZRSG &nbsp;|&nbsp; Not Valid Before 27SEP26 &nbsp;|&nbsp; Not Valid After 24SEP27 &nbsp;|&nbsp; Baggage 2 Pieces &nbsp;|&nbsp; Aircraft Type B787-9</td></tr></table></td></tr>\n\n<tr><td style=\"padding:14px 0 6px 0;font-size:14px;font-weight:bold;color:#00256c;\">Ticket / Fare Information</td></tr>\n<tr><td><table width=\"100%\" cellpadding=\"6\" cellspacing=\"0\" border=\"0\" style=\"border-top:1px solid #00256c;border-bottom:1px solid #cccccc;\">\n <tr><td width=\"22%\" bgcolor=\"#f3f6fa\">Fare Calculation</td><td>SIN KE X/SEL KE NYC M590.11KE X/SEL KE SIN M590.11NUC1180.22END ROE1.343210</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Fare Amount</td><td>SGD 1585.00</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Taxes / Carrier-imposed Fees</td><td>SGD 10.80L7 SGD 46.40SG SGD 9.00OP SGD 28.30BP SGD 7.60AY SGD 61.10US SGD 9.80XA SGD 9.50XY SGD 8.20YC SGD 6.10XF SGD 420.00YR</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Total Amount</td><td><b>SGD 2201.80</b></td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Form of Payment</td><td>CC VI XXXXXXXXXXXX5120 / Approval 004417</td></tr>\n <tr><td bgcolor=\"#f3f6fa\">Restrictions</td><td>NONENDS. RISS CHRG APPLY. RFND PNTY APPLY. NO MILE UG.</td></tr></table></td></tr>\n<tr><td style=\"padding:14px 0;\"><a href=\"https://example.com/ke/seat\"><img src=\"https://example.com/ke/bn_extra_legroom.jpg\" width=\"700\" height=\"110\" alt=\"Extra Legroom seats now available\" border=\"0\"></a></td></tr>\n<tr><td style=\"padding:10px 0 20px 0;border-top:1px solid #cccccc;font-size:10px;color:#888888;line-height:15px;\">- Check-in counters close 60 minutes before departure for international flights. For flights to/from the U.S., please arrive at the airport at least 3 hours before departure.<br>- All times shown are local times at each airport. Terminal information is subject to change.<br>- This e-ticket itinerary/receipt is the Passenger Itinerary and Receipt under Article 3 of the Montreal Convention.<br>Korean Air Lines Co., Ltd. 260 Haneul-gil, Gangseo-gu, Seoul, Korea. Business registration no. 110-81-14794. This mail is send-only. <a href=\"https://example.com/ke/privacy\">Privacy Policy</a></td></tr>\n</table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "KE644",
+        "from": "SIN",
+        "to": "ICN",
+        "departureDate": "2026-09-24",
+        "departureTime": "11:10",
+        "arrivalDate": "2026-09-24",
+        "arrivalTime": "18:40",
+        "status": "confirmed",
+        "bookingReference": "MLJT5Q"
+      },
+      {
+        "flightNumber": "KE81",
+        "from": "ICN",
+        "to": "JFK",
+        "departureDate": "2026-09-25",
+        "departureTime": "10:00",
+        "arrivalDate": "2026-09-25",
+        "arrivalTime": "11:20",
+        "status": "confirmed",
+        "bookingReference": "MLJT5Q"
+      },
+      {
+        "flightNumber": "KE82",
+        "from": "JFK",
+        "to": "ICN",
+        "departureDate": "2026-10-03",
+        "departureTime": "13:00",
+        "arrivalDate": "2026-10-04",
+        "arrivalTime": "17:20",
+        "status": "confirmed",
+        "bookingReference": "MLJT5Q"
+      },
+      {
+        "flightNumber": "KE645",
+        "from": "ICN",
+        "to": "SIN",
+        "departureDate": "2026-10-04",
+        "departureTime": "19:05",
+        "arrivalDate": "2026-10-05",
+        "arrivalTime": "00:25",
+        "status": "confirmed",
+        "bookingReference": "MLJT5Q"
+      }
+    ]
+  }
+}

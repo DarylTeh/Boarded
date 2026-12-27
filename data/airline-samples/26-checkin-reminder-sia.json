@@ -1,0 +1,26 @@
+{
+  "id": "26-checkin-reminder-sia",
+  "basedOn": "Singapore Airlines \"Online check-in is now open\" reminder email (check-in window dates that are not travel dates, travel-requirement clutter); medium confidence",
+  "sender": "Singapore Airlines <no-reply@notification.singaporeair.com>",
+  "subject": "Check in now for your flight SQ231 to Sydney",
+  "receivedAt": "2026-05-30T16:50:00Z",
+  "content": {
+    "text": null,
+    "html": "<html><body style=\"margin:0;font-family:Arial,sans-serif;font-size:14px;color:#1d1d1d;\">\n<div style=\"display:none;max-height:0;overflow:hidden;\">Online check-in is open. Save time at the airport &ndash; check in for SQ231 now.</div>\n<table width=\"100%\" bgcolor=\"#f0f0f0\"><tr><td align=\"center\"><table width=\"620\" bgcolor=\"#ffffff\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td style=\"background:#00266b;padding:16px 24px;\"><img src=\"https://example.com/img/sq-logo.png\" width=\"180\" height=\"36\" alt=\"Singapore Airlines\"></td></tr>\n<tr><td><img src=\"https://example.com/img/sq-checkin-hero.jpg\" width=\"620\" height=\"180\" alt=\"\"></td></tr>\n<tr><td style=\"padding:24px;\">\n<h1 style=\"font-size:24px;\">It's time to check in</h1>\n<p>Dear Mr Traveller,</p>\n<p>Online check-in for your upcoming flight to Sydney is now open. Check in between <b>31 May 2026, 00:45</b> and <b>01 Jun 2026, 23:15</b> (Singapore time) to select your seat and receive your mobile boarding pass.</p>\n<table width=\"100%\" cellpadding=\"10\" style=\"border:1px solid #d9d9d9;\">\n<tr><td colspan=\"3\" bgcolor=\"#f4f4f4\">Booking reference: <b>C4JW8N</b></td></tr>\n<tr valign=\"top\"><td width=\"38%\"><span style=\"font-size:13px;color:#666;\">Departs</span><br><span style=\"font-size:22px;font-weight:bold;\">SIN 00:45</span><br>02 Jun 2026 (Tue)<br>Singapore Changi Airport<br>Terminal 3</td>\n<td width=\"24%\" align=\"center\"><b>SQ231</b><br><small>Airbus A380-800<br>Economy<br>7hrs 40mins</small></td>\n<td width=\"38%\"><span style=\"font-size:13px;color:#666;\">Arrives</span><br><span style=\"font-size:22px;font-weight:bold;\">SYD 10:25</span><br>02 Jun 2026 (Tue)<br>Sydney Kingsford Smith Airport<br>Terminal 1</td></tr></table>\n<p align=\"center\"><a href=\"https://example.com/sq/checkin?ref=C4JW8N\" style=\"background:#f99f1c;color:#000;padding:12px 28px;text-decoration:none;font-weight:bold;\">Check in now</a></p>\n<h2 style=\"font-size:16px;\">Before you go</h2>\n<ul style=\"font-size:13px;\"><li>Baggage drop closes 60 minutes before departure, at 23:45 on 01 Jun 2026.</li><li>Boarding gate closes 10 minutes before departure.</li><li>Australia requires a valid visa or ETA. Complete the Australia Travel Declaration if applicable.</li><li>Power banks must be carried in cabin baggage and may not be used on board.</li></ul>\n<table width=\"100%\" cellpadding=\"12\" bgcolor=\"#e8f1fb\"><tr><td><b>Bid for an upgrade</b> &ndash; Premium Economy on SQ231 from SGD 320. Offers close 30 hours before departure.</td><td><b>Pre-order KrisShop</b> and save 10%.</td></tr></table>\n</td></tr>\n<tr><td style=\"background:#f4f4f4;padding:16px 24px;font-size:11px;color:#666;\">You are receiving this service email because you hold a booking with Singapore Airlines. Singapore Airlines Limited, Airline House, 25 Airline Road, Singapore 819829. Co. Reg. No. 197200078R</td></tr>\n</table></td></tr></table></body></html>\n"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "SQ231",
+        "from": "SIN",
+        "to": "SYD",
+        "departureDate": "2026-06-02",
+        "departureTime": "00:45",
+        "arrivalDate": "2026-06-02",
+        "arrivalTime": "10:25",
+        "status": "confirmed",
+        "bookingReference": "C4JW8N"
+      }
+    ]
+  }
+}

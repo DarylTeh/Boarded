@@ -4,6 +4,7 @@
  * mentions a status is at most a review flag.
  */
 import type { FlightStatus } from '../shared/contracts';
+import { AIRLINE_NAMES } from './airlines';
 import { flightNumbersIn } from './values';
 
 export type NoticeStatus = Extract<FlightStatus, 'confirmed' | 'delayed' | 'cancelled' | 'changed'>;
@@ -21,18 +22,22 @@ const NUMBER = '(?:[A-Z][A-Z0-9]|[0-9][A-Z])\\s?\\d{1,4}';
 const PREFIX =
   '^\\W*(?:(?:important|urgent|notice|update|alert)\\W+)?' +
   '(?:(?:unfortunately|regrettably|sorry),?\\s+)?' +
-  "(?:(?:we(?:['’]re| are)? (?:sorry|regret)(?: to (?:inform|tell|advise) you)?|we (?:can )?confirm" +
+  // "Due to a change in our flight schedule, ..."
+  '(?:(?:due to|because of|owing to) [^,.;]{3,60},\\s+)?' +
+  "(?:(?:we(?:['’]re| are)? (?:sorry|regret)(?: to (?:inform|tell|advise) you| to let you know)?|we (?:can )?confirm" +
   "|please (?:note|be advised)|we(?:['’]re| are) writing to (?:let you know|inform you))" +
   '(?:,|\\s+that)?\\s+)?(?:(?:unfortunately|regrettably),?\\s+)?';
 
-const WHOLE = '(?<whole>booking|reservation|itinerary|trip|all (?:of )?(?:your )?flights)';
+const WHOLE =
+  '(?<whole>booking|reservation|itinerary|trip|all (?:of )?(?:your )?flights|(?<=your )flights)';
 const SUBJECT =
-  `(?:(?:your|the|this)\\s+)?(?:(?:flight\\s+)?(?<num>${NUMBER})|flight|` +
+  // "your Scoot flight TR898": an airline's own name may sit before the word "flight".
+  `(?:(?:your|the|this)\\s+)?(?:(?:${AIRLINE_NAMES})\\s+)?(?:(?:flight\\s+)?(?<num>${NUMBER})|flight|` +
   `${WHOLE}(?:\\s+(?=[A-Z]*\\d)[A-Z0-9]{6}\\b)?)`;
 /** Route and date qualifiers. "on" must be followed by a date, so "on booking X" does not match. */
 const QUALIFIERS =
   '(?:\\s*\\([^)]*\\))?(?:\\s+from\\s+[^,.;]{2,60}?)?(?:\\s+to\\s+[^,.;]{2,60}?)?' +
-  '(?:\\s+on\\s+(?:[A-Za-z]{3,9},?\\s+)?(?:\\d{1,2}[\\s/-]|\\d{4}-|[A-Z][a-z]{2,8}\\s\\d)[^.;]{0,16}?)?';
+  '(?:\\s+on\\s+(?:[A-Za-z]{3,9},?\\s+)?(?:\\d{1,2}[\\s/.-]|\\d{4}-|[A-Z][a-z]{2,8}\\s\\d)(?:[^.;]|\\.(?=\\d)){0,16}?)?';
 /** Negations and hedges are deliberately absent. */
 const ADVERBS =
   '(?:\\s+(?:now|also|been|just|since|officially|(?!(?:likely|possibly|potentially|probably|nearly|reportedly|apparently|only)\\b)\\w+ly))*';
@@ -80,6 +85,11 @@ const FORMS: Form[] = [
   form('delayed', `${PREFIX}${SUBJECT}${QUALIFIERS}\\s+has a new departure time\\b`),
   form('delayed', `^\\W*new departure time${HEADLINE_END}`),
   form('changed', `${PREFIX}you(?:\\s+have|['’]ve)${ADVERBS}\\s+rebooked\\b`),
+  // "The schedule of your flight from Singapore to Amsterdam has changed"
+  form(
+    'changed',
+    `${PREFIX}(?:that\\s+)?the\\s+(?:schedule|timings?|times?|departure times?)\\s+(?:of|for)\\s+${SUBJECT}${QUALIFIERS}\\s+ha(?:s|ve)\\s+(?:been\\s+)?changed\\b`,
+  ),
   form(
     'changed',
     `^\\W*(?:important\\W+)?(?:schedule|itinerary|flight) change(?: to your (?:flight|booking))?(?=\\s*(?:$|[.!]|[–—-]))`,

@@ -1,0 +1,37 @@
+{
+  "id": "h03-turkish-connection",
+  "basedOn": "Turkish Airlines \"Your ticket information / e-ticket\" e-mail for a one-way connection via Istanbul, dd.mm.yyyy dates; layout confidence medium-low",
+  "sender": "Turkish Airlines <noreply@thy.com>",
+  "subject": "Turkish Airlines - Online Ticket - Information Message",
+  "receivedAt": "2026-02-27T14:05:00Z",
+  "content": {
+    "text": null,
+    "html": "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><title>Turkish Airlines</title></head>\n<body bgcolor=\"#eeeeee\" style=\"margin:0;padding:0;\">\n<div style=\"display:none;max-height:0px;overflow:hidden;\">Your ticket has been issued. Reservation code (PNR): TJ4K8M. We wish you a pleasant flight.</div>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#eeeeee\"><tr><td align=\"center\">\n<table width=\"640\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#ffffff\" style=\"font-family:Arial,sans-serif;font-size:13px;color:#232b38;\">\n<tr><td bgcolor=\"#c70a0c\" style=\"padding:14px 20px;\"><img src=\"https://example.com/thy/logo.png\" alt=\"TURKISH AIRLINES\" width=\"180\" height=\"32\"></td><td bgcolor=\"#c70a0c\" align=\"right\" style=\"padding:14px 20px;color:#ffffff;font-size:11px;\">A STAR ALLIANCE MEMBER</td></tr>\n<tr><td colspan=\"2\" style=\"padding:22px 20px 8px 20px;\">Dear ALEX TRAVELLER,<br><br>Thank you for choosing Turkish Airlines. Your ticketing transaction was completed successfully on 27.02.2026 at 17:03. Your itinerary and electronic ticket receipt are below.</td></tr>\n<tr><td colspan=\"2\" style=\"padding:8px 20px;\">\n <table width=\"100%\" cellpadding=\"8\" cellspacing=\"0\" border=\"0\" bgcolor=\"#f5f6f8\"><tr>\n  <td>Reservation code (PNR)<br><b style=\"font-size:20px;color:#c70a0c;\">TJ4K8M</b></td>\n  <td>Ticket number<br><b>2352417790336</b></td>\n  <td>Status<br><b>Ticketed</b></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 20px 4px 20px;font-size:16px;font-weight:bold;\">Flight information</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px 4px 20px;color:#697886;\">Singapore (SIN) &rarr; London (LHR) &nbsp;|&nbsp; 1 stop &nbsp;|&nbsp; Total duration 18h 20m</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px;\">\n <table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" border=\"1\" bordercolor=\"#d9dde2\" style=\"border-collapse:collapse;font-size:12px;\">\n <tr bgcolor=\"#232b38\" style=\"color:#ffffff;\"><th align=\"left\">Flight</th><th align=\"left\">Date</th><th align=\"left\">Departure</th><th align=\"left\">Arrival</th><th align=\"left\">Cabin / Class</th><th align=\"left\">Baggage</th></tr>\n <tr><td><b>TK 55</b><br><span style=\"color:#697886;\">Airbus A350-900</span></td><td>22.04.2026<br>Wednesday</td><td><b>23:05</b><br>Singapore<br>Changi Airport (SIN)<br>Terminal 1</td><td><b>05:20</b> <span style=\"color:#c70a0c;\">(23.04.2026)</span><br>Istanbul<br>Istanbul Airport (IST)</td><td>Economy<br>EcoFly / V</td><td>1 x 23 kg<br>Cabin 8 kg</td></tr>\n <tr><td colspan=\"6\" bgcolor=\"#fff6e0\" style=\"font-size:11px;\">Transfer in Istanbul (IST) &middot; Waiting time 2h 55m &middot; Your baggage is checked through to London</td></tr>\n <tr><td><b>TK 1979</b><br><span style=\"color:#697886;\">Airbus A321neo</span></td><td>23.04.2026<br>Thursday</td><td><b>08:15</b><br>Istanbul<br>Istanbul Airport (IST)</td><td><b>10:25</b><br>London<br>Heathrow Airport (LHR)<br>Terminal 2</td><td>Economy<br>EcoFly / V</td><td>1 x 23 kg<br>Cabin 8 kg</td></tr>\n </table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 20px 4px 20px;font-size:16px;font-weight:bold;\">Passenger information</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px;\">\n <table width=\"100%\" cellpadding=\"7\" cellspacing=\"0\" border=\"1\" bordercolor=\"#d9dde2\" style=\"border-collapse:collapse;font-size:12px;\">\n <tr bgcolor=\"#f5f6f8\"><th align=\"left\">Name Surname</th><th align=\"left\">Type</th><th align=\"left\">Miles&amp;Smiles</th><th align=\"left\">Seat</th><th align=\"left\">Meal</th></tr>\n <tr><td>MR ALEX TRAVELLER</td><td>Adult</td><td>TK 718204465</td><td>TK 55: 27A<br>TK 1979: 14F</td><td>Standard</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:16px 20px 4px 20px;font-size:16px;font-weight:bold;\">Payment information</td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px 16px 20px;\">\n <table width=\"100%\" cellpadding=\"5\" cellspacing=\"0\" border=\"0\" style=\"font-size:12px;\">\n <tr><td>Fare</td><td align=\"right\">612.00 SGD</td></tr>\n <tr><td>Taxes / Fees (YR 310.00, SG 10.80, L7 9.00, OP 6.20, TR 31.40, UB 44.10)</td><td align=\"right\">411.50 SGD</td></tr>\n <tr><td>Service fee</td><td align=\"right\">0.00 SGD</td></tr>\n <tr><td><b>Grand total</b></td><td align=\"right\"><b>1,023.50 SGD</b></td></tr>\n <tr><td colspan=\"2\" style=\"color:#697886;\">Credit card: MASTERCARD 5412 75** **** 3381 &middot; Transaction date: 27.02.2026 &middot; Provision no: 448120</td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px 18px 20px;\"><table width=\"100%\" cellpadding=\"12\" cellspacing=\"0\" bgcolor=\"#232b38\"><tr><td style=\"color:#ffffff;font-size:13px;\"><b>Explore Istanbul with Stopover in Istanbul</b><br><span style=\"font-size:11px;\">Free hotel accommodation for layovers of 20 hours or more. <a href=\"https://example.com/thy/stopover\" style=\"color:#ffffff;\">Learn more</a></span></td><td align=\"right\"><a href=\"https://example.com/thy/manage?pnr=TJ4K8M\" style=\"background:#c70a0c;color:#ffffff;padding:9px 14px;text-decoration:none;font-size:12px;\">Manage booking</a></td></tr></table></td></tr>\n<tr><td colspan=\"2\" style=\"padding:0 20px 20px 20px;font-size:10px;line-height:14px;color:#697886;\">Online check-in opens 24 hours and closes 90 minutes before departure. Passengers must be at the boarding gate at least 45 minutes before departure. This e-mail was sent automatically, please do not reply.<br>T&uuml;rk Hava Yollar&#305; A.O. Genel Y&ouml;netim Binas&#305;, Ye&#351;ilk&ouml;y Mahallesi, Havaalan&#305; Caddesi No: 3/1, 34149 Bak&#305;rk&ouml;y, Istanbul. Mersis No: 0876004746300017<br><a href=\"https://example.com/thy/kvkk\">Privacy</a> | <a href=\"https://example.com/thy/unsub\">Unsubscribe</a></td></tr>\n</table></td></tr></table></body></html>"
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "TK55",
+        "from": "SIN",
+        "to": "IST",
+        "departureDate": "2026-04-22",
+        "departureTime": "23:05",
+        "arrivalDate": "2026-04-23",
+        "arrivalTime": "05:20",
+        "status": "confirmed",
+        "bookingReference": "TJ4K8M"
+      },
+      {
+        "flightNumber": "TK1979",
+        "from": "IST",
+        "to": "LHR",
+        "departureDate": "2026-04-23",
+        "departureTime": "08:15",
+        "arrivalDate": "2026-04-23",
+        "arrivalTime": "10:25",
+        "status": "confirmed",
+        "bookingReference": "TJ4K8M"
+      }
+    ]
+  }
+}

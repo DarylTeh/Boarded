@@ -1,0 +1,26 @@
+{
+  "id": "h06-indigo-delay",
+  "basedOn": "IndiGo operational \"flight delayed / revised departure time\" notification e-mail (short text notice); layout confidence medium",
+  "sender": "IndiGo <reservations@customer.goindigo.in>",
+  "subject": "Important update: Your IndiGo flight 6E 1006 is delayed | PNR QK7L2N",
+  "receivedAt": "2026-03-07T00:05:00Z",
+  "content": {
+    "text": "Dear Alex Traveller,\n\nGreetings from IndiGo!\n\nWe regret to inform you that your IndiGo flight 6E 1006 from Singapore (SIN) to Bengaluru (BLR) on 07 Mar 26 is delayed due to late arrival of the incoming aircraft.\n\nPNR: QK7L2N\n\nScheduled departure : 10:10 hrs, 07 Mar 26, Singapore Changi Airport T2\nRevised departure   : 11:55 hrs, 07 Mar 26, Singapore Changi Airport T2\nRevised arrival     : 13:40 hrs, 07 Mar 26, Kempegowda International Airport T2\n\nCheck-in counters will now close at 10:55 hrs. Boarding gate closes 25 minutes prior to the revised departure time.\n\nWe understand that your time is valuable and sincerely apologise for the inconvenience. If the revised timing does not suit you, you may opt for an alternate flight or claim a full refund at no additional cost by visiting Plan B: https://example.com/6e/plan-b?pnr=QK7L2N\n\nTo check the latest flight status visit https://example.com/6e/flight-status or WhatsApp us on +91 70651 45858.\n\nPassenger(s): 1. Mr Alex Traveller  Seat 14C  Add-ons: 6E Tiffin (Veg), 15 kg check-in baggage\n\nWe look forward to welcoming you on board.\n\nTeam IndiGo\n\n----------------------------------------------------------------------\nInterGlobe Aviation Limited (IndiGo). Registered office: Upper Ground Floor, Thapar House, Gate No. 2, Western Wing, 124 Janpath, New Delhi 110001. CIN: L62100DL2004PLC129768.\nThis is an auto-generated e-mail sent to alex.traveller@example.com. Please do not reply to this message. IndiGo will never ask you for your card details, OTP or CVV over phone or e-mail.\n",
+    "html": null
+  },
+  "expected": {
+    "flights": [
+      {
+        "flightNumber": "6E1006",
+        "from": "SIN",
+        "to": "BLR",
+        "departureDate": "2026-03-07",
+        "departureTime": "11:55",
+        "arrivalDate": "2026-03-07",
+        "arrivalTime": "13:40",
+        "status": "delayed",
+        "bookingReference": "QK7L2N"
+      }
+    ]
+  }
+}
